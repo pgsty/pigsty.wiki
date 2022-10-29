@@ -1,4 +1,4 @@
 Welcome to the pigsty wiki!
 
-* [Overview](overview.md)
-* [Install](install.md)
+* [Overview](Overview)
+* [Install](Install)
