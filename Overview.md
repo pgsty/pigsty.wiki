@@ -1,8 +1,6 @@
-# Pigsty v1.6.0-b2
+> **Battery-Included PostgreSQL, open-source RDS of your own.**
 
-**Battery-Included PostgreSQL, open-source RDS of your own.**
-
-![](_media/icon.svg)
+![icon](https://user-images.githubusercontent.com/8587410/198839189-5ec53a7e-ecba-4fca-bacd-f5dd85a72ba2.svg)
 
 > Latest Version: [v1.6.0-b2](https://github.com/Vonng/pigsty/releases/tag/v1.6.0-b2) | Stable Version: [v1.5.1](https://github.com/Vonng/pigsty/releases/tag/v1.5.1)  |  [Demo](http://demo.pigsty.cc)
 >
