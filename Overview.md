@@ -13,7 +13,6 @@
 ![pigsty](https://user-images.githubusercontent.com/8587410/198840611-744709cb-cf25-4dff-a91d-c593347076a8.jpg)
 
 
-
 --------
 
 ## What is Pigsty?
@@ -27,10 +26,10 @@
   > If you can have a better RDS service with the price of EC2, Why use RDS at all?
   </details>
 * [**Postgres Distribution**](feature.md#PostgreSQL-Distribution): PostgreSQL, PostGIS, TimescaleDB, Citus, Redis/GP, United in One!
-  <details><summary>PostgreSQL Kernel, Extensions, Peripherals and Companion</summary>
+  <details><summary>PostgreSQL Kernel, Extensions, Peripherals, and Companion</summary>
 
   ![DISTRO](https://user-images.githubusercontent.com/8587410/198838835-f9df4737-f109-4e5b-b5a0-f54aa1b33c5a.gif)
-  
+
   > PostGIS, TimescaleDB, Citus, and hundreds of extensions!
   </details>
 
@@ -43,14 +42,16 @@
   </details>
 
 * [**Developer Toolbox**](feature.md#Database-as-Code): Manage production-ready HA database clusters in one command!
-  <details><summary>GUI & CLI, Mastering 80% database administration work in minutes!</summary>
+  <details><summary>GUI & CLI, Handling 70% of database administration work in minutes!</summary>
 
   ![INTERFACE](https://user-images.githubusercontent.com/8587410/198838840-898dbe75-8af7-4b87-9d18-02abc33f36eb.gif)
 
-  > Define clusters in a declarative manner and materialize them with idemopotent playbooks
+  > Define clusters in a declarative manner and materialize them with idempotent playbooks
   </details>
 
 Check [**Architecture**](arch.md) & [**Demo**](http://demo.pigsty.cc) for details.
+
+
 
 
 --------
@@ -118,7 +119,7 @@ Check [**Architecture**](arch.md) & [**Demo**](http://demo.pigsty.cc) for detail
   <details><summary>Price Reference for EC2 / RDS Unit  ($ per  core · per month)</summary>
 
   | Resource       | **Node Price** |
-    |----------------| ---------------|
+      |----------------| ---------------|
   | AWS EC2 C5D.METAL 96C 200G                             | 11 ~ 14        |
   | Aliyun ECS 2xMem Series Exclusive                      | 28 ~ 38        |
   | IDC Self-Hosting: Dell R730 64C 384G x PCI-E SSD 3.2TB | 2.6            |
@@ -169,7 +170,7 @@ After installation, the node can be used as a control center & infra provider to
 ```yaml
 pg-test:
   hosts:
-    10.10.10.11: {pg_seq: 1, pg_role: primary} 
+    10.10.10.11: {pg_seq: 1, pg_role: primary}
     10.10.10.12: {pg_seq: 2, pg_role: replica}
     10.10.10.13: {pg_seq: 3, pg_role: replica}
   vars:  { pg_cluster: pg-test }
