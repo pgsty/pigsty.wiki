@@ -1,4 +1,8 @@
 
+![icon](https://user-images.githubusercontent.com/8587410/198861991-cd169e71-9d62-42ca-a3e0-db945d5751d9.svg)
+
+
+
 ## Website
 
 Valuable information, detailed docs, articles, posts about pigsty : https://pigsty.cc
