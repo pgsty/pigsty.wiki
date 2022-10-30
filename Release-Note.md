@@ -1,7 +1,7 @@
 
 | Version         |    Time    | Description                                             | Release                                                                                   |
 |:----------------|:----------:|---------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| [v1.6.0](#v160) | 2022-10-31 | Compatibility Security Maintainability Enhancement      | [v1.6.0](https://github.com/Vonng/pigsty/releases/tag/v1.6.0)                             |
+| [v1.6.0](#v160) | 2022-11-0? | Compatibility Security Maintainability Enhancement      | [v1.6.0](https://github.com/Vonng/pigsty/releases/tag/v1.6.0)                             |
 | [v1.5.1](#v151) | 2022-06-18 | Grafana Security Hotfix                                 | [v1.5.1](https://github.com/Vonng/pigsty/releases/tag/v1.5.1)                             |
 | [v1.5.0](#v150) | 2022-05-31 | Docker Applications                                     | [v1.5.0](https://github.com/Vonng/pigsty/releases/tag/v1.5.0)                             |
 | [v1.4.1](#v141) | 2022-04-20 | Bug fix & Full translation of English documents.        | [v1.4.1](https://github.com/Vonng/pigsty/releases/tag/v1.4.1)                             |
@@ -28,7 +28,7 @@
 
 ------------------------------
 
-## v1.6.0-rc
+## v1.6.0-b3
 
 v1.6.0 Compatibility & Security & Maintainability Enhancement
 
@@ -47,7 +47,6 @@ v1.6.0 Compatibility & Security & Maintainability Enhancement
 
 **Security**
 
-* Security Enhanced  
 * A full-featured self-signed CA enabled by default
 * Pgbouncer Auth Query  by @alemacci
 * SSL for etcd/consul by @alemacci
@@ -58,13 +57,12 @@ v1.6.0 Compatibility & Security & Maintainability Enhancement
 
 * Adaptive tuning template for PostgreSQL & Patroni by @Vonng, @alemacci
 * configurable log dir for patroni & postgres & pgbouncer by @alemacci
-* Use ${meta_ip} in infra vars to switch primary meta node.
+* Use ${meta_ip} in infra vars to switch the primary meta node.
 * Adaptive upstream repo definition, compatible with EL7/EL8/EL9
 * Vagrant templates examples for el8, el9, building environment.
 * Terraform Templates for AWS EC2
 * Use chrony instead of ntpd as NTP services
 * New signed apache echarts 5.0 plugin for Grafana panels
-* Alloc 26~27% mem as HugePages for PostgreSQL shared_buffers by default
 
 **Software Upgrade**
 
@@ -79,8 +77,8 @@ v1.6.0 Compatibility & Security & Maintainability Enhancement
 * Loki & Promtail 2.6.1
 * Grafana 9.2.2
 * Node Exporter 1.4
-* Consul v13.2
-* ETCD 3.5.4
+* Consul v13.3
+* ETCD 3.5.5
 
 **Bug Fix**
 
