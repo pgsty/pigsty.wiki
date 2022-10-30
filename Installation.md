@@ -1,9 +1,4 @@
-# Installation
-
 > It takes several steps to install Pigsty: [download](#download), [bootstrap](#bootstrap), [configure](#configure), [install](#install).
-
-
------------------------
 
 ## Short Version
 
