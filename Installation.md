@@ -39,7 +39,7 @@ Then you will have a pigsty singleton meta node ready, with Web Services on port
 * Ansible is required and will be installed during [`bootstrap`](#bootstrap) procedure
 * You can also manually install with `yum` and `epel-release` enabled
 
-?> HINT: **Recommended Releases** are CentOS 7.9 / RockyLinux 8.6 / RockyLinux 9.0 , which are tested and verified.
+> HINT: **Recommended Releases** are CentOS 7.9 / RockyLinux 8.6 / RockyLinux 9.0 , which are tested and verified.
 
 
 
@@ -54,7 +54,7 @@ You can get & extract pigsty source via following command:
 curl -fsSL http://download.pigsty.cc/get  | bash
 ```
 
-?> HINT: Get the latest beta release with `getb` instead of `get`.
+> HINT: Get the latest beta release with `getb` instead of `get`.
 
 <details><summary>Download source with specific version directly</summary>
 
@@ -102,7 +102,7 @@ curl -L https://github.com/Vonng/pigsty/releases/download/v1.6.0-b2/pigsty-pkg-v
 curl -L http://download.pigsty.cc/v1.6.0-b2/pigsty-pkg-v1.6.0-b2.el7.x86_64.tgz -o /tmp/pkg.tgz  # China CDN Mirror
 ```
 
-!> Not all combinations of OS and architecture are supported yet, please check official release page.
+> Not all combinations of OS and architecture are supported yet, please check official release page.
 
 </details>
 
@@ -127,7 +127,7 @@ It will also download / extract / setup the offline [packages](#offline-packages
            [-y|--yes] [-n|--no]       # download packages or not? (ask by default)
 ```
 
-?> HINT: `bootstrap` is **OPTIONAL** if you already have `ansible` and plan to download rpm packages from upstream directly.
+> HINT: `bootstrap` is **OPTIONAL** if you already have `ansible` and plan to download rpm packages from upstream directly.
 
 <details><summary>bootstrap procedure detail</summary>
 
@@ -320,7 +320,7 @@ It's a standard ansible playbook, you can have fine-grained control with ansible
 
 Check playbooks for more available functionalities.
 
-!> **WARNING: It's very DANGEROUS to run `install.yml` on existing deployment!**
+> **WARNING: It's very DANGEROUS to run `install.yml` on existing deployment!**
 
 
 <details><summary>Installation Output Example</summary>
