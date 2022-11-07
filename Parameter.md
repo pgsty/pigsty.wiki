@@ -6,8 +6,7 @@ There are 241 available parameters divide into 4 categories and 32 sections.
 
 | Category          | Section                                       | Description                        | Count |
 |-------------------|-----------------------------------------------|------------------------------------|:-----:|
-| [`INFRA`](#infra) | [`META`](#META)                               | Metadata of deployment             |   4   |
-| [`INFRA`](#infra) | [`CONNECT`](#CONNECT)                         | Connection parameters              |   1   |
+| [`INFRA`](#infra) | [`META`](#META)                               | Metadata                           |   4   |
 | [`INFRA`](#infra) | [`REPO`](#REPO)                               | Local source infra                 |   7   |
 | [`INFRA`](#infra) | [`CA`](#CA)                                   | Public-Private Key Infra           |   5   |
 | [`INFRA`](#infra) | [`NGINX`](#NGINX)                             | Nginx Web Server                   |   5   |
@@ -28,11 +27,12 @@ There are 241 available parameters divide into 4 categories and 32 sections.
 | [`NODES`](#nodes) | [`DOCKER`](#DOCKER)                           | Docker daemon on node              |   4   |
 | [`NODES`](#nodes) | [`NODE_EXPORTER`](#NODE_EXPORTER)             | Node Indicator Exposer             |   3   |
 | [`NODES`](#nodes) | [`PROMTAIL`](#PROMTAIL)                       | Log collection component           |   5   |
-| [`PGSQL`](#pgsql) | [`PG_IDENTITY`](#PG_IDENTITY)                 | PGSQL Identity Parameters          |  13   |
+| [`PGSQL`](#pgsql) | [`PG_IDENTITY`](#PG_IDENTITY)                 | PGSQL Identity Parameters          |  11   |
 | [`PGSQL`](#pgsql) | [`PG_BUSINESS`](#PG_BUSINESS)                 | PGSQL Business Object Definition   |  11   |
-| [`PGSQL`](#pgsql) | [`PG_INSTALL`](#PG_INSTALL)                   | PGSQL Installation                 |  12   |
+| [`PGSQL`](#pgsql) | [`PG_INSTALL`](#PG_INSTALL)                   | PGSQL Installation                 |  10   |
 | [`PGSQL`](#pgsql) | [`PG_BOOTSTRAP`](#PG_BOOTSTRAP)               | PGSQL Cluster Initialization       |  38   |
 | [`PGSQL`](#pgsql) | [`PG_PROVISION`](#PG_PROVISION)               | PGSQL Cluster Provisioning         |   9   |
+| [`PGSQL`](#pgsql) | [`PG_BACKUP`](#PG_BACKUP)                     | PGSQL Backup Configuration         |   4   |
 | [`PGSQL`](#pgsql) | [`PG_EXPORTER`](#PG_EXPORTER)                 | PGSQL Indicator Exposer            |  13   |
 | [`PGSQL`](#pgsql) | [`PG_SERVICE`](#PG_SERVICE)                   | PGSQL Service Access               |  16   |
 | [`REDIS`](#redis) | [`REDIS_IDENTITY`](#REDIS_IDENTITY)           | REDIS Identity Parameters          |   3   |
@@ -48,8 +48,7 @@ There are 241 available parameters divide into 4 categories and 32 sections.
 | 100 | [`version`](#)                                                  | [`META`](#meta)                       | string      | G     | pigsty version string                                          |
 | 101 | [`meta_ip`](#)                                                  | [`META`](#meta)                       | ip          | G     | primary meta node ip address                                   |
 | 102 | [`region`](#)                                                   | [`META`](#meta)                       | string      | G     | upstream mirror region: default|china|europe                    |
-| 103 | [`os_version`](#)                                               | [`META`](#meta)                       | int         | G/C/I | enterprise linux release version: 7,8,9                        |
-| 104 | [`proxy_env`](#proxy_env)                                       | [`CONNECT`](#CONNECT)                 | dict        | G     | proxy environment variables                                    |
+| 103 | [`proxy_env`](#proxy_env)                                       | [`META`](#meta)                       | dict        | G     | proxy environment variables                                    |
 | 110 | [`ca_method`](#ca_method)                                       | [`CA`](#ca)                           | enum        | G     | ca mode: none,create,copy,recreate                             |
 | 111 | [`ca_cn`](#ca_cn)                                               | [`CA`](#ca)                           | string      | G     | ca common name, pigsty-ca by default                           |
 | 112 | [`cert_validity`](#cert_validity)                               | [`CA`](#ca)                           | interval    | G     | cert validity, 20 years by default                             |
@@ -164,10 +163,8 @@ There are 241 available parameters divide into 4 categories and 32 sections.
 | 506 | [`pg_instances`](#pg_instances)                                 | [`PG_IDENTITY`](#pg_identity)         | {port:ins}  | I     | PG instance on this node                                       |
 | 507 | [`pg_upstream`](#pg_upstream)                                   | [`PG_IDENTITY`](#pg_identity)         | string      | I     | PG upstream IP                                                 |
 | 508 | [`pg_offline_query`](#pg_offline_query)                         | [`PG_IDENTITY`](#pg_identity)         | bool        | I     | allow offline query?                                           |
-| 509 | [`pg_backup`](#pg_backup)                                       | [`PG_IDENTITY`](#pg_identity)         | bool        | I     | make base backup on this ins?                                  |
-| 510 | [`pg_weight`](#pg_weight)                                       | [`PG_IDENTITY`](#pg_identity)         | int         | I     | relative weight in LB                                          |
-| 511 | [`pg_hostname`](#pg_hostname)                                   | [`PG_IDENTITY`](#pg_identity)         | bool        | C/I   | set PG ins name as hostname                                    |
-| 512 | [`pg_preflight_skip`](#pg_preflight_skip)                       | [`PG_IDENTITY`](#pg_identity)         | bool        | C/A   | skip preflight param validation                                |
+| 509 | [`pg_weight`](#pg_weight)                                       | [`PG_IDENTITY`](#pg_identity)         | int         | I     | relative weight in LB                                          |
+| 510 | [`pg_hostname`](#pg_hostname)                                   | [`PG_IDENTITY`](#pg_identity)         | bool        | C/I   | set PG ins name as hostname                                    |
 | 520 | [`pg_users`](#pg_users)                                         | [`PG_BUSINESS`](#pg_business)         | user[]      | C     | business users definition                                      |
 | 521 | [`pg_databases`](#pg_databases)                                 | [`PG_BUSINESS`](#pg_business)         | database[]  | C     | business databases definition                                  |
 | 522 | [`pg_services_extra`](#pg_services_extra)                       | [`PG_BUSINESS`](#pg_business)         | service[]   | C     | ad hoc service definition                                      |
@@ -185,12 +182,10 @@ There are 241 available parameters divide into 4 categories and 32 sections.
 | 543 | [`pg_dbsu_home`](#pg_dbsu_home)                                 | [`PG_INSTALL`](#pg_install)           | path        | C     | home dir for dbsu                                              |
 | 544 | [`pg_dbsu_ssh_exchange`](#pg_dbsu_ssh_exchange)                 | [`PG_INSTALL`](#pg_install)           | bool        | C     | exchange dbsu ssh keys?                                        |
 | 545 | [`pg_version`](#pg_version)                                     | [`PG_INSTALL`](#pg_install)           | int         | C     | major PG version to be installed                               |
-| 546 | [`pgdg_repo`](#pgdg_repo)                                       | [`PG_INSTALL`](#pg_install)           | bool        | C     | add official PGDG repo?                                        |
-| 547 | [`pg_add_repo`](#pg_add_repo)                                   | [`PG_INSTALL`](#pg_install)           | bool        | C     | add extra upstream PG repo?                                    |
-| 548 | [`pg_bin_dir`](#pg_bin_dir)                                     | [`PG_INSTALL`](#pg_install)           | path        | C     | PG binary dir  `/usr/pgsql/bin` by default                     |
-| 549 | [`pg_log_dir`](#pg_log_dir)                                     | [`PG_INSTALL`](#pg_install)           | path        | C     | postgres log dir, `/pg/data/log` by default                    |
-| 550 | [`pg_packages`](#pg_packages)                                   | [`PG_INSTALL`](#pg_install)           | string[]    | C     | PG packages to be installed                                    |
-| 551 | [`pg_extensions`](#pg_extensions)                               | [`PG_INSTALL`](#pg_install)           | string[]    | C     | PG extension pkgs to be installed                              |
+| 546 | [`pg_bin_dir`](#pg_bin_dir)                                     | [`PG_INSTALL`](#pg_install)           | path        | C     | PG binary dir  `/usr/pgsql/bin` by default                     |
+| 547 | [`pg_log_dir`](#pg_log_dir)                                     | [`PG_INSTALL`](#pg_install)           | path        | C     | postgres log dir, `/pg/data/log` by default                    |
+| 548 | [`pg_packages`](#pg_packages)                                   | [`PG_INSTALL`](#pg_install)           | string[]    | C     | PG packages to be installed                                    |
+| 549 | [`pg_extensions`](#pg_extensions)                               | [`PG_INSTALL`](#pg_install)           | string[]    | C     | PG extension pkgs to be installed                              |
 | 560 | [`pg_safeguard`](#pg_safeguard)                                 | [`PG_BOOTSTRAP`](#pg_bootstrap)       | bool        | C/A   | disable pg instance purge                                      |
 | 561 | [`pg_clean`](#pg_clean)                                         | [`PG_BOOTSTRAP`](#pg_bootstrap)       | bool        | C/A   | purge existing pgsql during init                               |
 | 562 | [`pg_data`](#pg_data)                                           | [`PG_BOOTSTRAP`](#pg_bootstrap)       | path        | C     | pg data dir                                                    |
@@ -238,55 +233,59 @@ There are 241 available parameters divide into 4 categories and 32 sections.
 | 646 | [`pg_reload`](#pg_reload)                                       | [`PG_PROVISION`](#pg_provision)       | bool        | A     | reload config?                                                 |
 | 647 | [`pg_hba_rules`](#pg_hba_rules)                                 | [`PG_PROVISION`](#pg_provision)       | rule[]      | G/C   | global HBA rules                                               |
 | 648 | [`pgbouncer_hba_rules`](#pgbouncer_hba_rules)                   | [`PG_PROVISION`](#pg_provision)       | rule[]      | G/C   | global pgbouncer HBA rules                                     |
-| 650 | [`pg_exporter_config`](#pg_exporter_config)                     | [`PG_EXPORTER`](#pg_exporter)         | string      | C     | pg_exporter config path                                        |
-| 651 | [`pg_exporter_enabled`](#pg_exporter_enabled)                   | [`PG_EXPORTER`](#pg_exporter)         | bool        | C     | pg_exporter enabled ?                                          |
-| 652 | [`pg_exporter_port`](#pg_exporter_port)                         | [`PG_EXPORTER`](#pg_exporter)         | int         | C     | pg_exporter listen address                                     |
-| 653 | [`pg_exporter_params`](#pg_exporter_params)                     | [`PG_EXPORTER`](#pg_exporter)         | string      | C/I   | extra params for pg_exporter url                               |
-| 654 | [`pg_exporter_url`](#pg_exporter_url)                           | [`PG_EXPORTER`](#pg_exporter)         | string      | C/I   | monitor target pgurl (overwrite)                               |
-| 655 | [`pg_exporter_auto_discovery`](#pg_exporter_auto_discovery)     | [`PG_EXPORTER`](#pg_exporter)         | bool        | C/I   | enable auto-database-discovery?                                |
-| 656 | [`pg_exporter_exclude_database`](#pg_exporter_exclude_database) | [`PG_EXPORTER`](#pg_exporter)         | string      | C/I   | excluded list of databases                                     |
-| 657 | [`pg_exporter_include_database`](#pg_exporter_include_database) | [`PG_EXPORTER`](#pg_exporter)         | string      | C/I   | included list of databases                                     |
-| 658 | [`pg_exporter_options`](#pg_exporter_options)                   | [`PG_EXPORTER`](#pg_exporter)         | string      | C/I   | cli args for pg_exporter                                       |
-| 659 | [`pgbouncer_exporter_enabled`](#pgbouncer_exporter_enabled)     | [`PG_EXPORTER`](#pg_exporter)         | bool        | C     | pgbouncer_exporter enabled ?                                   |
-| 660 | [`pgbouncer_exporter_port`](#pgbouncer_exporter_port)           | [`PG_EXPORTER`](#pg_exporter)         | int         | C     | pgbouncer_exporter listen addr?                                |
-| 661 | [`pgbouncer_exporter_url`](#pgbouncer_exporter_url)             | [`PG_EXPORTER`](#pg_exporter)         | string      | C/I   | target pgbouncer url (overwrite)                               |
-| 662 | [`pgbouncer_exporter_options`](#pgbouncer_exporter_options)     | [`PG_EXPORTER`](#pg_exporter)         | string      | C/I   | cli args for pgbouncer exporter                                |
-| 670 | [`pg_services`](#pg_services)                                   | [`PG_SERVICE`](#pg_service)           | service[]   | G/C   | global service definition                                      |
-| 671 | [`haproxy_enabled`](#haproxy_enabled)                           | [`PG_SERVICE`](#pg_service)           | bool        | C/I   | haproxy enabled ?                                              |
-| 672 | [`haproxy_reload`](#haproxy_reload)                             | [`PG_SERVICE`](#pg_service)           | bool        | A     | haproxy reload instead of reset                                |
-| 673 | [`haproxy_auth_enabled`](#haproxy_auth_enabled)                 | [`PG_SERVICE`](#pg_service)           | bool        | G/C   | enable auth for haproxy admin ?                                |
-| 674 | [`haproxy_admin_username`](#haproxy_admin_username)             | [`PG_SERVICE`](#pg_service)           | string      | G     | haproxy admin user name                                        |
-| 675 | [`haproxy_admin_password`](#haproxy_admin_password)             | [`PG_SERVICE`](#pg_service)           | string      | G     | haproxy admin password                                         |
-| 676 | [`haproxy_exporter_port`](#haproxy_exporter_port)               | [`PG_SERVICE`](#pg_service)           | int         | C     | haproxy exporter listen port                                   |
-| 677 | [`haproxy_client_timeout`](#haproxy_client_timeout)             | [`PG_SERVICE`](#pg_service)           | interval    | C     | haproxy client timeout                                         |
-| 678 | [`haproxy_server_timeout`](#haproxy_server_timeout)             | [`PG_SERVICE`](#pg_service)           | interval    | C     | haproxy server timeout                                         |
-| 680 | [`vip_mode`](#vip_mode)                                         | [`PG_SERVICE`](#pg_service)           | enum        | C     | vip working mode                                               |
-| 681 | [`vip_reload`](#vip_reload)                                     | [`PG_SERVICE`](#pg_service)           | bool        | A     | reload vip configuration                                       |
-| 682 | [`vip_address`](#vip_address)                                   | [`PG_SERVICE`](#pg_service)           | string      | C     | vip address used by cluster                                    |
-| 683 | [`vip_cidrmask`](#vip_cidrmask)                                 | [`PG_SERVICE`](#pg_service)           | int         | C     | vip network CIDR length                                        |
-| 684 | [`vip_interface`](#vip_interface)                               | [`PG_SERVICE`](#pg_service)           | string      | C     | vip network interface name                                     |
-| 685 | [`dns_mode`](#dns_mode)                                         | [`PG_SERVICE`](#pg_service)           | enum        | C     | cluster DNS mode                                               |
-| 686 | [`dns_selector`](#dns_selector)                                 | [`PG_SERVICE`](#pg_service)           | string      | C     | cluster DNS ins selector                                       |
-| 700 | [`redis_cluster`](#redis_cluster)                               | [`REDIS_IDENTITY`](#redis_identity)   | string      | C     | redis cluster identity                                         |
-| 701 | [`redis_node`](#redis_node)                                     | [`REDIS_IDENTITY`](#redis_identity)   | int         | I     | redis node identity                                            |
-| 702 | [`redis_instances`](#redis_instances)                           | [`REDIS_IDENTITY`](#redis_identity)   | instance[]  | I     | redis instances definition on this node                        |
-| 710 | [`redis_fs_main`](#redis_fs_main)                               | [`REDIS_NODE`](#redis_node)           | path        | C     | main data disk for redis                                       |
-| 711 | [`redis_exporter_enabled`](#redis_exporter_enabled)             | [`REDIS_NODE`](#redis_node)           | bool        | C     | install redis exporter on redis nodes                          |
-| 712 | [`redis_exporter_port`](#redis_exporter_port)                   | [`REDIS_NODE`](#redis_node)           | int         | C     | default port for redis exporter                                |
-| 713 | [`redis_exporter_options`](#redis_exporter_options)             | [`REDIS_NODE`](#redis_node)           | string      | C/I   | default cli args for redis exporter                            |
-| 720 | [`redis_safeguard`](#redis_safeguard)                           | [`REDIS_PROVISION`](#redis_provision) | bool        | C     | set to true to disable purge                                   |
-| 721 | [`redis_clean`](#redis_clean)                                   | [`REDIS_PROVISION`](#redis_provision) | bool        | C     | purge existing redis during init                               |
-| 722 | [`redis_rmdata`](#redis_clean)                                  | [`REDIS_PROVISION`](#redis_provision) | bool        | C     | remove redis data dir with it?                                 |
-| 723 | [`redis_mode`](#redis_mode)                                     | [`REDIS_PROVISION`](#redis_provision) | enum        | C     | standalone,cluster,sentinel                                    |
-| 724 | [`redis_conf`](#redis_conf)                                     | [`REDIS_PROVISION`](#redis_provision) | string      | C     | which config template will be used                             |
-| 725 | [`redis_bind_address`](#redis_bind_address)                     | [`REDIS_PROVISION`](#redis_provision) | ip          | C     | e.g 0.0.0.0, empty will use inventory_hostname as bind address |
-| 726 | [`redis_max_memory`](#redis_max_memory)                         | [`REDIS_PROVISION`](#redis_provision) | size        | C/I   | max memory used by each redis instance                         |
-| 727 | [`redis_mem_policy`](#redis_mem_policy)                         | [`REDIS_PROVISION`](#redis_provision) | enum        | C     | memory eviction policy                                         |
-| 728 | [`redis_password`](#redis_password)                             | [`REDIS_PROVISION`](#redis_provision) | string      | C     | empty password disable password auth (masterauth & requirepass) |
-| 729 | [`redis_rdb_save`](#redis_rdb_save)                             | [`REDIS_PROVISION`](#redis_provision) | string[]    | C     | RDB save cmd, disable with empty  array                        |
-| 730 | [`redis_aof_enabled`](#redis_aof_enabled)                       | [`REDIS_PROVISION`](#redis_provision) | bool        | C     | enable redis AOF                                               |
-| 731 | [`redis_rename_commands`](#redis_rename_commands)               | [`REDIS_PROVISION`](#redis_provision) | object      | C     | rename dangerous commands                                      |
-| 732 | [`redis_cluster_replicas`](#redis_cluster_replicas)             | [`REDIS_PROVISION`](#redis_provision) | int         | C     | how much replicas per master in redis cluster ?                |
+| 650 | [`pgbackrest_enabled`](#pgbackrest_enabled)                     | [`PG_BACKUP`](#pg_backup)             | bool        | C     | pgbackrest enabled ?                                           |
+| 651 | [`pgbackrest_clean`](#pgbackrest_clean)                         | [`PG_BACKUP`](#pg_backup)             | bool        | C     | remove pgbackrest data during init ?                           |
+| 652 | [`pgbackrest_log_dir`](#pgbackrest_log_dir)                     | [`PG_BACKUP`](#pg_backup)             | path        | C     | pgbackrest log dir, /pg/log by default                         |
+| 653 | [`pgbackrest_repo`](#pgbackrest_repo)                           | [`PG_BACKUP`](#pg_backup)             | string      | C     | pgbackrest backup repo config                                  |
+| 660 | [`pg_exporter_config`](#pg_exporter_config)                     | [`PG_EXPORTER`](#pg_exporter)         | string      | C     | pg_exporter config path                                        |
+| 661 | [`pg_exporter_enabled`](#pg_exporter_enabled)                   | [`PG_EXPORTER`](#pg_exporter)         | bool        | C     | pg_exporter enabled ?                                          |
+| 662 | [`pg_exporter_port`](#pg_exporter_port)                         | [`PG_EXPORTER`](#pg_exporter)         | int         | C     | pg_exporter listen address                                     |
+| 663 | [`pg_exporter_params`](#pg_exporter_params)                     | [`PG_EXPORTER`](#pg_exporter)         | string      | C/I   | extra params for pg_exporter url                               |
+| 664 | [`pg_exporter_url`](#pg_exporter_url)                           | [`PG_EXPORTER`](#pg_exporter)         | string      | C/I   | monitor target pgurl (overwrite)                               |
+| 665 | [`pg_exporter_auto_discovery`](#pg_exporter_auto_discovery)     | [`PG_EXPORTER`](#pg_exporter)         | bool        | C/I   | enable auto-database-discovery?                                |
+| 666 | [`pg_exporter_exclude_database`](#pg_exporter_exclude_database) | [`PG_EXPORTER`](#pg_exporter)         | string      | C/I   | excluded list of databases                                     |
+| 667 | [`pg_exporter_include_database`](#pg_exporter_include_database) | [`PG_EXPORTER`](#pg_exporter)         | string      | C/I   | included list of databases                                     |
+| 668 | [`pg_exporter_options`](#pg_exporter_options)                   | [`PG_EXPORTER`](#pg_exporter)         | string      | C/I   | cli args for pg_exporter                                       |
+| 669 | [`pgbouncer_exporter_enabled`](#pgbouncer_exporter_enabled)     | [`PG_EXPORTER`](#pg_exporter)         | bool        | C     | pgbouncer_exporter enabled ?                                   |
+| 670 | [`pgbouncer_exporter_port`](#pgbouncer_exporter_port)           | [`PG_EXPORTER`](#pg_exporter)         | int         | C     | pgbouncer_exporter listen addr?                                |
+| 671 | [`pgbouncer_exporter_url`](#pgbouncer_exporter_url)             | [`PG_EXPORTER`](#pg_exporter)         | string      | C/I   | target pgbouncer url (overwrite)                               |
+| 672 | [`pgbouncer_exporter_options`](#pgbouncer_exporter_options)     | [`PG_EXPORTER`](#pg_exporter)         | string      | C/I   | cli args for pgbouncer exporter                                |
+| 680 | [`pg_services`](#pg_services)                                   | [`PG_SERVICE`](#pg_service)           | service[]   | G/C   | global service definition                                      |
+| 681 | [`haproxy_enabled`](#haproxy_enabled)                           | [`PG_SERVICE`](#pg_service)           | bool        | C/I   | haproxy enabled ?                                              |
+| 682 | [`haproxy_reload`](#haproxy_reload)                             | [`PG_SERVICE`](#pg_service)           | bool        | A     | haproxy reload instead of reset                                |
+| 683 | [`haproxy_auth_enabled`](#haproxy_auth_enabled)                 | [`PG_SERVICE`](#pg_service)           | bool        | G/C   | enable auth for haproxy admin ?                                |
+| 684 | [`haproxy_admin_username`](#haproxy_admin_username)             | [`PG_SERVICE`](#pg_service)           | string      | G     | haproxy admin user name                                        |
+| 685 | [`haproxy_admin_password`](#haproxy_admin_password)             | [`PG_SERVICE`](#pg_service)           | string      | G     | haproxy admin password                                         |
+| 686 | [`haproxy_exporter_port`](#haproxy_exporter_port)               | [`PG_SERVICE`](#pg_service)           | int         | C     | haproxy exporter listen port                                   |
+| 687 | [`haproxy_client_timeout`](#haproxy_client_timeout)             | [`PG_SERVICE`](#pg_service)           | interval    | C     | haproxy client timeout                                         |
+| 688 | [`haproxy_server_timeout`](#haproxy_server_timeout)             | [`PG_SERVICE`](#pg_service)           | interval    | C     | haproxy server timeout                                         |
+| 690 | [`vip_mode`](#vip_mode)                                         | [`PG_SERVICE`](#pg_service)           | enum        | C     | vip working mode                                               |
+| 691 | [`vip_reload`](#vip_reload)                                     | [`PG_SERVICE`](#pg_service)           | bool        | A     | reload vip configuration                                       |
+| 692 | [`vip_address`](#vip_address)                                   | [`PG_SERVICE`](#pg_service)           | string      | C     | vip address used by cluster                                    |
+| 693 | [`vip_cidrmask`](#vip_cidrmask)                                 | [`PG_SERVICE`](#pg_service)           | int         | C     | vip network CIDR length                                        |
+| 694 | [`vip_interface`](#vip_interface)                               | [`PG_SERVICE`](#pg_service)           | string      | C     | vip network interface name                                     |
+| 695 | [`dns_mode`](#dns_mode)                                         | [`PG_SERVICE`](#pg_service)           | enum        | C     | cluster DNS mode                                               |
+| 696 | [`dns_selector`](#dns_selector)                                 | [`PG_SERVICE`](#pg_service)           | string      | C     | cluster DNS ins selector                                       |
+| 800 | [`redis_cluster`](#redis_cluster)                               | [`REDIS_IDENTITY`](#redis_identity)   | string      | C     | redis cluster identity                                         |
+| 801 | [`redis_node`](#redis_node)                                     | [`REDIS_IDENTITY`](#redis_identity)   | int         | I     | redis node identity                                            |
+| 802 | [`redis_instances`](#redis_instances)                           | [`REDIS_IDENTITY`](#redis_identity)   | instance[]  | I     | redis instances definition on this node                        |
+| 810 | [`redis_fs_main`](#redis_fs_main)                               | [`REDIS_NODE`](#redis_node)           | path        | C     | main data disk for redis                                       |
+| 811 | [`redis_exporter_enabled`](#redis_exporter_enabled)             | [`REDIS_NODE`](#redis_node)           | bool        | C     | install redis exporter on redis nodes                          |
+| 812 | [`redis_exporter_port`](#redis_exporter_port)                   | [`REDIS_NODE`](#redis_node)           | int         | C     | default port for redis exporter                                |
+| 813 | [`redis_exporter_options`](#redis_exporter_options)             | [`REDIS_NODE`](#redis_node)           | string      | C/I   | default cli args for redis exporter                            |
+| 820 | [`redis_safeguard`](#redis_safeguard)                           | [`REDIS_PROVISION`](#redis_provision) | bool        | C     | set to true to disable purge                                   |
+| 821 | [`redis_clean`](#redis_clean)                                   | [`REDIS_PROVISION`](#redis_provision) | bool        | C     | purge existing redis during init                               |
+| 822 | [`redis_rmdata`](#redis_clean)                                  | [`REDIS_PROVISION`](#redis_provision) | bool        | C     | remove redis data dir with it?                                 |
+| 823 | [`redis_mode`](#redis_mode)                                     | [`REDIS_PROVISION`](#redis_provision) | enum        | C     | standalone,cluster,sentinel                                    |
+| 824 | [`redis_conf`](#redis_conf)                                     | [`REDIS_PROVISION`](#redis_provision) | string      | C     | which config template will be used                             |
+| 825 | [`redis_bind_address`](#redis_bind_address)                     | [`REDIS_PROVISION`](#redis_provision) | ip          | C     | e.g 0.0.0.0, empty will use inventory_hostname as bind address |
+| 826 | [`redis_max_memory`](#redis_max_memory)                         | [`REDIS_PROVISION`](#redis_provision) | size        | C/I   | max memory used by each redis instance                         |
+| 827 | [`redis_mem_policy`](#redis_mem_policy)                         | [`REDIS_PROVISION`](#redis_provision) | enum        | C     | memory eviction policy                                         |
+| 828 | [`redis_password`](#redis_password)                             | [`REDIS_PROVISION`](#redis_provision) | string      | C     | empty password disable password auth (masterauth & requirepass) |
+| 829 | [`redis_rdb_save`](#redis_rdb_save)                             | [`REDIS_PROVISION`](#redis_provision) | string[]    | C     | RDB save cmd, disable with empty  array                        |
+| 830 | [`redis_aof_enabled`](#redis_aof_enabled)                       | [`REDIS_PROVISION`](#redis_provision) | bool        | C     | enable redis AOF                                               |
+| 831 | [`redis_rename_commands`](#redis_rename_commands)               | [`REDIS_PROVISION`](#redis_provision) | object      | C     | rename dangerous commands                                      |
+| 832 | [`redis_cluster_replicas`](#redis_cluster_replicas)             | [`REDIS_PROVISION`](#redis_provision) | int         | C     | how much replicas per master in redis cluster ?                |
 
 
 
@@ -348,20 +347,6 @@ Upstream mirror region. type: `string`, default value: `"default"`
 If a region other than `default` is set, and there's a corresponding entry in `repo_upstream.[repo].baseurl`, it will be used instead of `default`.
 
 For example, if `china` is used,  pigsty will use China mirrors designated in [`repo_upstream`](#repo_upstream) if applicable.
-
-
-
-
-### `os_release`
-
-RHEL release version. type: `int`, default value "7"
-
-Pigsty will detect and overwrite RHEL releasever during runtime.
-
-Supported values are: 7,8,9
-
-
-
 
 
 
@@ -2278,15 +2263,6 @@ More practical for cases with a small number of ins (one primary & one replica),
 
 
 
-### `pg_backup`
-
-Store cold standbys on the ins, type: `bool`, level: I, default value: `false`.
-
-Not implemented, the tag bit is reserved and the ins node with this tag is used to store the base cold standby.
-
-
-
-
 ### `pg_weight`
 
 The relative weight of the ins in load balancing, type: `int`, level: I, default value: `100`.
@@ -2305,13 +2281,6 @@ Use the PG ins name and cluster name as the node's name and cluster name when in
 When using the node: PG 1:1 exclusive deploy mode, you can assign the identity of the PG ins to the node, making the node consistent with the PG's monitor identity.
 
 
-
-
-### `pg_preflight_skip`
-
-Skip preflight param validation, type: `bool`, level: C/A, default value: `false`.
-
-If not initializing a new cluster, the task of Patroni and Postgres initialization can be completely skipped with this parameter.
 
 
 
@@ -2596,6 +2565,7 @@ It is highly recommended to change this parameter when deploying in production e
 
 
 ----------------
+
 ## `PG_INSTALL`
 
 PG Install is responsible for completing the installation of all PostgreSQL dependencies on a machine with the base software. The user can configure the name, ID, privileges, and access of the dbsu, configure the sources used for the installation, configure the installation address, the version to be installed, and the required pkgs and extensions plugins.
@@ -2659,24 +2629,6 @@ Installed major PG version, type: `int`, level: C, default value: `14`.
 The current instance's installed a major PG version. Default is 14, supported as low as 10.
 
 Note that PostgreSQL physical stream replication cannot span major versions, please configure this variable at the global/cluster level to ensure that all ins within the entire cluster have the same major version number.
-
-
-
-
-### `pgdg_repo`
-
-Add the official PG repo? , type: `bool`, level: C, default value: `false`.
-
-Use this option to download and install PostgreSQL-related pkgs directly from official Internet repos without local repos.
-
-
-
-
-### `pg_add_repo`
-
-Add PG-related upstream repos? , type: `bool`, level: C, default value: `false`
-
-If used, the official PGDG repo will be added before installing PostgreSQL.
 
 
 
@@ -3387,6 +3339,59 @@ The default Pgbouncer HBA rules are simple:
 
 Users can customize it.
 
+
+
+
+
+----------------
+
+## `PG_BACKUP`
+
+PG Backup will setup WAL archive and local backup repo using [pgbackrest](https://pgbackrest.org/).
+
+
+
+### `pgbackrest_enabled`
+
+Enable PgBackrest, type: `bool`, level: C, default value: `true`.
+
+Pigsty will setup pgbackrest on all postgres instance, if disabled, wal archive will be managed with shell scripts.
+
+
+
+
+### `pgbackrest_clean`
+
+Whether removing existing local pgbackrest data during init? type: `bool`, level: C, default value: `true`.
+
+
+
+
+### `pgbackrest_log_dir`
+
+pgbackrest log dir, type: `path`, level: C, default value: `/pg/log`.
+
+RPM default values are `/var/log/pgbackrest`, use `/pg/log` instead.
+
+Promtail will collect these logs.
+
+
+
+
+### `pgbackrest_repo`
+
+pgbackrest repo definition, type: `string`, level: C, default value:
+
+```yaml
+  repo1-path=/pg/backup/
+  repo1-retention-full-type=time
+  repo1-retention-full=14
+  repo1-retention-diff=3
+```
+
+Pigsty will create a default local repo on all pgsql instances among cluster.
+
+But only the one on primary is used. Other repo are prepared after failover/switchover.
 
 
 
