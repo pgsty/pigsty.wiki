@@ -28,7 +28,7 @@
 
 ------------------------------
 
-## v1.6.0-b3
+## v1.6.0-b4
 
 v1.6.0 Compatibility & Security & Maintainability Enhancement
 
@@ -87,7 +87,7 @@ v1.6.0 Compatibility & Security & Maintainability Enhancement
 
 **API Changes**
 
-add 20 parameters, remove 4 parameters
+add 24 parameters, remove 8 parameters
 
 - `INFRA`.`META`.`meta_ip`                           : primary meta node ip address
 - `INFRA`.`META`.`region`                            : upstream mirror region: default|china|europe 
@@ -109,6 +109,10 @@ add 20 parameters, remove 4 parameters
 - `PGSQL`.`PG_BOOTSTRAP`.`pg_sslmode`                : SSL for pg: disable|allow|prefer|require|verify-ca|verify-full
 - `PGSQL`.`PG_BOOTSTRAP`.`pgbouncer_log_dir`         : pgbouncer log dir, `/var/log/pgbouncer` by default
 - `PGSQL`.`PG_BOOTSTRAP`.`pgbouncer_auth_query`      : if enabled, query pg_authid table to retrieve biz users instead of populating userlist
+- `PGSQL`.`PG_BACKUP`.`pgbackrest_enabled`           : pgbackrest enabled ?
+- `PGSQL`.`PG_BACKUP`.`pgbackrest_clean`             : remove pgbackrest data during init ?
+- `PGSQL`.`PG_BACKUP`.`pgbackrest_log_dir`           : pgbackrest log dir, `/pg/log` by default
+- `PGSQL`.`PG_BACKUP`.`pgbackrest_repo`              : pgbackrest backup repo config
 
 **Removed Parameters**
 
@@ -116,7 +120,10 @@ add 20 parameters, remove 4 parameters
 - `INFRA`.`CA`.`ca_cert`: ca cert filename, now fixed as `ca.key`
 - `INFRA`.`CA`.`ca_key`: ca key filename, now fixed as `ca.key`
 - `INFRA`.`REPO`.`repo_upstreams`: replaced by `repo_upstream`
-
+- `PGSQL`.`PG_INSTALL`.`pgdg_repo`: now taken care by node playbooks
+- `PGSQL`.`PG_INSTALL`.`pg_add_repo`: now taken care by node playbooks
+- `PGSQL`.`PG_IDENTITY`.`pg_backup`: not used and conflict with section name
+- `PGSQL`.`PG_IDENTITY`.`pg_preflight_skip`: not used anymore, replace by `pg_id`
 
 
 
