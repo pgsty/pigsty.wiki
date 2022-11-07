@@ -63,41 +63,43 @@ For examples:
 
 ## Category
 
-Pigsty contains 200+ parameters divided into four major categories: [INFRA](v-infra.md), [NODES](Parameter#nodes), [PGSQL](v-pgsql.md), and [REDIS](Parameter#redis).
+Pigsty contains 241 parameters divided into four major categories: 
+[INFRA](v-infra.md), [NODES](Parameter#nodes), [PGSQL](v-pgsql.md), and [REDIS](Parameter#redis) and 32 sub sections.
 
-| Category                      | Section                                                   | Description                        | Count |
-|-------------------------------|-----------------------------------------------------------|------------------------------------|:-----:|
-| [`INFRA`](Parameter#infra) | [`META`](Parameter#META)                               | Metadata of deployment             |   4   |
-| [`INFRA`](Parameter#infra) | [`CONNECT`](Parameter#CONNECT)                         | Connection parameters              |   1   |
-| [`INFRA`](Parameter#infra) | [`REPO`](Parameter#REPO)                               | Local source infra                 |   7   |
-| [`INFRA`](Parameter#infra) | [`CA`](Parameter#CA)                                   | Public-Private Key Infra           |   5   |
-| [`INFRA`](Parameter#infra) | [`NGINX`](Parameter#NGINX)                             | Nginx Web Server                   |   5   |
-| [`INFRA`](Parameter#infra) | [`NAMESERVER`](Parameter#NAMESERVER)                   | DNS Server                         |   2   |
-| [`INFRA`](Parameter#infra) | [`PROMETHEUS`](Parameter#PROMETHEUS)                   | Monitoring Time Series Database    |   8   |
-| [`INFRA`](Parameter#infra) | [`EXPORTER`](Parameter#EXPORTER)                       | Universal Exporter Config          |   3   |
-| [`INFRA`](Parameter#infra) | [`GRAFANA`](Parameter#GRAFANA)                         | Grafana Visualization Platform     |   9   |
-| [`INFRA`](Parameter#infra) | [`LOKI`](Parameter#LOKI)                               | Loki log collection platform       |   6   |
-| [`INFRA`](Parameter#infra) | [`DCS`](Parameter#DCS)                                 | Distributed Config Storage Meta DB |   7   |
-| [`NODES`](Parameter#nodes) | [`NODE_IDENTITY`](Parameter#NODE_IDENTITY)             | Node identity parameters           |   5   |
-| [`NODES`](Parameter#nodes) | [`NODE_DNS`](Parameter#NODE_DNS)                       | Node Domain Name Resolution        |   5   |
-| [`NODES`](Parameter#nodes) | [`NODE_REPO`](Parameter#NODE_REPO)                     | Node Upstream Repo                 |   3   |
-| [`NODES`](Parameter#nodes) | [`NODE_PACKAGE`](Parameter#NODE_PACKAGE)               | Node Packages                      |   4   |
-| [`NODES`](Parameter#nodes) | [`NODE_KERNEL_MODULES`](Parameter#NODE_KERNEL_MODULES) | Node Kernel Module                 |   1   |
-| [`NODES`](Parameter#nodes) | [`NODE_TUNE`](Parameter#NODE_TUNE)                     | Node parameter tuning              |   9   |
-| [`NODES`](Parameter#nodes) | [`NODE_ADMIN`](Parameter#NODE_ADMIN)                   | Node Admin User                    |   7   |
-| [`NODES`](Parameter#nodes) | [`NODE_TIME`](Parameter#NODE_TIME)                     | Node time zone and time sync       |   6   |
-| [`NODES`](Parameter#nodes) | [`DOCKER`](Parameter#DOCKER)                           | Docker daemon on node              |   4   |
-| [`NODES`](Parameter#nodes) | [`NODE_EXPORTER`](Parameter#NODE_EXPORTER)             | Node Indicator Exposer             |   3   |
-| [`NODES`](Parameter#nodes) | [`PROMTAIL`](Parameter#PROMTAIL)                       | Log collection component           |   5   |
-| [`PGSQL`](Parameter#pgsql) | [`PG_IDENTITY`](Parameter#PG_IDENTITY)                 | PGSQL Identity Parameters          |  13   |
-| [`PGSQL`](Parameter#pgsql) | [`PG_BUSINESS`](Parameter#PG_BUSINESS)                 | PGSQL Business Object Definition   |  11   |
-| [`PGSQL`](Parameter#pgsql) | [`PG_INSTALL`](Parameter#PG_INSTALL)                   | PGSQL Installation                 |  12   |
-| [`PGSQL`](Parameter#pgsql) | [`PG_BOOTSTRAP`](Parameter#PG_BOOTSTRAP)               | PGSQL Cluster Initialization       |  38   |
-| [`PGSQL`](Parameter#pgsql) | [`PG_PROVISION`](Parameter#PG_PROVISION)               | PGSQL Cluster Provisioning         |   9   |
-| [`PGSQL`](Parameter#pgsql) | [`PG_EXPORTER`](Parameter#PG_EXPORTER)                 | PGSQL Indicator Exposer            |  13   |
-| [`PGSQL`](Parameter#pgsql) | [`PG_SERVICE`](Parameter#PG_SERVICE)                   | PGSQL Service Access               |  16   |
-| [`REDIS`](Parameter#redis) | [`REDIS_IDENTITY`](Parameter#REDIS_IDENTITY)           | REDIS Identity Parameters          |   3   |
-| [`REDIS`](Parameter#redis) | [`REDIS_PROVISION`](Parameter#REDIS_PROVISION)         | REDIS Cluster Provisioning         |  14   |
-| [`REDIS`](Parameter#redis) | [`REDIS_EXPORTER`](Parameter#REDIS_EXPORTER)           | REDIS Indicator Exposer            |   3   |
+
+| Category          | Section                                       | Description                        | Count |
+|-------------------|-----------------------------------------------|------------------------------------|:-----:|
+| [`INFRA`](#infra) | [`META`](#META)                               | Metadata                           |   4   |
+| [`INFRA`](#infra) | [`REPO`](#REPO)                               | Local source infra                 |   7   |
+| [`INFRA`](#infra) | [`CA`](#CA)                                   | Public-Private Key Infra           |   5   |
+| [`INFRA`](#infra) | [`NGINX`](#NGINX)                             | Nginx Web Server                   |   5   |
+| [`INFRA`](#infra) | [`NAMESERVER`](#NAMESERVER)                   | DNS Server                         |   2   |
+| [`INFRA`](#infra) | [`PROMETHEUS`](#PROMETHEUS)                   | Monitoring Time Series Database    |   8   |
+| [`INFRA`](#infra) | [`EXPORTER`](#EXPORTER)                       | Universal Exporter Config          |   3   |
+| [`INFRA`](#infra) | [`GRAFANA`](#GRAFANA)                         | Grafana Visualization Platform     |   9   |
+| [`INFRA`](#infra) | [`LOKI`](#LOKI)                               | Loki log collection platform       |   6   |
+| [`INFRA`](#infra) | [`DCS`](#DCS)                                 | Distributed Config Storage Meta DB |   7   |
+| [`NODES`](#nodes) | [`NODE_IDENTITY`](#NODE_IDENTITY)             | Node identity parameters           |   5   |
+| [`NODES`](#nodes) | [`NODE_DNS`](#NODE_DNS)                       | Node Domain Name Resolution        |   5   |
+| [`NODES`](#nodes) | [`NODE_REPO`](#NODE_REPO)                     | Node Upstream Repo                 |   3   |
+| [`NODES`](#nodes) | [`NODE_PACKAGE`](#NODE_PACKAGE)               | Node Packages                      |   4   |
+| [`NODES`](#nodes) | [`NODE_KERNEL_MODULES`](#NODE_KERNEL_MODULES) | Node Kernel Module                 |   1   |
+| [`NODES`](#nodes) | [`NODE_TUNE`](#NODE_TUNE)                     | Node parameter tuning              |   9   |
+| [`NODES`](#nodes) | [`NODE_ADMIN`](#NODE_ADMIN)                   | Node Admin User                    |   7   |
+| [`NODES`](#nodes) | [`NODE_TIME`](#NODE_TIME)                     | Node time zone and time sync       |   6   |
+| [`NODES`](#nodes) | [`DOCKER`](#DOCKER)                           | Docker daemon on node              |   4   |
+| [`NODES`](#nodes) | [`NODE_EXPORTER`](#NODE_EXPORTER)             | Node Indicator Exposer             |   3   |
+| [`NODES`](#nodes) | [`PROMTAIL`](#PROMTAIL)                       | Log collection component           |   5   |
+| [`PGSQL`](#pgsql) | [`PG_IDENTITY`](#PG_IDENTITY)                 | PGSQL Identity Parameters          |  11   |
+| [`PGSQL`](#pgsql) | [`PG_BUSINESS`](#PG_BUSINESS)                 | PGSQL Business Object Definition   |  11   |
+| [`PGSQL`](#pgsql) | [`PG_INSTALL`](#PG_INSTALL)                   | PGSQL Installation                 |  10   |
+| [`PGSQL`](#pgsql) | [`PG_BOOTSTRAP`](#PG_BOOTSTRAP)               | PGSQL Cluster Initialization       |  38   |
+| [`PGSQL`](#pgsql) | [`PG_PROVISION`](#PG_PROVISION)               | PGSQL Cluster Provisioning         |   9   |
+| [`PGSQL`](#pgsql) | [`PG_BACKUP`](#PG_BACKUP)                     | PGSQL Backup Configuration         |   4   |
+| [`PGSQL`](#pgsql) | [`PG_EXPORTER`](#PG_EXPORTER)                 | PGSQL Indicator Exposer            |  13   |
+| [`PGSQL`](#pgsql) | [`PG_SERVICE`](#PG_SERVICE)                   | PGSQL Service Access               |  16   |
+| [`REDIS`](#redis) | [`REDIS_IDENTITY`](#REDIS_IDENTITY)           | REDIS Identity Parameters          |   3   |
+| [`REDIS`](#redis) | [`REDIS_PROVISION`](#REDIS_PROVISION)         | REDIS Cluster Provisioning         |  14   |
+| [`REDIS`](#redis) | [`REDIS_EXPORTER`](#REDIS_EXPORTER)           | REDIS Indicator Exposer            |   3   |
 
 Check [parameter](Parameter) for detailed usage.
