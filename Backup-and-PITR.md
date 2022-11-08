@@ -1,14 +1,12 @@
+Pigsty uses [pgbackrest](https://pgbackrest.org/) for PITR backup & restore.
 
-
-Pigsty use [pgbackrest](https://pgbackrest.org/) for PITR backup & restore.
-
- In the case of a hardware failure, physical replica failover could be the best choice. whereas  for data corruption scenarios (whether machine or human in origin) Point-in-Time Recovery (PITR) is often more appropriate.
+In the case of a hardware failure, a physical replica failover could be the best choice. whereas for data corruption scenarios (whether machine or human in origin), Point-in-Time Recovery (PITR) is often more appropriate.
 
 
 
 ## Quick Start
 
-Use following command to perform [backup](https://pgbackrest.org/command.html#command-backup):
+Use the following command to perform [backup](https://pgbackrest.org/command.html#command-backup):
 
 ```bash
 # stanza name = {{ pg_cluster }} by default
@@ -21,7 +19,7 @@ pgbr-incr   # make an incremental  backup (usually every day)
 pgbr-diff   # make a differential backup (not often used)
 ```
 
-Use following command to print backup info:
+Use the following command to print backup info:
 
 ```bash
 pgbr info  # print backup info
@@ -56,10 +54,10 @@ stanza: pg-meta
 
 ### Restore
 
-Using following command to perform [restore](https://pgbackrest.org/command.html#command-restore)
+Use the following command to perform [restore](https://pgbackrest.org/command.html#command-restore)
 
 ```bash
-# restore to latest available point (e.g. hardware failure)
+# restore to the latest available point (e.g. hardware failure)
 pgbackrest --stanza=pg-meta restore
 
 # PITR to specific time point (e.g. drop table by accident)
@@ -86,3 +84,6 @@ pg-s       # print postgres status
 pg-start   # pg_ctl -D /pg/data start
 pg-up      # sudo systemctl start patroni
 ```
+
+
+
