@@ -4,7 +4,7 @@ In the case of a hardware failure, a physical replica failover could be the best
 
 
 
-## Quick Start
+## Backup
 
 Use the following command to perform [backup](https://pgbackrest.org/command.html#command-backup):
 
@@ -52,7 +52,7 @@ stanza: pg-meta
 
 </details>
 
-### Restore
+## Restore
 
 Use the following command to perform [restore](https://pgbackrest.org/command.html#command-restore)
 
@@ -86,4 +86,41 @@ pg-up      # sudo systemctl start patroni
 ```
 
 
+
+
+## Policy
+
+You can customize your backup policy with `node_crontab` and `pgbackrest_repo`
+
+* schedule full or incr backup with crontab
+* setup backup retension policy with `pgbackrest_repo`
+
+You can use `node_crontab` to setup backup crontab for cluster **primary**. For example:
+
+```yaml
+pg-meta:
+  hosts:
+    10.10.10.10:
+      pg_seq: 1
+      pg_role: primary
+      node_crontab: # full backup every monday 3am, incr backup every day 1am (on primary)
+        - '00 01 * * *   postgres pgbackrest --stanza=pg-meta backup --type=incr'
+        - '00 03 * * MON postgres pgbackrest --stanza=pg-meta backup --type=full'
+```
+
+It will take full backup every monday at 3am, and incr backup every day 1am (on primary)
+
+And the default values for `pgbackrest_repo` is 
+
+```yaml
+pgbackrest_repo: |               # pgbackrest backup repo config
+  repo1-path=/pg/backup/
+  repo1-retention-full-type=time
+  repo1-retention-full=14
+  repo1-retention-diff=3
+```
+
+Which keeps full backups for 14 days. Means your PITR recovery range is from two weeks ago.
+
+Setup backup policy according to your hardwares. Consider using a large, cheap HDD dedicate for backup.
 
