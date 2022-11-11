@@ -52,6 +52,7 @@ v1.6.0 Compatibility & Security & Maintainability Enhancement
 * SSL for etcd/consul by @alemacci
 * SSL for postgres/pgbouncer/pg_exporter
 * scram-sha-256 auth for postgres by @alemacci
+* redact password in postgres logs
 
 **Maintainability**
 
