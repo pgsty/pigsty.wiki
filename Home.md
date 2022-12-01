@@ -1,4 +1,4 @@
-> **Battery-Included PostgreSQL, open-source RDS of your own.**
+> **Battery-Included PostgreSQL, Free RDS of your own.**
 >
 > | [Installation](Installation) | [Configuration](#Configuration) | [Parameter](Parameter) | [Playbook](Playbook) | 
 >
