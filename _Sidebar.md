@@ -4,11 +4,13 @@
 - [Installation](Installation)
 - [Configuration](Configuration)
 - [Module: INFRA](INFRA)
+  - Concept
 - [Module: NODE](NODE)
 - [Module: PGSQL](PGSQL)
   - Concept
   - Deploy
   - Config
+  - Administration
   - Playbook
   - Monitor
   - SOP
@@ -19,5 +21,14 @@
 - [Module: MINIO](ETCD)
 - [Playbook](Playbook)
 - [Provisioning](Provisioning)
+- [Application]
+  - Docker App
+  - Visualization
+  - PGAdmin4
+  - Bytebase
+  - PostgREST
+  - JupyterLab
+  - Gitea
+  - Wiki.js
 - [Community](Community)
 - [Release Note](ReleaseNote)
