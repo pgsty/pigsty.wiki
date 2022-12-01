@@ -1,34 +1,30 @@
-- [Home](Home)
-- [Overview](Overview)
-- [Architecture](Architecture)
-- [Installation](Installation)
-- [Configuration](Configuration)
-- [Module: INFRA](INFRA)
-  - Concept
-- [Module: NODE](NODE)
-- [Module: PGSQL](PGSQL)
-  - Concept
-  - Deploy
-  - Config
-  - Administration
-  - Playbook
-  - Monitor
-  - SOP
-  - Migration
-  - Parameter
-- [Module: REDIS](REDIS)
-- [Module: ETCD](ETCD)
-- [Module: MINIO](ETCD)
-- [Playbook](Playbook)
-- [Provisioning](Provisioning)
-- [Application]
-  - Docker App
-  - Visualization
-  - PGAdmin4
-  - Bytebase
-  - PostgREST
-  - JupyterLab
-  - Gitea
-  - Wiki.js
-- [Community](Community)
-- [Release Note](ReleaseNote)
+
+[Home](Home)
+
+[Overview](Overview)
+
+[Architecture](Architecture)
+
+[Installation](Installation)
+
+[Configuration](Configuration)
+
+[Module: INFRA](INFRA)
+
+[Module: NODE](NODE)
+
+[Module: PGSQL](PGSQL)
+
+[Module: REDIS](REDIS)
+
+[Module: ETCD](ETCD)
+
+[Module: MINIO](ETCD)
+
+[Playbook](Playbook)
+
+[Provisioning](Provisioning)
+
+[Community](Community)
+
+[Release Note](ReleaseNote)
