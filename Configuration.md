@@ -8,14 +8,16 @@ Each pigsty deployment has a corresponding config **inventory**. It could be sto
 The inventory consists of two parts: **global vars** & multiple **group definitions**. You can define new clusters with inventory groups: `all.children[array]`. And describe infra and set global default parameters for clusters with global vars: `all.vars[object]`. Which may look like this:
 
 ```yaml
-all:                # Top-level object: all
-  vars: {...}       # Global Parameters
-  children:         # Group Definitions
-    meta:           # Group Definition: 'meta'
-      hosts: {...}  # Group membership for 'meta'
-      vars:  {...}  # Group Parameters for 'meta'
-    pg-meta: {...}  # Group Definition: 'pg-meta'
-    pg-test: {...}  # Group Definition: 'pg-test'
+all:                  # Top-level object: all
+  vars: {...}         # Global Parameters
+  children:           # Group Definitions
+    infra:            # Group Definition: 'infra'
+      hosts: {...}    # Group Membership: 'infra'
+      vars:  {...}    # Group Parameters: 'infra'
+    etcd:    {...}    # Group Definition: 'etcd'
+    pg-meta: {...}    # Group Definition: 'pg-meta'
+    pg-test: {...}    # Group Definition: 'pg-test'
+    redis-test: {...} # Group Definition: 'redis-test'
     ...
 ```
 
@@ -23,7 +25,7 @@ all:                # Top-level object: all
 
 ## Cluster
 
-Each group may represent a cluster, which could be a node cluster, PostgreSQL cluster, or Redis cluster. They all use the same format: **group vars** & **hosts**. You can define cluster members with `all.children.<cls>.hosts[object]` and describe cluster with cluster parameters in `all.children.<cls>.vars[object]`. Here is an example of 3 nodes PostgreSQL HA cluster named `pg-test`:
+Each group may represent a cluster, which could be a Node cluster, PostgreSQL cluster, Redis cluster, Etcd cluster, or Minio cluster, etc... They all use the same format: **group vars** & **hosts**. You can define cluster members with `all.children.<cls>.hosts[object]` and describe cluster with cluster parameters in `all.children.<cls>.vars[object]`. Here is an example of 3 nodes PostgreSQL HA cluster named `pg-test`:
 
 ```yaml
 pg-test:   # Group Name
