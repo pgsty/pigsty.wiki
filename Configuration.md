@@ -66,7 +66,7 @@ For examples:
 ## Category
 
 Pigsty contains 241 parameters divided into four major categories: 
-[INFRA](v-infra.md), [NODES](Parameter#nodes), [PGSQL](v-pgsql.md), and [REDIS](Parameter#redis) and 32 sub sections.
+[INFRA](INFRA), [NODE](NODE), [PGSQL](PGSQL), and [REDIS](REDIS) and 32 sub sections.
 
 
 | Category          | Section                                       | Description                        | Count |

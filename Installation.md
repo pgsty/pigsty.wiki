@@ -61,15 +61,15 @@ curl -fsSL http://download.pigsty.cc/get  | bash
 If you want to download specific version, use following urls:
 
 ```bash
-VERSION=v1.6.0-b2
+VERSION=v2.0.0-b1
 https://github.com/Vonng/pigsty/releases/download/${VERSION}/pigsty-${VERSION}.tgz
 ```
 
-For example Pigsty v1.6.0-b2 source can be acquired with:
+For example Pigsty v2.0.0-b1 source can be acquired with:
 
 ```bash 
-curl -L https://github.com/Vonng/pigsty/releases/download/v1.6.0-b2/pigsty-v1.6.0-b2.tgz -o ~/pigsty.tgz
-curl -L http://download.pigsty.cc/v1.6.0-b2/pigsty-v1.6.0-b2.tgz -o ~/pigsty.tgz   # China CDN Mirror
+curl -L https://github.com/Vonng/pigsty/releases/download/v2.0.0-b1/pigsty-v2.0.0-b1.tgz -o ~/pigsty.tgz
+curl -L http://download.pigsty.cc/v2.0.0-b1/pigsty-v2.0.0-b1.tgz -o ~/pigsty.tgz   # China CDN Mirror
 ```
 
 </details>
@@ -87,7 +87,7 @@ You can also download it manually and put it under `/tmp/pkg.tgz` for later use.
 <details><summary>Download offline packages manually</summary>
 
 ```bash
-VERSION=v1.6.0-b2
+VERSION=v2.0.0-b1
 OS_VERSION=$(rpm -q --qf "%{VERSION}" $(rpm -q --whatprovides redhat-release) | grep -o '^[^.]\+')
 ARCH=$(uname -m)
 FILENAME=pigsty-pkg-${VERSION}.el${OS_VERSION}.${ARCH}.tgz
@@ -95,11 +95,11 @@ PKG_URL="https://github.com/Vonng/pigsty/releases/download/${VERSION}/${FILENAME
 echo ${PKG_URL} && curl -L ${PKG_URL} -o /tmp/pkg.tgz
 ```
 
-For example, Pigsty v1.6.0-b2 on EL7.x86_64 will have the following packages: 
+For example, Pigsty v2.0.0-b1 on EL7.x86_64 will have the following packages: 
 
 ```bash
-curl -L https://github.com/Vonng/pigsty/releases/download/v1.6.0-b2/pigsty-pkg-v1.6.0-b2.el7.x86_64.tgz  -o /tmp/pkg.tgz
-curl -L http://download.pigsty.cc/v1.6.0-b2/pigsty-pkg-v1.6.0-b2.el7.x86_64.tgz -o /tmp/pkg.tgz  # China CDN Mirror
+curl -L https://github.com/Vonng/pigsty/releases/download/v2.0.0-b1/pigsty-pkg-v2.0.0-b1.el7.x86_64.tgz  -o /tmp/pkg.tgz
+curl -L http://download.pigsty.cc/v2.0.0-b1/pigsty-pkg-v2.0.0-b1.el7.x86_64.tgz -o /tmp/pkg.tgz  # China CDN Mirror
 ```
 
 > Not all combinations of OS and architecture are supported yet, please check official release page.
@@ -157,7 +157,7 @@ It will also download / extract / setup the offline [packages](#offline-packages
 If `/tmp/pkg.tgz` already exists, bootstrap will use it directly:
 
 ```bash
-bootstrap pigsty v1.6.0-b2 begin
+bootstrap pigsty v2.0.0-b1 begin
 [ OK ] region = china
 [ OK ] kernel = Linux
 [ OK ] machine = x86_64
@@ -181,7 +181,7 @@ proceed with ./configure
 Download `pkg.tgz` from Github and extract it:
 
 ```bash
-bootstrap pigsty v1.6.0-b2 begin
+bootstrap pigsty v2.0.0-b1 begin
 [ OK ] region = china
 [ OK ] kernel = Linux
 [ OK ] machine = x86_64
@@ -189,7 +189,7 @@ bootstrap pigsty v1.6.0-b2 begin
 [ OK ] sudo = vagrant ok
 [ IN ] Cache /tmp/pkg.tgz not exists, download? (y/n):
 => y
-[ OK ] download from Github http://download.pigsty.cc/v1.6.0-b2/pigsty-pkg-v1.6.0-b2.el7.x86_64.tgz to /tmp/pkg.tgz
+[ OK ] download from Github http://download.pigsty.cc/v2.0.0-b1/pigsty-pkg-v2.0.0-b1.el7.x86_64.tgz to /tmp/pkg.tgz
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
 100  913M  100  913M    0     0   661k      0  0:23:33  0:23:33 --:--:--  834k
@@ -277,7 +277,7 @@ When `-n|--non-interactive` is specified, you have to specify a primary IP addre
 
 ```bash
 [vagrant@meta pigsty]$ ./configure
-configure pigsty v1.6.0-b2 begin
+configure pigsty v2.0.0-b1 begin
 [ OK ] region = china
 [ OK ] kernel = Linux
 [ OK ] machine = x86_64
@@ -328,16 +328,14 @@ Check playbooks for more available functionalities.
 ```bash
 [vagrant@meta pigsty]$ ./install.yml
 
-PLAY [Node Identity] *********************************************************************
+PLAY [IDENTITY] ********************************************************************************************************************************
 
-TASK [Get hostname for nodename] *********************************************************
-skipping: [10.10.10.10]
-
+TASK [node_id : get node fact] *****************************************************************************************************************
+changed: [10.10.10.12]
+changed: [10.10.10.11]
+changed: [10.10.10.13]
+changed: [10.10.10.10]
 ...
-
-TASK [pg_register : Reload nginx to finish haproxy register] ********************************************************************************************
-changed: [10.10.10.10 -> 10.10.10.10] => (item=10.10.10.10)
-
 PLAY RECAP ********************************************************************************************
 10.10.10.10  : ok=292  changed=220  unreachable=0    failed=0    skipped=111  rescued=0    ignored=0
 ```
@@ -351,22 +349,21 @@ PLAY RECAP *********************************************************************
 
 ## Interface
 
-Once installed, you'll have pigsty running on current node with module [INFRA] [NODES] [PGSQL]. 
+Once installed, you'll have 4 module [INFRA](INFRA), [NODE](NODE), [ETCD](ETCD) , [PGSQL](PGSQL) installed on current node. 
 
 * [INFRA]: Monitoring infrastructure can be accessed via `http://<ip>:80`
-* [PGSQL]: PostgreSQL cluster can be accessed via PGURL: `postgres://dbuser_meta:DBUser.Meta@<ip>:5432/meta`
+* [PGSQL]: PostgreSQL cluster can be accessed via default PGURL: `postgres://dbuser_meta:DBUser.Meta@<ip>:5432/meta`
 
-There are several services are exposed by nginx (configured by `nginx_upstream`):
+There are several services are exposed by nginx (configured by [`nginx_upstream`](INFRA#nginx_upstream)):
+
+> If [`nginx_ssl_enabled`](INFRA#nginx_ssl_enabled), you have to trust self-signed ca in `files/pki/ca/ca.crt` to use https in your browser.
 
 |    Component  | Port |    Domain    |     Comment              |
 | :-----------: | :--: | :----------: | ------------------------ |
+|     Nginx     |  80  |  `i.pigsty`  | Web Service Portal, Repo |
 |    Grafana    | 3000 |  `g.pigsty`  | Grafana Dashboard Home   |
 |  Prometheus   | 9090 |  `p.pigsty`  | Prometheus Web UI        |
-|     Loki      | 3100 |  `l.pigsty`  | Logging Server           |
 | AlertManager  | 9093 |  `a.pigsty`  | Alter Aggregator         |
-|    Consul     | 8500 |  `c.pigsty`  | DCS Admin UI             |
-|     Nginx     |  80  |   `pigsty`   | Web Service Entrance     |
-|   Yum Repo    |  80  | `yum.pigsty` | Local yum repo           |
 
 You can configure public domain names for these infra services, or just using local static DNS records & resolver.
 e.g. write records to `/etc/hosts` and access via DNS.
@@ -379,7 +376,6 @@ Demo: [Grafana](http://demo.pigsty.cc/d/home) (username: `admin`, password: `pig
 
 
 
-
 -----------------------
 
 ## More
@@ -387,10 +383,10 @@ Demo: [Grafana](http://demo.pigsty.cc/d/home) (username: `admin`, password: `pig
 You can deploy & monitor more clusters with pigsty: add more nodes to `pigsty.yml` and run corresponding playbooks:
 
 ```bash
-./nodes.yml  -l pg-test      # init 3 nodes of cluster pg-test
+./node.yml  -l pg-test       # init 3 nodes of cluster pg-test
 ./pgsql.yml  -l pg-test      # init HA PGSQL Cluster pg-test
 ./redis.yml  -l redis-test   # init redis cluster redis-test
 ```
 
-Check [Module: Infra](infra.md),  [Module: PGSQL](pgsql.md), [Module: REDIS](redis.md) for detail.
+Check [Module: Infra](INFRA),  [Module: PGSQL](PGSQL), [Module: REDIS](REDIS) for detail.
 

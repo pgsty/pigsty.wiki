@@ -25,7 +25,7 @@ Use the following command to print backup info:
 pgbr info  # print backup info
 ```
 
-<details><summay>Backup Info Example</summary>
+<details><summary>Backup Info Example</summary>
 
 ```bash
 $ pgbr info

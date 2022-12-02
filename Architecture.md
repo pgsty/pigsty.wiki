@@ -3,9 +3,9 @@
 
 ## Module
 
-Pigsty currently offers four modules.
+Pigsty currently have 6 modules.
 
-* [`INFRA`](c-infra.md) is Pigsty's infrastructure module, including monitoring/alerting/visualization/logging/DNS/NTP components.
+* [`INFRA`](INFRA) is Pigsty's infrastructure module, including monitoring/alerting/visualization/logging/DNS/NTP components.
 * [`NODES`](c-nodes.md) is the node management module for configuring nodes, installing software, and collecting metrics and logs.
 * [`PGSQL`](c-pgsql.md) is a PostgreSQL deployment management module, including various PG cluster deployments and monitoring.
 * [`REDIS`](c-redis.md) is the Redis deployment management module, including Redis standalone/native cluster/sentinel [deployment](d-redis.md) and monitoring.

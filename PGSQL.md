@@ -1,6 +1,3 @@
-# PGSQL Config
-
-
 There are 7 secions and 97 pgsql parameters for describing a PostgreSQL cluster.
 
 However only a few [identity](#pg_identity) and [business](#pg_business) parameters are required to define a Postgres cluster
@@ -15,7 +12,6 @@ However only a few [identity](#pg_identity) and [business](#pg_business) paramet
 | [`PG_BACKUP`](#PG_BACKUP)       | PGSQL Backup Configuration   |   4   |
 | [`PG_VIP`](#PG_VIP)             | PGSQL Virtual IP             |   3   |
 | [`PG_EXPORTER`](#PG_EXPORTER)   | PGSQL Indicator Exposer      |  13   |
-
 
 | ID  | Name                                                            | Section                               | Type        | Level | Comment                                                           |
 |-----|-----------------------------------------------------------------|---------------------------------------|-------------|-------|-------------------------------------------------------------------|
