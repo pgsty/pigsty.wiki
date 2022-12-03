@@ -336,8 +336,19 @@ changed: [10.10.10.11]
 changed: [10.10.10.13]
 changed: [10.10.10.10]
 ...
-PLAY RECAP ********************************************************************************************
-10.10.10.10  : ok=292  changed=220  unreachable=0    failed=0    skipped=111  rescued=0    ignored=0
+...
+TASK [pg_register : print pgsql identity] *******************************************************************************************************************************************
+ok: [10.10.10.10] => {"msg": "PGSQL INITED: [primary] pg-meta-1 @ 10.10.10.10  PGURL=postgres://10.10.10.10:5432/postgres  Databases:  meta"}
+ok: [10.10.10.11] => {"msg": "PGSQL INITED: [replica] pg-meta-2 @ 10.10.10.11  PGURL=postgres://10.10.10.11:5432/postgres  Databases:  meta"}
+ok: [10.10.10.12] => {"msg": "PGSQL INITED: [replica] pg-meta-3 @ 10.10.10.12  PGURL=postgres://10.10.10.12:5432/postgres  Databases:  meta"}
+ok: [10.10.10.13] => {"msg": "PGSQL INITED: [primary] pg-meta-delay-1 @ 10.10.10.13  PGURL=postgres://10.10.10.13:5432/postgres"}
+
+PLAY RECAP **************************************************************************************************************************************************************************
+10.10.10.10                : ok=288  changed=215  unreachable=0    failed=0    skipped=64   rescued=0    ignored=0
+10.10.10.11                : ok=263  changed=194  unreachable=0    failed=0    skipped=88   rescued=0    ignored=1
+10.10.10.12                : ok=263  changed=194  unreachable=0    failed=0    skipped=88   rescued=0    ignored=1
+10.10.10.13                : ok=153  changed=121  unreachable=0    failed=0    skipped=53   rescued=0    ignored=1
+localhost                  : ok=3    changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0
 ```
 
 </details>

@@ -61,7 +61,7 @@ However only a few [identity](#pg_identity) and [business](#pg_business) paramet
 | 552 | [`patroni_mode`](#patroni_mode)                                 | [`PG_BOOTSTRAP`](#pg_bootstrap)       | enum        | C     | patroni working mode: default,pause,remove                        |
 | 553 | [`patroni_port`](#patroni_port)                                 | [`PG_BOOTSTRAP`](#pg_bootstrap)       | int         | C     | patroni listen port, 8008 by default                              |
 | 554 | [`patroni_log_dir`](#patroni_log_dir)                           | [`PG_BOOTSTRAP`](#pg_bootstrap)       | path        | C     | patroni log dir, `/pg/log/patroni` by default                     |
-| 555 | [`patroni_ssl_enabled`](#patroni_ssl_enabled)                   | [`PG_BOOTSTRAP`](#pg_bootstrap)       | bool        | C     | secure patroni RestAPI communications with SSL?                   |
+| 555 | [`patroni_ssl_enabled`](#patroni_ssl_enabled)                   | [`PG_BOOTSTRAP`](#pg_bootstrap)       | bool        | G     | secure patroni RestAPI communications with SSL?                   |
 | 556 | [`patroni_watchdog_mode`](#patroni_watchdog_mode)               | [`PG_BOOTSTRAP`](#pg_bootstrap)       | enum        | C     | patroni watchdog: automatic,required,off. automatic by default    |
 | 557 | [`patroni_username`](#patroni_username)                         | [`PG_BOOTSTRAP`](#pg_bootstrap)       | string      | C     | patroni restapi username, `postgres` by default                   |
 | 558 | [`patroni_password`](#patroni_password)                         | [`PG_BOOTSTRAP`](#pg_bootstrap)       | string      | C     | patroni restapi password, `Patroni.API` by default                |

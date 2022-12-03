@@ -32,47 +32,52 @@
 
 v2.0.0 Beta1 Release
 
+```bash
+# try this beta release with:
+bash -c "$(curl -fsSL http://download.pigsty.cc/getb)" && cd ~/pigsty   
+./bootstrap  && ./configure && ./install.yml # install beta pigsty
+```
+
 **Highlights**
 
 * PostgreSQL 15.1, PostGIS 3.3, Citus 11.1, TimescaleDB 2.8
 * Compatibility: EL 7,8,9, PG 15 for RHEL, CentOS, Rocky, OracleLinux, AlmaLinux
-* Security Enhancement: CA, SSL for nginx/etcd/postgres, scram-sha-256 encryption
-* Dedicate ETCD & Minio Cluster support
-* Battery-Included PITR with pgbackrest
-* Adaptive tuning template for PostgreSQL and nodes
+* Security Enhancement: CA, SSL for nginx/etcd/postgres/patroni, scram-sha-256 auth by default
+* New module: `ETCD`,  Use `etcd` instead of `consul`
+* New module: `MINIO`, S3-Compatible Object Storage, optional backup center for pgbackrest
+* Battery-Included PITR with `pgbackrest`
+* Adaptive tuning template for PostgreSQL and Node Tuned
 * Simplified configuration templates
 * Replace consul with etcd completely
-* Minio S3 Compatible Object Storage
-* New HBA API for PostgreSQL and Pgbouncer
+* New HBA/Service API
 * Change license to AGPL 3.0 (infect by grafana & minio)
-
 
 **Compatibility**
 
 * More compatible Linux distributions: RHEL, CentOS, RockyLinux, AlmaLinux, OracleLinux.
 * RHEL 7, 8, 9 Support (build on 7.9, 8.6, 9.0 ), use versioning in pigsty & pkg name
 * Add support for PostgreSQL 15 & PostGIS 3.3
-* Add version & arch as part of `pkg.tgz`
+* Add version & arch as part of the `pkg.tgz` name
 
 **Security**
 
 * A full-featured self-signed CA enabled by default
 * Pgbouncer Auth Query  by @alemacci
 * SSL for etcd/consul by @alemacci
-* SSL for postgres/pgbouncer/pg_exporter
+* SSL for postgres/pgbouncer/patroni by @alemacci
 * scram-sha-256 auth for postgres by @alemacci
 * redact password in postgres logs
 
 **Maintainability**
 
 * Adaptive tuning template for PostgreSQL & Patroni by @Vonng, @alemacci
-* configurable log dir for patroni & postgres & pgbouncer by @alemacci
-* Use ${admin_ip} in infra vars to switch the primary meta node.
+* configurable log dir for Patroni & Postgres & Pgbouncer & Pgbackrest by @alemacci
+* Use `${admin_ip}` in infra vars to switch the admin node.
 * Adaptive upstream repo definition, compatible with EL7/EL8/EL9
 * Vagrant templates examples for el8, el9, building environment.
 * Terraform Templates for AWS EC2
 * Use chrony instead of ntpd as NTP services
-* New signed apache echarts 5.0 plugin for Grafana panels
+* New signed apache ECharts 5.0 plugin for Grafana panels
 
 **Software Upgrade**
 
@@ -81,19 +86,23 @@ v2.0.0 Beta1 Release
 * Pgbouncer 1.17
 * HAProxy 2.6.6
 * PostGIS 3.3
-* Citus 11.1
+* Citus 11.1.4
 * TimescaleDB 2.8.1
 * Prometheus 2.40
 * Loki & Promtail 2.7
-* Grafana 9.3.0
+* Grafana 9.3.1
 * Node Exporter 1.4
 * ETCD 3.5.5
 * Minio 20221129
 * PEV v1.6
+* Add `grafana-agent`, `mimir`, `tempo` to packages
+* Use grafana official rpm for `loki`, `promtail`, `logcli`
+* Add `minio` & `mcli` to URL packages
+
 
 **Bug Fix**
 
-* remove duplicated kernel module `ip_vs_rr`
+* Remove duplicated kernel module `ip_vs_rr`
 
 
 **API Changes**
@@ -158,6 +167,13 @@ add 24 parameters, remove 8 parameters, rename 11 parameters
 - `node_packages_meta_pip`    -> `infra_packages_pip`
 - `node_data_dir`             -> `node_data`
 
+
+```
+MD5 (pigsty-v2.0.0-b1.tgz) = 5d2128bb0ddb5dbd0a608e56c2b99e75
+MD5 (pigsty-pkg-v2.0.0-b1.el7.x86_64.tgz) = b014d3bd40ece06fdcae0ec32fae2c05
+MD5 (pigsty-pkg-v2.0.0-b1.el8.x86_64.tgz) = cbe7c92f349e4a16b7ee7c5ee34e2f1c
+MD5 (pigsty-pkg-v2.0.0-b1.el9.x86_64.tgz) = 9ebd9a5d7f0f1b327b4c826f83088098
+```
 
 
 
@@ -1020,7 +1036,7 @@ Monitor only deployment support
 
 * Database/User Management
   * Update user/database definition schema to cover more usecases.
-  * Add `pgsql-createdb.yml` and `pgsql-createuser.yml` to mange user/db on running clusters.
+  * Add `pgsql-createdb.yml` and `pgsql-user.yml` to mange user/db on running clusters.
 
 **Features**
 

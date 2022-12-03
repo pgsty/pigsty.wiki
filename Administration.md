@@ -11,12 +11,12 @@ Manage PostgreSQL clusters and instances by executing the following commands on 
 . /pgsql.yml -l 10.10.10.13 # Add instance (expansion), initialize 10.10.10.13 node in pg-test cluster
 
 # Cluster destruction/instance destruction
-. /pgsql-remove.yml -l pg-test # Cluster destruction: destroy the pg-test cluster, destroy all non-master instances first, and destroy the master instance last
-. /pgsql-remove.yml -l 10.10.10.13 # Instance destruction (shrinkage): destroy the 10.10.10.13 nodes in the pg-test cluster
+. /pgsql-rm.yml -l pg-test # Cluster destruction: destroy the pg-test cluster, destroy all non-master instances first, and destroy the master instance last
+. /pgsql-rm.yml -l 10.10.10.13 # Instance destruction (shrinkage): destroy the 10.10.10.13 nodes in the pg-test cluster
 
 # Business database/user creation
-. /pgsql-createuser.yml -l pg-test -e pg_user=test # Create a user named test in the pg-test cluster
-. /pgsql-createdb.yml -l pg-test -e pg_database=test # Create a database named test in the pg-test cluster
+. /pgsql-user.yml -l pg-test -e pg_user=test # Create a user named test in the pg-test cluster
+. /pgsql-db.yml -l pg-test -e pg_database=test # Create a database named test in the pg-test cluster
 
 # Cluster membership adjustment
 . /pgsql.yml -l pg-test -t pg_hba # Adjust cluster HBA rules and apply
@@ -178,7 +178,7 @@ Cluster expansion will result in changes in cluster membership. Please refer to 
 
 #### FAQ 1: Database and Consul already exist, execution aborted
 
-Pigsty uses a SafeGuard to avoid accidental deletion of running instances; please use the [`pgsql-remove`](p-pgsql.md#pgsql-remove) playbook to complete the instance destruction first and then reuse the node. For an emergency overwrite installation, you can use the following parameters to force the running instance to be erased during the installation (Danger!!!)
+Pigsty uses a SafeGuard to avoid accidental deletion of running instances; please use the [`pgsql-rm`](p-pgsql.md#pgsql-rm) playbook to complete the instance destruction first and then reuse the node. For an emergency overwrite installation, you can use the following parameters to force the running instance to be erased during the installation (Danger!!!)
 
 * [`pg_clean`](parameter.md#pgsqlpg_clean) = clean
 * [`pg_safeguard`](parameter.md#pgsqlpg_safeguard) = false
@@ -268,22 +268,22 @@ pg list -W # Check the cluster status and confirm that the failed instance does 
 
 ## Case 2: Cluster Destruction and Downsize
 
-Cluster destruction/downsize uses a dedicated playbook [`pgsql-remove`](p-pgsql.md#pgsql-remove) that, when used against a cluster, will take the entire cluster destruction.
+Cluster destruction/downsize uses a dedicated playbook [`pgsql-rm`](p-pgsql.md#pgsql-rm) that, when used against a cluster, will take the entire cluster destruction.
 
 When used against a single instance in the cluster, the instance will be removed from the cluster.
 
 Note that removing the cluster primary directly will cause the cluster to Failover, so please remove all replicas first when removing instances one by one.
 
-!> Note that the `pgsql-remove` playbook is not affected by the [security insurance](p-pgsql.md#SafeGuard) parameter and will remove the database instance and the cluster directly, so please use it carefully!
+!> Note that the `pgsql-rm` playbook is not affected by the [security insurance](p-pgsql.md#SafeGuard) parameter and will remove the database instance and the cluster directly, so please use it carefully!
 
 ### **Cluster Destruction**
 
 ```bash
 # Destroy the pg-test cluster: destroy all non-primary instances first and the primary instance last
-. /pgsql-remove.yml -l pg-test
+. /pgsql-rm.yml -l pg-test
 
 # When destroying the cluster, remove the data dir and packages together
-. /pgsql-remove.yml -l pg-test -e rm_pgdata=true -e rm_pgpkgs=true
+. /pgsql-rm.yml -l pg-test -e rm_pgdata=true -e rm_pgpkgs=true
 
 # Remove the nodes contained in pg-test, optionally
 . /nodes-remove.yml -l pg-test 
@@ -292,7 +292,7 @@ Note that removing the cluster primary directly will cause the cluster to Failov
 ### Cluster Downsize
 
 ```bash
-. /pgsql-remove.yml -l 10.10.10.13  # Instance destruction (shrinkage): destroy the 10.10.10.13 node in the pg-test cluster 
+. /pgsql-rm.yml -l 10.10.10.13  # Instance destruction (shrinkage): destroy the 10.10.10.13 node in the pg-test cluster 
 . /nodes-remove.yml -l 10.10.10.13  # Remove 10.10.10.13 nodes from Pigsty (optional)
 ```
 
@@ -342,13 +342,13 @@ The ``pending restart`` notation is displayed in the ``pg list <cluster>` with t
 
 ## Case 4: Create PGSQL Biz User
 
-A new [business user](c-pgdbuser.md#default-users) can be created in an existing database via [`pgsql-createuser.yml`](p-pgsql.md#pgsql-createuser).
+A new [business user](c-pgdbuser.md#default-users) can be created in an existing database via [`pgsql-user.yml`](p-pgsql.md#pgsql-user).
 
 Business users are usually those used by software programs in a production environment, and users who need to access the database through connection pools **must** be managed in this way. Other users can be created and managed using Pigsty or can be maintained and managed.
 
 ```bash
 # Create a user named test in the pg-test cluster
-. /pgsql-createuser.yml -l pg-test -e pg_user=test
+. /pgsql-user.yml -l pg-test -e pg_user=test
 ```
 
 The above command can be abbreviated as:
@@ -371,13 +371,13 @@ If the database is configured with an OWNER, create the corresponding OWNER user
 
 ## Case 5: Create PGSQL BIZ DB
 
-A new [business database](c-pgdbuser.md#default-users) can be created in an existing database cluster by [`pgsql-createdb.yml`](p-pgsql.md#pgsql-createdb).
+A new [business database](c-pgdbuser.md#default-users) can be created in an existing database cluster by [`pgsql-db.yml`](p-pgsql.md#pgsql-db).
 
 A business database refers to a database object that is created and used by a user. If you wish to access this database through a connection pool, it must be created using the playbook provided by Pigsty to maintain the config in the connection pool consistent with PostgreSQL.
 
 ```bash
 # Create a database named test in the pg-test cluster
-. /pgsql-createdb.yml -l pg-test -e pg_database=test
+. /pgsql-db.yml -l pg-test -e pg_database=test
 ```
 
 The above command can be abbreviated as:

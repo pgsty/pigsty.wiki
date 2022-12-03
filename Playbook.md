@@ -18,14 +18,14 @@ Pigsty implements core control functions at the bottom through the [Ansible Play
 | [**nodes**](/en/docs/nodes/playbook#nodes)                     | **Node provisioning to include nodes in Pigsty for subsequent database deployment**  | [`src`](https://github.com/vonng/pigsty/blob/master/nodes.yml)            |
 | [`nodes-remove`](/en/docs/nodes/playbook#nodes-remove)         | Node remove, unloading node DCS and monitoring, no longer included in Pigsty         | [`src`](https://github.com/vonng/pigsty/blob/master/nodes-remove.yml)     |
 | [**pgsql**](/en/docs/pgsql/playbook#pgsql)                     | **PostgreSQL cluster deploy, or expand**                                             | [`src`](https://github.com/vonng/pigsty/blob/master/pgsql.yml)            |
-| [`pgsql-remove`](/en/docs/pgsql/playbook#pgsql-remove)         | PostgreSQL cluster destruction, or downsize                                          | [`src`](https://github.com/vonng/pigsty/blob/master/pgsql-remove.yml)     |
-| [`pgsql-createuser`](/en/docs/pgsql/playbook#pgsql-createuser) | Creating PostgreSQL business users                                                   | [`src`](https://github.com/vonng/pigsty/blob/master/pgsql-createuser.yml) |
-| [`pgsql-createdb`](/en/docs/pgsql/playbook#pgsql-createdb)     | Creating a PostgreSQL Business Database                                              | [`src`](https://github.com/vonng/pigsty/blob/master/pgsql-createdb.yml)   |
+| [`pgsql-rm`](/en/docs/pgsql/playbook#pgsql-rm)         | PostgreSQL cluster destruction, or downsize                                          | [`src`](https://github.com/vonng/pigsty/blob/master/pgsql-rm.yml)     |
+| [`pgsql-user`](/en/docs/pgsql/playbook#pgsql-user) | Creating PostgreSQL business users                                                   | [`src`](https://github.com/vonng/pigsty/blob/master/pgsql-user.yml) |
+| [`pgsql-db`](/en/docs/pgsql/playbook#pgsql-db)     | Creating a PostgreSQL Business Database                                              | [`src`](https://github.com/vonng/pigsty/blob/master/pgsql-db.yml)   |
 | [`pgsql-monly`](/en/docs/pgsql/playbook#pgsql-monly)           | Monly mode, with access to existing PostgreSQL instances or RDS                      | [`src`](https://github.com/vonng/pigsty/blob/master/pgsql-monly.yml)      |
 | [`pgsql-migration`](/en/docs/pgsql/playbook#pgsql-migration)   | Generate PostgreSQL semi-automatic database migration solution (Beta)                | [`src`](https://github.com/vonng/pigsty/blob/master/pgsql-migration.yml)  |
 | [`pgsql-matrix`](/en/docs/pgsql/playbook#pgsql-matrix)         | Reuse the PG role to deploy a MatrixDB data warehouse clusters (Beta)                | [`src`](https://github.com/vonng/pigsty/blob/master/pigsty-matrixdb.yml)  |
 | [**redis**](/en/docs/redis/playbook#redis)                     | **Deploy a Redis database in cluster/standalone/Sentinel mode**                      | [`src`](https://github.com/vonng/pigsty/blob/master/redis.yml)            |
-| [`redis-remove`](/en/docs/redis/playbook#redis-remove)         | Redis cluster/node destruction                                                       | [`src`](https://github.com/vonng/pigsty/blob/master/redis-remove.yml)     |
+| [`redis-rm`](/en/docs/redis/playbook#redis-rm)         | Redis cluster/node destruction                                                       | [`src`](https://github.com/vonng/pigsty/blob/master/redis-rm.yml)     |
 
 The typical use process is as follows：
 
@@ -122,10 +122,10 @@ For example, some of the behavior of the following playbooks can be controlled v
 ```bash
 ./nodes.yml -e ansible_user=admin -k -K      # When configuring the node, use another admin user, and enter ssh with the sudo password
 ./pgsql.yml -e pg_clean=clean        # Force erase existing running database instances when installing PG (dangerous)
-./infra-remove.yml -e rm_metadata=true       # Remove data when uninstalling Pigsty
-./infra-remove.yml -e rm_metadpkgs=true      # Uninstall the software when uninstalling Pigsty
-./nodes-remove.yml -e rm_dcs_server=true     # When removing a node, force removal even if there is a DCS server on it
-./pgsql-remove.yml -e rm_pgdata=true         # When removing PG, remove data together
-./pgsql-remove.yml -e rm_pgpkgs=true         # When removing the PG, uninstall the software as well
+./infra-rm.yml -e rm_metadata=true       # Remove data when uninstalling Pigsty
+./infra-rm.yml -e rm_metadpkgs=true      # Uninstall the software when uninstalling Pigsty
+./nodes-rm.yml -e rm_dcs_server=true     # When removing a node, force removal even if there is a DCS server on it
+./pgsql-rm.yml -e rm_pgdata=true         # When removing PG, remove data together
+./pgsql-rm.yml -e rm_pgpkgs=true         # When removing the PG, uninstall the software as well
 ```
 
