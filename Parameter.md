@@ -3,7 +3,7 @@
 
 > **Battery-Included PostgreSQL, open-source RDS of your own.**
 >
-> Latest Version: [v2.0.0-b1](https://github.com/Vonng/pigsty/releases/tag/v2.0.0-b1) | Stable Version: [v1.5.1](https://github.com/Vonng/pigsty/releases/tag/v1.5.1)  |  [Demo](http://demo.pigsty.cc)
+> Latest Version: [v2.0.0-b2](https://github.com/Vonng/pigsty/releases/tag/v2.0.0-b2) | Stable Version: [v1.5.1](https://github.com/Vonng/pigsty/releases/tag/v1.5.1)  |  [Demo](http://demo.pigsty.cc)
 >
 > Documentation: [Docs](https://pigsty.cc/en/) | [中文文档](https://pigsty.cc/zh/) | [Github Pages](https://vonng.github.io/pigsty/#/)
 >
@@ -152,7 +152,7 @@ bash -c "$(curl -fsSL http://download.pigsty.cc/get)" && cd ~/pigsty
 ./bootstrap  && ./configure && ./install.yml # install latest pigsty
 ```
 
-> Build & Test on centos7.9, rocky8.6, rocky9.0. Compatible with RHEL, Oracle, Alma, etc...
+> Build & Test on centos7.9, rocky8.6, rocky9.0. Compatible with RHEL, Alma, etc...
 
 Now you have a battery-included Postgres on port **5432** and infra web services available on port **80**.
 

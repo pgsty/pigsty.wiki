@@ -1,7 +1,7 @@
 
 | Version               |    Time    | Description                                             | Release                                                                                   |
 |:----------------------|:----------:|---------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| [v2.0.0-b1](#v200-b1) | 2022-12-?  | Compatibility Security Maintainability Enhancement      | [v2.0.0](https://github.com/Vonng/pigsty/releases/tag/v2.0.0-b1)                          |
+| [v2.0.0-b2](#v200-b2) | 2022-12-?  | Compatibility Security Maintainability Enhancement      | [v2.0.0-b2](https://github.com/Vonng/pigsty/releases/tag/v2.0.0-b2)                       |
 | [v1.5.1](#v151)       | 2022-06-18 | Grafana Security Hotfix                                 | [v1.5.1](https://github.com/Vonng/pigsty/releases/tag/v1.5.1)                             |
 | [v1.5.0](#v150)       | 2022-05-31 | Docker Applications                                     | [v1.5.0](https://github.com/Vonng/pigsty/releases/tag/v1.5.0)                             |
 | [v1.4.1](#v141)       | 2022-04-20 | Bug fix & Full translation of English documents.        | [v1.4.1](https://github.com/Vonng/pigsty/releases/tag/v1.4.1)                             |
@@ -26,11 +26,12 @@
 | [v0.0.2](#)           | 2020-04-30 | First Commit                                            | [v0.0.2](https://github.com/Vonng/pigsty/commit/dd646775624ddb33aef7884f4f030682bdc371f8) |
 | [v0.0.1](#)           | 2019-05-15 | POC                                                     | [v0.0.1](https://github.com/Vonng/pg/commit/fa2ade31f8e81093eeba9d966c20120054f0646b)     |
 
+
 ------------------------------
 
-## v2.0.0-b1
+## v2.0.0-b2
 
-v2.0.0 Beta1 Release
+v2.0.0 Beta2 Release
 
 ```bash
 # try this beta release with:
@@ -54,7 +55,7 @@ bash -c "$(curl -fsSL http://download.pigsty.cc/getb)" && cd ~/pigsty
 
 **Compatibility**
 
-* More compatible Linux distributions: RHEL, CentOS, RockyLinux, AlmaLinux, OracleLinux.
+* More compatible Linux distributions: RHEL, CentOS, RockyLinux, AlmaLinux.
 * RHEL 7, 8, 9 Support (build on 7.9, 8.6, 9.0 ), use versioning in pigsty & pkg name
 * Add support for PostgreSQL 15 & PostGIS 3.3
 * Add version & arch as part of the `pkg.tgz` name
@@ -78,6 +79,19 @@ bash -c "$(curl -fsSL http://download.pigsty.cc/getb)" && cd ~/pigsty
 * Terraform Templates for AWS EC2
 * Use chrony instead of ntpd as NTP services
 * New signed apache ECharts 5.0 plugin for Grafana panels
+* Simplify roles implementation. merge into `pgsql`, `infra`, `node`, `node_monitor`
+
+**Enhancement**
+
+* enable dns on infra nodes by default
+* add the nameserver on admin node to all node's resolver by default 
+* register pg dns name to infra nodes nameservers
+* HAProxy are part of `node` rather than `pgsql`, which can be used for other services
+* Support all pgbouncer db/user level parameters 
+* Upgrade vip-manager to v2 to enforce etcd v3 API
+* Use official loki, promtail rpm packages
+
+
 
 **Software Upgrade**
 
@@ -85,6 +99,7 @@ bash -c "$(curl -fsSL http://download.pigsty.cc/getb)" && cd ~/pigsty
 * Patroni 2.1.4
 * Pgbouncer 1.17
 * HAProxy 2.6.6
+* vip-manager 2.0
 * PostGIS 3.3
 * Citus 11.1.4
 * TimescaleDB 2.8.1
@@ -92,17 +107,12 @@ bash -c "$(curl -fsSL http://download.pigsty.cc/getb)" && cd ~/pigsty
 * Loki & Promtail 2.7
 * Grafana 9.3.1
 * Node Exporter 1.4
-* ETCD 3.5.5
+* ETCD 3.5.6
 * Minio 20221129
 * PEV v1.6
 * Add `grafana-agent`, `mimir`, `tempo` to packages
 * Use grafana official rpm for `loki`, `promtail`, `logcli`
 * Add `minio` & `mcli` to URL packages
-
-
-**Bug Fix**
-
-* Remove duplicated kernel module `ip_vs_rr`
 
 
 **API Changes**
@@ -137,7 +147,10 @@ add 24 parameters, remove 8 parameters, rename 11 parameters
 - `PGSQL`.`PG_BACKUP`.`pgbackrest_clean`        : remove pgbackrest data during init ?
 - `PGSQL`.`PG_BACKUP`.`pgbackrest_log_dir`      : pgbackrest log dir, `/pg/log` by default
 - `PGSQL`.`PG_BACKUP`.`pgbackrest_repo`         : pgbackrest backup repo config
-- `ETCD`: 9 parameters
+- `PGSQL`.`PG_DNS`.`pg_dns_suffix`              : pgsql dns suffix, '' by default
+- `PGSQL`.`PG_DNS`.`pg_dns_target`              : auto, primary, vip, none, or ad hoc ip
+- `NODE`.`HAPROXY`.`haproxy_service`            : list of haproxy service to be exposed
+- `ETCD`: 8 parameters
 - `MINIO`: 10 parameters
 
 **Removed Parameters**
@@ -162,6 +175,9 @@ add 24 parameters, remove 8 parameters, rename 11 parameters
 - `pg_hba_rules`              -> `pg_default_hba_rules`
 - `pgbouncer_hba_rules_extra` -> `pgb_hba_rules`
 - `pgbouncer_hba_rules`       -> `pgb_default_hba_rules`
+- `vip_mode`                  -> `pg_vip_enabled`
+- `vip_address`               -> `pg_vip_address`
+- `vip_interface`             -> `pg_vip_interface`
 - `node_packages_default`     -> `node_default_packages`
 - `node_packages_meta`        -> `infra_packages`
 - `node_packages_meta_pip`    -> `infra_packages_pip`
@@ -1372,8 +1388,7 @@ pg_databases:                       # create a business database 'test'
       search_path: public,monitor
 ```
 [pg-init-template.sql](https://github.com/Vonng/pigsty/blob/master/roles/postgres/templates/pg-init-template.sql) wil be used as default template1 database init script
-[pg-init-business.sql
-](https://github.com/Vonng/pigsty/blob/master/roles/postgres/templates/pg-init-business.sql) will be used as default business database init script
+[pg-init-business.sql](https://github.com/Vonng/pigsty/blob/master/roles/postgres/templates/pg-init-business.sql) will be used as default business database init script
 
 
 you can customize default role system, schemas, extensions, privileges with variables now:

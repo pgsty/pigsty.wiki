@@ -217,7 +217,7 @@ Write to static DNS resolution of the machine, type: `string[]`, level: C, defau
 
 ```yaml
 node_etc_hosts_default:                 # static dns records in /etc/hosts
-  - 10.10.10.10 meta pigsty c.pigsty g.pigsty l.pigsty p.pigsty a.pigsty cli.pigsty lab.pigsty api.pigsty
+  - 10.10.10.10 meta h.pigsty a.pigsty p.pigsty g.pigsty
 ```
 
 [`node_etc_hosts_default`](#node_etc_hosts_default) is an array. Each element is a string shaped like an `ip domain_name`, representing a DNS resolution record. Each of which is written to `/etc/hosts` when the machine node is initialized, suitable for global config of infra addresses.
@@ -249,8 +249,7 @@ Config dynamic DNS server list, type: `string[]`, level: C, default value is `10
 Pigsty adds meta nodes as DNS Server by default, and DNSMASQ on the meta node responds to DNS requests in the env.
 
 ```
-node_dns_servers: # dynamic nameserver in /etc/resolv.conf
-  - 10.10.10.10
+node_dns_servers: ['${admin_ip}'] # dynamic nameserver in `/etc/resolv.conf`
 ```
 
 
@@ -264,7 +263,7 @@ If [`node_dns_method`](#node_dns_method) is configured as `add` or `overwrite`, 
 The default parsing options added by Pigsty:
 
 ```bash
-- options single-request-reopen timeout:1 rotate
+- options single-request-reopen timeout:1
 - domain service.consul
 ```
 

@@ -25,7 +25,7 @@ Then you will have a pigsty singleton meta node ready, with Web Services on port
 **OS**
 
 * Linux RHEL or other compatible distributions
-* Vendor: RHEL, CentOS, Rocky, AlmaLinux, OracleLinux, ...
+* Vendor: RHEL, CentOS, Rocky, AlmaLinux, ...
 * Version: el7, el8, el9
 
 **Node**
@@ -61,15 +61,15 @@ curl -fsSL http://download.pigsty.cc/get  | bash
 If you want to download specific version, use following urls:
 
 ```bash
-VERSION=v2.0.0-b1
+VERSION=v2.0.0-b2
 https://github.com/Vonng/pigsty/releases/download/${VERSION}/pigsty-${VERSION}.tgz
 ```
 
-For example Pigsty v2.0.0-b1 source can be acquired with:
+For example Pigsty v2.0.0-b2 source can be acquired with:
 
 ```bash 
-curl -L https://github.com/Vonng/pigsty/releases/download/v2.0.0-b1/pigsty-v2.0.0-b1.tgz -o ~/pigsty.tgz
-curl -L http://download.pigsty.cc/v2.0.0-b1/pigsty-v2.0.0-b1.tgz -o ~/pigsty.tgz   # China CDN Mirror
+curl -L https://github.com/Vonng/pigsty/releases/download/v2.0.0-b2/pigsty-v2.0.0-b2.tgz -o ~/pigsty.tgz
+curl -L http://download.pigsty.cc/v2.0.0-b2/pigsty-v2.0.0-b2.tgz -o ~/pigsty.tgz   # China CDN Mirror
 ```
 
 </details>
@@ -87,7 +87,7 @@ You can also download it manually and put it under `/tmp/pkg.tgz` for later use.
 <details><summary>Download offline packages manually</summary>
 
 ```bash
-VERSION=v2.0.0-b1
+VERSION=v2.0.0-b2
 OS_VERSION=$(rpm -q --qf "%{VERSION}" $(rpm -q --whatprovides redhat-release) | grep -o '^[^.]\+')
 ARCH=$(uname -m)
 FILENAME=pigsty-pkg-${VERSION}.el${OS_VERSION}.${ARCH}.tgz
@@ -95,11 +95,11 @@ PKG_URL="https://github.com/Vonng/pigsty/releases/download/${VERSION}/${FILENAME
 echo ${PKG_URL} && curl -L ${PKG_URL} -o /tmp/pkg.tgz
 ```
 
-For example, Pigsty v2.0.0-b1 on EL7.x86_64 will have the following packages: 
+For example, Pigsty v2.0.0-b2 on EL7.x86_64 will have the following packages: 
 
 ```bash
-curl -L https://github.com/Vonng/pigsty/releases/download/v2.0.0-b1/pigsty-pkg-v2.0.0-b1.el7.x86_64.tgz  -o /tmp/pkg.tgz
-curl -L http://download.pigsty.cc/v2.0.0-b1/pigsty-pkg-v2.0.0-b1.el7.x86_64.tgz -o /tmp/pkg.tgz  # China CDN Mirror
+curl -L https://github.com/Vonng/pigsty/releases/download/v2.0.0-b2/pigsty-pkg-v2.0.0-b2.el7.x86_64.tgz  -o /tmp/pkg.tgz
+curl -L http://download.pigsty.cc/v2.0.0-b2/pigsty-pkg-v2.0.0-b2.el7.x86_64.tgz -o /tmp/pkg.tgz  # China CDN Mirror
 ```
 
 > Not all combinations of OS and architecture are supported yet, please check official release page.
@@ -157,7 +157,7 @@ It will also download / extract / setup the offline [packages](#offline-packages
 If `/tmp/pkg.tgz` already exists, bootstrap will use it directly:
 
 ```bash
-bootstrap pigsty v2.0.0-b1 begin
+bootstrap pigsty v2.0.0-b2 begin
 [ OK ] region = china
 [ OK ] kernel = Linux
 [ OK ] machine = x86_64
@@ -181,7 +181,7 @@ proceed with ./configure
 Download `pkg.tgz` from Github and extract it:
 
 ```bash
-bootstrap pigsty v2.0.0-b1 begin
+bootstrap pigsty v2.0.0-b2 begin
 [ OK ] region = china
 [ OK ] kernel = Linux
 [ OK ] machine = x86_64
@@ -189,7 +189,7 @@ bootstrap pigsty v2.0.0-b1 begin
 [ OK ] sudo = vagrant ok
 [ IN ] Cache /tmp/pkg.tgz not exists, download? (y/n):
 => y
-[ OK ] download from Github http://download.pigsty.cc/v2.0.0-b1/pigsty-pkg-v2.0.0-b1.el7.x86_64.tgz to /tmp/pkg.tgz
+[ OK ] download from Github http://download.pigsty.cc/v2.0.0-b2/pigsty-pkg-v2.0.0-b2.el7.x86_64.tgz to /tmp/pkg.tgz
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
 100  913M  100  913M    0     0   661k      0  0:23:33  0:23:33 --:--:--  834k
@@ -277,7 +277,7 @@ When `-n|--non-interactive` is specified, you have to specify a primary IP addre
 
 ```bash
 [vagrant@meta pigsty]$ ./configure
-configure pigsty v2.0.0-b1 begin
+configure pigsty v2.0.0-b2 begin
 [ OK ] region = china
 [ OK ] kernel = Linux
 [ OK ] machine = x86_64
@@ -337,12 +337,6 @@ changed: [10.10.10.13]
 changed: [10.10.10.10]
 ...
 ...
-TASK [pg_register : print pgsql identity] *******************************************************************************************************************************************
-ok: [10.10.10.10] => {"msg": "PGSQL INITED: [primary] pg-meta-1 @ 10.10.10.10  PGURL=postgres://10.10.10.10:5432/postgres  Databases:  meta"}
-ok: [10.10.10.11] => {"msg": "PGSQL INITED: [replica] pg-meta-2 @ 10.10.10.11  PGURL=postgres://10.10.10.11:5432/postgres  Databases:  meta"}
-ok: [10.10.10.12] => {"msg": "PGSQL INITED: [replica] pg-meta-3 @ 10.10.10.12  PGURL=postgres://10.10.10.12:5432/postgres  Databases:  meta"}
-ok: [10.10.10.13] => {"msg": "PGSQL INITED: [primary] pg-meta-delay-1 @ 10.10.10.13  PGURL=postgres://10.10.10.13:5432/postgres"}
-
 PLAY RECAP **************************************************************************************************************************************************************************
 10.10.10.10                : ok=288  changed=215  unreachable=0    failed=0    skipped=64   rescued=0    ignored=0
 10.10.10.11                : ok=263  changed=194  unreachable=0    failed=0    skipped=88   rescued=0    ignored=1
@@ -371,10 +365,10 @@ There are several services are exposed by nginx (configured by [`nginx_upstream`
 
 |    Component  | Port |    Domain    |     Comment              |
 | :-----------: | :--: | :----------: | ------------------------ |
-|     Nginx     |  80  |  `i.pigsty`  | Web Service Portal, Repo |
+|     Nginx     |  80  |  `h.pigsty`  | Web Service Portal, Repo |
+| AlertManager  | 9093 |  `a.pigsty`  | Alter Aggregator         |
 |    Grafana    | 3000 |  `g.pigsty`  | Grafana Dashboard Home   |
 |  Prometheus   | 9090 |  `p.pigsty`  | Prometheus Web UI        |
-| AlertManager  | 9093 |  `a.pigsty`  | Alter Aggregator         |
 
 You can configure public domain names for these infra services, or just using local static DNS records & resolver.
 e.g. write records to `/etc/hosts` and access via DNS.

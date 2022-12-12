@@ -62,7 +62,7 @@ However only a few [identity](#pg_identity) and [business](#pg_business) paramet
 | 553 | [`patroni_port`](#patroni_port)                                 | [`PG_BOOTSTRAP`](#pg_bootstrap)       | int         | C     | patroni listen port, 8008 by default                              |
 | 554 | [`patroni_log_dir`](#patroni_log_dir)                           | [`PG_BOOTSTRAP`](#pg_bootstrap)       | path        | C     | patroni log dir, `/pg/log/patroni` by default                     |
 | 555 | [`patroni_ssl_enabled`](#patroni_ssl_enabled)                   | [`PG_BOOTSTRAP`](#pg_bootstrap)       | bool        | G     | secure patroni RestAPI communications with SSL?                   |
-| 556 | [`patroni_watchdog_mode`](#patroni_watchdog_mode)               | [`PG_BOOTSTRAP`](#pg_bootstrap)       | enum        | C     | patroni watchdog: automatic,required,off. automatic by default    |
+| 556 | [`patroni_watchdog_mode`](#patroni_watchdog_mode)               | [`PG_BOOTSTRAP`](#pg_bootstrap)       | enum        | C     | patroni watchdog: automatic,required,off. off by default          |
 | 557 | [`patroni_username`](#patroni_username)                         | [`PG_BOOTSTRAP`](#pg_bootstrap)       | string      | C     | patroni restapi username, `postgres` by default                   |
 | 558 | [`patroni_password`](#patroni_password)                         | [`PG_BOOTSTRAP`](#pg_bootstrap)       | string      | C     | patroni restapi password, `Patroni.API` by default                |
 | 559 | [`pg_conf`](#pg_conf)                                           | [`PG_BOOTSTRAP`](#pg_bootstrap)       | string      | C     | config template: oltp,olap,crit,tiny. `oltp.yml` by default       |
@@ -852,11 +852,11 @@ Basic authentication restricted from meta nodes is sufficent for most cases.
 
 ### `patroni_watchdog_mode`
 
-Patroni Watchdog mode, type: `enum`, level: C, default value: `"automatic"`.
+Patroni Watchdog mode, type: `enum`, level: C, default value: `"off"`.
 
 When an M-S switchover occurs, Patroni will try to shut down the primary before elevating the replica. If the primary is still not shut down within the specified time, Patroni will use the Linux kernel module `softdog` to fence shutdown according to the config.
 
-* `off`: No using `watchdog`.
+* `off`: not using `watchdog`. avoid fencing node.
 * `automatic`: Enable `watchdog` if the kernel has `softdog` enabled, not forced, default behavior.
 * `required`: Force `watchdog`, or refuse to start if `softdog` is not enabled on the system.
 

@@ -165,7 +165,7 @@ Pigsty accesses all web systems via **domain name** by default. If you do not ha
 
 ```bash
 # pigsty dns records
-10.10.10.10 meta pigsty c.pigsty g.pigsty l.pigsty p.pigsty a.pigsty cli.pigsty lab.pigsty api.pigsty mx.pigsty
+10.10.10.10 meta h.pigsty a.pigsty p.pigsty g.pigsty
 10.10.10.11 node-1   # sandbox node node-1
 10.10.10.12 node-2   # sandbox node node-2
 10.10.10.13 node-3   # sandbox node node-3

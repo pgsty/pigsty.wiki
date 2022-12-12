@@ -4,7 +4,7 @@
 >
 > | [Administration](Administration) | [Provisioning](Provisioning) | [Architecture](Architecture) | [Releases](Releases) | [Community](Community)
 >
-> Latest Version: [v2.0.0-b1](https://github.com/Vonng/pigsty/releases/tag/v2.0.0-b1) | Stable Version: [v1.5.1](https://github.com/Vonng/pigsty/releases/tag/v1.5.1)  |  [Demo](http://demo.pigsty.cc)
+> Latest Version: [v2.0.0-b2](https://github.com/Vonng/pigsty/releases/tag/v2.0.0-b2) | Stable Version: [v1.5.1](https://github.com/Vonng/pigsty/releases/tag/v1.5.1)  |  [Demo](http://demo.pigsty.cc)
 >
 > Documentation: [Docs](https://pigsty.cc/en/) | [中文文档](https://pigsty.cc/zh/) | [Github Pages](https://vonng.github.io/pigsty/#/) | [Wiki](https://github.com/Vonng/pigsty/wiki)
 
@@ -166,7 +166,7 @@ bash -c "$(curl -fsSL http://download.pigsty.cc/get)" && cd ~/pigsty
 ./bootstrap  && ./configure && ./install.yml # install latest pigsty
 ```
 
-> Build & Test on centos7.9, rocky8.6, rocky9.0. Compatible with RHEL, Oracle, Alma, etc...
+> Build & Test on centos7.9, rocky8.6, rocky9.0. Compatible with RHEL, Alma, etc...
 >
 > use `getb` instead of `get` to use the latest beta release 
 
@@ -234,7 +234,6 @@ pg-meta:
   hosts: { 10.10.10.10: { pg_seq: 1, pg_role: primary , pg_offline_query: true } }
   vars:
     pg_cluster: pg-meta
-    patroni_watchdog_mode: off
     pg_databases:                       # define business databases on this cluster, array of database definition
       - name: meta                      # REQUIRED, `name` is the only mandatory field of a database definition
         baseline: cmdb.sql              # optional, database sql baseline path, (relative path among ansible search path, e.g files/)
