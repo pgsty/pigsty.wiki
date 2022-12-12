@@ -9,8 +9,7 @@
 > Documentation: [Docs](https://pigsty.cc/en/) | [中文文档](https://pigsty.cc/zh/) | [Github Pages](https://vonng.github.io/pigsty/#/) | [Wiki](https://github.com/Vonng/pigsty/wiki)
 
 
-![pigsty](https://user-images.githubusercontent.com/8587410/198840611-744709cb-cf25-4dff-a91d-c593347076a8.jpg)
-
+![pigsty-banner](https://user-images.githubusercontent.com/8587410/206971422-deb6dd88-c89e-43e4-8130-cf32a24b07b9.jpg)
 
 
 --------
@@ -28,15 +27,15 @@
 * [**Postgres Distribution**](#): PostgreSQL, PostGIS, TimescaleDB, Citus, Redis/GP, United in One!
   <details><summary>PostgreSQL Kernel, Extensions, Peripherals, and Companion</summary>
 
-  ![DISTRO](https://user-images.githubusercontent.com/8587410/198838835-f9df4737-f109-4e5b-b5a0-f54aa1b33c5a.gif)
+  ![pigsty-distro](https://user-images.githubusercontent.com/8587410/206971964-0035bbca-889e-44fc-9b0d-640d34573a95.gif)
 
   > PostGIS, TimescaleDB, Citus, and hundreds of extensions!
   </details>
 
 * [**Infra Best Practice**](#): Grafana, Prometheus, Loki, AlertManager, Docker, Battery-Included!
   <details><summary>Open Source Infrastructure Best Practice, Ship runtime with databases!</summary>
-
-  ![ARCH](https://user-images.githubusercontent.com/8587410/198838831-d0f263cb-da99-46db-a33e-01e7a9c6e061.gif)
+  
+  ![pigsty-infra](https://user-images.githubusercontent.com/8587410/206972543-664ae71b-7ed1-4e82-90bd-5aa44c73bca4.gif)
 
   > If you can have a better RDS service with the price of EC2, Why use RDS at all?
   </details>
@@ -61,8 +60,8 @@ Check [**Architecture**](#) & [**Demo**](http://demo.pigsty.cc) for details.
 
 * [**High-Availability**](#): Auto-Pilot Postgres with idempotent instances & services, self-healing from failures!
   <details><summary>High-Availability PostgreSQL Powered by Patroni & HAProxy</summary>
-
-  ![HA](https://user-images.githubusercontent.com/8587410/198838836-433331a4-0df1-4588-944c-625c34430f2f.svg)
+  
+  ![pigsty-ha](https://user-images.githubusercontent.com/8587410/206971583-74293d7b-d29a-4ca2-8728-75d50421c371.gif)
 
   > Self-healing on hardware failures: Failover impact on primary < 30s, Switchover impact < 1s
   </details>
@@ -79,7 +78,7 @@ Check [**Architecture**](#) & [**Demo**](http://demo.pigsty.cc) for details.
 * [**Database as Code**](#): Declarative config with idempotent playbooks. WYSIWYG and GitOps made easy!
   <details><summary>Define & Create a HA PostgreSQL Cluster in 10 lines of Code</summary>
 
-  ![IAC](https://user-images.githubusercontent.com/8587410/198838838-91c3d193-f600-422c-b504-b9bbec076802.gif)
+  ![pigsty-iac](https://user-images.githubusercontent.com/8587410/206972039-e13746ab-72ae-4cab-8de7-7b2ef543f3e5.gif)
 
   > Create a 3-node HA PostgreSQL with 10 lines of config and one command!
 
@@ -89,7 +88,7 @@ Check [**Architecture**](#) & [**Demo**](http://demo.pigsty.cc) for details.
 
   <details><summary>Pigsty 4-nodes sandbox on Local Vagrant VM or AWS EC2</summary>
 
-  ![SANDBOX](https://user-images.githubusercontent.com/8587410/198838845-09aee295-31d2-495b-b206-40ffc5f25133.gif)
+  ![pigsty-sandbox](https://user-images.githubusercontent.com/8587410/206972073-f204fb7a-b91c-4f50-9d5e-3104ea2e7d70.gif)
 
   > Full-featured 4 nodes demo sandbox can be created using pre-configured vagrant & terraform templates.
 
