@@ -2408,7 +2408,7 @@ Promtail will collect logs from other modules, and send them to [`LOKI`](#loki)
 * `REDIS`: Redis logs, collected when a node is defined with `redis_cluster`.
     * `redis`: `/var/log/redis/*.log`
 
-!> Log directory are customizable according to [`pg_log_dir`](#pg_log_dir), [`patroni_log_dir`](#patroni_log_dir), [`pgbouncer_log_dir`](#pgbouncer_log_dir), [`pgbackrest_log_dir`](#pgbackrest_log_dir)
+> Log directory are customizable according to [`pg_log_dir`](#pg_log_dir), [`patroni_log_dir`](#patroni_log_dir), [`pgbouncer_log_dir`](#pgbouncer_log_dir), [`pgbackrest_log_dir`](#pgbackrest_log_dir)
 
 
 
@@ -3528,7 +3528,7 @@ postgres log dir, `/pg/log/postgres` by default
 
 default values: `/pg/log/postgres`
 
-!> caveat: if `pg_log_dir` is prefixed with `pg_data` it will not be created explicit (it will be created by postgres itself then).
+> caveat: if `pg_log_dir` is prefixed with `pg_data` it will not be created explicit (it will be created by postgres itself then).
 
 
 

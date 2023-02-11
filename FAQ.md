@@ -27,7 +27,7 @@ It is recommended to use at least 3~4 x (2C / 4G / 100G) nodes for a serious pro
 
 Pigsty is developed and tested on CentOS 7.9, Rocky 8.6 & 9.0 now. RHEL, Alma, Oracle, and any EL compatible distribution also works.
 
-!> We strongly recommend using EL 7.9, 8.6, and 9.0 to avoid meaningless efforts on RPM troubleshooting.
+> We strongly recommend using EL 7.9, 8.6, and 9.0 to avoid meaningless efforts on RPM troubleshooting.
 
 </details><br>
 
@@ -35,7 +35,7 @@ Pigsty is developed and tested on CentOS 7.9, Rocky 8.6 & 9.0 now. RHEL, Alma, O
 
 <details><summary>Versioning Policy</summary>
 
-!> Please always use a **version-specific** [release](https://github.com/Vonng/pigsty/releases), do not use the GitHub `master` branch unless you known what you are doing.
+> Please always use a **version-specific** [release](https://github.com/Vonng/pigsty/releases), do not use the GitHub `master` branch unless you known what you are doing.
 
 Pigsty use semantic version number such as: `<major>. <minor>. <release>`.
 
@@ -57,7 +57,7 @@ Pigsty trys to release a Minor Release every 1-3 months and a Major Release ever
 <br>
 <details><summary>Where to download pigsty source code?</summary>
 
-!> `bash -c "$(curl -fsSL http://download.pigsty.cc/get)"`
+> `bash -c "$(curl -fsSL http://download.pigsty.cc/get)"`
 
 Executing the above command will automatically download the latest stable version of `pigsty.tgz` and extract it to the `~/pigsty` dir.
 You can also manually download a specific version of Pigsty source code from the following location.
@@ -89,7 +89,7 @@ TBD
 <br>
 <details><summary>What does configure do?</summary>
 
-!> Detect the environment, generate the configuration, enable the offline package (optional), and install the essential tool Ansible.
+> Detect the environment, generate the configuration, enable the offline package (optional), and install the essential tool Ansible.
 
 After downloading the Pigsty source package and unpacking it, you need first to execute `./configure` to complete the environment [configure](INSTALL#configure).
 
@@ -104,7 +104,7 @@ The Configure installs Ansible, which generally comes with this package as the d
 
 <details><summary>What is pigsty config inventory?</summary>
 
-!> The source root `pigsty.yml` is the default, unique config source.
+> The source root `pigsty.yml` is the default, unique config source.
 
 Pigsty has one and only one [config file](CONFIG#inventory): [`pigsty.yml`](https://github.com/Vonng/pigsty/blob/master/pigsty.yml) in the source root dir, which describes the state of the entire environment.
 
@@ -117,7 +117,7 @@ In `ansible.cfg` in the same dir: `inventory = pigsty.yml` specifies this file a
 
 <details><summary>What is IP address placeholder in config file</summary>
 
-!> Pigsty uses `10.10.10.10` as a placeholder for the current node IP, which will be replaced with the primary IP of the current node during the configure.
+> Pigsty uses `10.10.10.10` as a placeholder for the current node IP, which will be replaced with the primary IP of the current node during the configure.
 
 When the `configure` detects multiple NICs with multiple IPs on the current node, the config wizard will prompt for the **primary** IP to be used, i.e., **the IP used by the user to access the node from the internal network**. Note that please do not use the public IP.
 
@@ -129,7 +129,7 @@ This IP will be used to replace `10.10.10.10` in the config file template.
 
 <details><summary>Which parameters needs your attention?</summary>
 
-!> Usually, in a singleton installation, there is no need to make any adjustments to the config files.
+> Usually, in a singleton installation, there is no need to make any adjustments to the config files.
 
 Pigsty provides 220+ config parameters to customize the entire infra/platform/database.  However, there are a few parameters that can be adjusted in advance if needed:
 
@@ -152,7 +152,7 @@ Pigsty provides 220+ config parameters to customize the entire infra/platform/da
 <br>
 <details><summary>What was executed during installation?</summary>
 
-!> When running `make install`, `ansible-playbook` is called to perform the preconfigured playbook [`infra.yml`](infra.yml) to complete the installation on the meta node.
+> When running `make install`, `ansible-playbook` is called to perform the preconfigured playbook [`infra.yml`](infra.yml) to complete the installation on the meta node.
 
 The `configure` generates the config file by default and marks the current node as an admin  node and an infra node. And `make install` executes the Pigsty meta node initialization playbook `infra.yml`,
 deploys the infra components, and initializes the meta node like a normal node on which a singleton PostgreSQL is deployed as CMDB.
@@ -164,7 +164,7 @@ deploys the infra components, and initializes the meta node like a normal node o
 
 <details><summary>Downloading RPM packages is too slow</summary>
 
-!> It is best to use offline packages or configure a [proxy server](PARAM#CONNECT) or a local repo.
+> It is best to use offline packages or configure a [proxy server](PARAM#CONNECT) or a local repo.
 
 Pigsty has used domestic yum repos for downloads whenever possible. However, a few packages are still affected by **GFW**, resulting in slow downloads, such as related software downloaded directly from Github. The following solutions are available.
 
@@ -181,7 +181,7 @@ Pigsty has used domestic yum repos for downloads whenever possible. However, a f
 
 <details><summary>Remote nodes are not accessible via SSH commands</summary>
 
-!> Specify a different port via the host instance-level [`ansible connection parameters`](PARAM#ansible_host).
+> Specify a different port via the host instance-level [`ansible connection parameters`](PARAM#ansible_host).
 
 Consider using **Ansible connection parameters** if the target machine is hidden behind an SSH springboard machine or if some customizations have been made that cannot be accessed directly using `ssh ip`. Additional SSH ports can be specified with `ansible_port` or `ansible_host` for SSH Alias.
 
@@ -201,7 +201,7 @@ pg-test:
 
 <details><summary>Password required for remote node SSH and SUDO</summary>
 
-!> Use the `-k` and `-K` parameters, enter the password at the prompt, and refer to admin provisioning.
+> Use the `-k` and `-K` parameters, enter the password at the prompt, and refer to admin provisioning.
 
 **When performing deployments and changes**, the admin user used **must** have `ssh` and `sudo` privileges for all nodes. Password-free is not required.
 You can pass in ssh and sudo passwords via the `-k|-K` parameter when executing the playbook or even use another user to run the playbook via `-e`[`ansible_host`](PARAM#connect)`=<another_user>`.
@@ -222,7 +222,7 @@ However, Pigsty strongly recommends configuring SSH **passwordless login** with 
 <br>
 <details><summary>How to create local VMs with vagrant</summary>
 
-!> The first time you use Vagrant to pull up a particular OS repo, it will download the corresponding BOX.
+> The first time you use Vagrant to pull up a particular OS repo, it will download the corresponding BOX.
 
 Pigsty sandboxes use CentOS 7 by default, and Vagrant will download the `CentOS/7` ISO repo Box the first time the VM is started.
 
@@ -236,7 +236,7 @@ Users can also choose to create the required VM manually by downloading the Cent
 
 <details><summary>Virtual machine time out of sync</summary>
 
-!> `sudo ntpdate -u pool.ntp.org`
+> `sudo ntpdate -u pool.ntp.org`
 
 The time within the VM may not be consistent with the host after the Virtualbox shutdown. You can try the following command: `make sync` to force NTP time sync.
 
@@ -249,7 +249,7 @@ It can solve the problem of no data on the monitoring system after a long hibern
 
 <details><summary>RPMs error on Aliyun CentOS</summary>
 
-!> Aliyun CentOS 7.9 server has DNS caching service `nscd` installed by default. Just remove it.
+> Aliyun CentOS 7.9 server has DNS caching service `nscd` installed by default. Just remove it.
 
 Aliyun's CentOS 7.9 repo has `nscd` installed by default, locking out the glibc version, which can cause RPM dependency errors during installation.
 
@@ -276,7 +276,7 @@ ansible all -b -a 'yum remove -y nscd'
 <br>
 <details><summary>Performance impact of monitoring exporter</summary>
 
-!> TBD
+> TBD
 
 Not very much, 200ms per 10 ~ 15 seconds.
 
@@ -285,7 +285,7 @@ Not very much, 200ms per 10 ~ 15 seconds.
 
 <details><summary>How to monitoring an existing PostgreSQL instance?</summary>
 
-!> TBD
+> TBD
 
 Check [PGSQL Monitor](PGSQL-MONITOR) for details.
 
@@ -294,7 +294,7 @@ Check [PGSQL Monitor](PGSQL-MONITOR) for details.
 
 <details><summary>How to remove monitor targets from prometheus?</summary>
 
-!> TBD
+> TBD
 
 ```bash
 ./pgsql-remove.yml -t prometheus -l <cls>
@@ -317,7 +317,7 @@ bin/pgmon-rm <ins>
 <br>
 <details><summary>Which components are included in INFRA?</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
@@ -330,7 +330,7 @@ bin/pgmon-rm <ins>
 
 <details><summary>Create a dedicated admin user with an existing admin user?</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
@@ -338,7 +338,7 @@ bin/pgmon-rm <ins>
 <br>
 <details><summary>How to expose service with node HAProxy</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
@@ -357,21 +357,21 @@ bin/pgmon-rm <ins>
 <br>
 <details><summary>How to use existing external etcd cluster?</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
 
 <details><summary>How to add new member to existing etcd cluster?</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
 
 <details><summary>How to remove a member from existing etcd cluster?</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
@@ -383,14 +383,14 @@ bin/pgmon-rm <ins>
 <br>
 <details><summary>How to deploy a multi-node multi-drive MinIO cluster?</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
 
 <details><summary>How to add a member to existing MinIO cluster?</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
@@ -405,7 +405,7 @@ bin/pgmon-rm <ins>
 <br>
 <details><summary>Abort due to redis exists?</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
@@ -413,14 +413,14 @@ bin/pgmon-rm <ins>
 <br>
 <details><summary>How to add a single new redis instance on node?</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
 
 <details><summary>How to remove a single redis instance from node?</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
@@ -435,14 +435,14 @@ bin/pgmon-rm <ins>
 <br>
 <details><summary>Abort because postgres instance is running?</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
 
 <details><summary>How to create replica when data is corrupted?</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
@@ -450,7 +450,7 @@ bin/pgmon-rm <ins>
 
 <details><summary>How to guarantee 0 data loss during failover?</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
@@ -458,7 +458,7 @@ bin/pgmon-rm <ins>
 
 <details><summary>How to survive from disk full?</summary>
 
-!> TBD
+> TBD
 
 </details><br>
 
@@ -467,6 +467,6 @@ bin/pgmon-rm <ins>
 <br>
 <details><summary>How to perform a major version upgrade</summary>
 
-!> TBD
+> TBD
 
 </details><br>

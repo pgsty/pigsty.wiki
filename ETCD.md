@@ -6,6 +6,7 @@ Pigsty use etcd as DCS: Distributed configuration storage (or distributed consen
 
 You have to install [`ETCD`](ETCD) module before installing any [`PGSQL`](PGSQL) modules, since patroni & vip-manager will use etcd as DCS. You have to install it after [`NODE`](NODE) module is installed, because etcd require the trusted CA to work.
 
+Check [ETCD Administration](ETCD-ADMIN) for details.
 
 
 ## Playbook
@@ -30,7 +31,6 @@ Here are available sub tasks:
   - `etcd_cert`   : generate etcd ssl cert
 - `etcd_launch`   : launch etcd service
 - `etcd_register` : register etcd to prometheus
-
 
 
 If [`etcd_safeguard`](PARAM#etcd_safeguard) is enabled, or [`etcd_clean`](PARAM#etcd_clean) is false, the playbook will abort if any running etcd instance exists to prevent purge etcd accidently.

@@ -76,7 +76,7 @@ Default users' username/password are defined with dedicate parameters (except fo
 - [`pg_monitor_username`](PARAM#pg_monitor_username)         : postgres monitor username, `dbuser_monitor` by default
 - [`pg_monitor_password`](PARAM#pg_monitor_password)         : postgres monitor password, `DBUser.Monitor` by default
 
-!> **Remember to change these password in production deployment !** 
+> **Remember to change these password in production deployment !** 
 
 ```yaml
 pg_dbsu: postgres                             # os user for the database

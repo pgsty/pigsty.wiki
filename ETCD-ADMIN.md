@@ -38,7 +38,7 @@ To destroy a etcd cluster, just use `etcd_purge` subtask of `etcd.yml`
 ./etcd.yml -t etcd_purge -e etcd_safeguard=false  # purge with brutal force 
 ```
 
-!> THINK BEFORE YOU TYPE! IT MAY LEAD TO GLOBAL PGSQL PRIMARY DEMOTE!
+> THINK BEFORE YOU TYPE! IT MAY LEAD TO GLOBAL PGSQL PRIMARY DEMOTE!
 
 
 ----------------
