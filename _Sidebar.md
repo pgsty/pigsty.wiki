@@ -10,7 +10,7 @@
 - [**Module: MINIO**](MINIO)
 - [**Module: ETCD**](ETCD)
 - [**Module: REDIS**](REDIS)
-- [**Module: PGSQL**](PGSQL
+- [**Module: PGSQL**](PGSQL)
   - [Architecture](PGSQL-ARCH)
   - [Configuration](PGSQL-CONF)
   - [User/Role](PGSQL-USER)
