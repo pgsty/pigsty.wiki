@@ -1,158 +1,139 @@
-## Index
+# ETCD
 
-| ID  | Name                                                            | Section                               | Type        | Level | Comment                                                        |
-|-----|-----------------------------------------------------------------|---------------------------------------|-------------|-------|----------------------------------------------------------------|
-| 190 | [`dcs_name`](#dcs_name)                                         | [`DCS`](#dcs)                         | string      | G     | dcs cluster name                                               |
-| 191 | [`dcs_servers`](#dcs_servers)                                   | [`DCS`](#dcs)                         | dict        | G     | dcs server dict                                                |
-| 192 | [`dcs_registry`](#dcs_registry)                                 | [`DCS`](#dcs)                         | enum        | G     | Registration Services                                          |
-| 193 | [`dcs_gid`](#dcs_gid)                                           | [`DCS`](#dcs)                         | int         | G     | gid for consul/etcd users                                      |
-| 194 | [`dcs_ssl_enabled`](#dcs_ssl_enabled)                           | [`DCS`](#dcs)                         | bool        | G     | secure dcs communications with ssl?                            |
-| 195 | [`dcs_safeguard`](#dcs_safeguard)                               | [`DCS`](#dcs)                         | bool        | C/A   | avoid dcs remove at all                                        |
-| 196 | [`dcs_clean`](#dcs_clean)                                       | [`DCS`](#dcs)                         | bool        | C/A   | purge dcs during init?                                         |
-| 201 | [`consul_enabled`](#consul_enabled)                             | [`CONSUL`](#consul)                   | bool        | G     | enable consul servers/agents                                   |
-| 202 | [`consul_data_dir`](#consul_data_dir)                           | [`CONSUL`](#consul)                   | string      | G     | consul data dir path                                           |
-| 210 | [`etcd_enabled`](#etcd_enabled)                                 | [`ETCD`](#etcd)                       | bool        | G     | enable etcd servers/clients                                    |
-| 211 | [`etcd_data_dir`](#etcd_data_dir)                               | [`ETCD`](#etcd)                       | string      | G     | etcd data dir path                                             |
+> ETCD is a distributed, reliable key-value store for the most critical data of a distributed system
+
+Pigsty use etcd as DCS: Distributed configuration storage (or distributed consensus service). Which is critical to PostgreSQL High-Availability & Auto-Failover.
+
+You have to install [`ETCD`](ETCD) module before installing any [`PGSQL`](PGSQL) modules, since patroni & vip-manager will use etcd as DCS. You have to install it after [`NODE`](NODE) module is installed, because etcd require the trusted CA to work.
 
 
 
-----------------
+## Playbook
 
-## `ETCD`
+There's a built-in playbook: `etcd.yml` for installing etcd cluster. But you have to define it first.
 
-Distributed Configuration Store (DCS) is a distributed, highly available meta-database that provides HA consensus and service discovery.
-
-Pigsty supports Consul & ETCD as DCS. Use [`dcs_registry`](#dcs_registry) to specify where to register service,
-
-Availability of Consul/ETCD is critical for postgres HA. Special care needs to be taken when using the DCS service in a production env.
-Availability of DCS itself is achieved through multiple peers. For example, a 3-node DCS cluster allows up to one node to fail, while a 5-node DCS cluster allows 2 nodes to fail.
-In a large-scale production env, it is recommended to use at least 3~5 DCS Servers.
-The DCS servers used by Pigsty are specified by the parameter [`dcs_servers`](#dcs_servers), either by using an existing external DCS server cluster or by deploying DCS Servers using nodes managed by Pigsty itself.
-
-By default, Pigsty deploys setup DCS services when nodes are included in management ([`nodes.yml`](playbook.md#nodes#nodes)), and if the current node is defined in [`dcs_servers`](#dcs_servers), the node will be initialized as a DCS Server.
-Pigsty deploys a single node DCS Server on the meta node itself by default. You can use any node as DCS Servers.  Before deploying any HA Postgres Cluster, you should ensure that all DCS Servers have been initialized. (Which is done during `nodes.yml`)
-
-
-the type of DCS used by [`pg_dcs_type`](#pg_dcs_type) and the location of the service registration by
-
-
-### `dcs_name`
-
-DCS cluster name, type: `string`, level: G, default value: `"pigsty"`.
-
-Represents the data center name in Consul, and used as initial cluster token in Etcd.
-
-
-
-### `dcs_servers`
-
-DCS Server, type: `dict`, level: G, default value:
-
-```yaml
-dcs_servers:
-  meta-1: 10.10.10.10      # Deploy a single DCS Server on the meta node by default
-  # meta-2: 10.10.10.11
-  # meta-3: 10.10.10.12 
+```bash
+./etcd.yml    # install etcd cluster on group 'etcd'
 ```
 
-Key is the DCS server instance name, and Value is the server IP address.
-By default, Pigsty will configure the DCS service for the node in the [node initialization](playbook.md#nodes#nodes) playbook, which defaults to Consul.
+Here are available sub tasks:
 
-You can use an external DCS server and fill in the addresses of all external DCS Servers. Otherwise, Pigsty will deploy a single instance DCS Server on the meta node (`10.10.10.10` placeholder) by default.
-If the current node is defined in [`dcs_servers`](#dcs_servers), i.e., the IP address matches any Value, the node will be initialized as a DCS Server, and its Key will be used as a Consul Server.
-
-
-
-### `dcs_gid`
-
-gid for consul/etcd users , type: `int`, level: G, default value: `910`.
-
-
-
-
-### `dcs_ssl_enabled`
-
-secure dcs communications with ssl? type: `bool`, level: G, default value: `false`.
-
-Assure that any running consul instance will not be purged by any [`nodes`](playbook.md#nodes) playbook., level: C/A, default: `false`
+- `etcd_assert`   : generate minio identity
+- `etcd_install`  : install etcd rpm packages
+- `etcd_clean`    : cleanup existing etcd
+  - `etcd_check`  : check etcd instance is running
+  - `etcd_purge`  : remove running etcd instance & data
+- `etcd_dir`      : create etcd data & conf dir
+- `etcd_dir`     : create etcd directories
+- `etcd_config`   : generate etcd config
+  - `etcd_conf`   : generate etcd main config
+  - `etcd_cert`   : generate etcd ssl cert
+- `etcd_launch`   : launch etcd service
+- `etcd_register` : register etcd to prometheus
 
 
 
-
-### `dcs_registry`
-
-Where to register service, type: `enum`, level: G, default value: `"consul"`.
-
-* `none`: No service registration is performed (`none` will disable [`prometheus_sd_method`](#prometheus_sd_method) = consul ).
-* `consul`: Registering services to Consul.
-* `etcd`: Registering services into Etcd (not supported yet).
-
-
-
-### `dcs_safeguard`
-
-Assure that any running consul instance will not be purged by any [`nodes`](playbook.md#nodes) playbook., level: C/A, default: `false`
-
-Check [SafeGuard](playbook.md#nodes#SafeGuard) for details.
-
-
-
-
-### `dcs_clean`
-
-Remove existing consul during node init? level: C/A, default: `false`
-
-This allows the removal of any running consul instance during [`nodes.yml`](playbook.md#nodes#nodes), which makes it a true idempotent playbook.
-
-It's a dangerous option so you'd better disable it by default and use it with `-e` CLI args.
-
-> This parameter not working when [`dcs_safeguard`](#dcs_safeguard) is set to `true`
+If [`etcd_safeguard`](PARAM#etcd_safeguard) is enabled, or [`etcd_clean`](PARAM#etcd_clean) is false, the playbook will abort if any running etcd instance exists to prevent purge etcd accidently.
 
 
 
 
 
-----------------
+## Configuration
 
-## `CONSUL`
+You have to define an etcd cluster before deploying it. There some [parameters](#parameters) about etcd.
 
-Consul is used for service mesh, traffic control, health check, service registry, service discovery & consensus.
-
-
-### `consul_enabled`
-
-Enable consul: `bool`, level: G, default value: `true`.
-
-Setup consul servers & agents on all nodes.
+It is recommending to have 3 instances at least.
+Single node etcd is NOT Reliable enough for a serious production HA deployment. 
 
 
-### `consul_data_dir`
+**Single Node**
 
-Consul data directory, type: `string`, level: G, default value: `"/data/consul"`.
+Define a group `etcd` in the inventory
 
+```yaml
+# etcd cluster for ha postgres
+etcd: { hosts: { 10.10.10.10: { etcd_seq: 1 } }, vars: { etcd_cluster: etcd } }
+```
 
+It will create a singleton etcd instance.
 
-
-
-----------------
-
-## `ETCD`
-
-ETCD is used for HA PostgreSQL Leader election, alternative to Consul.
-
-### `etcd_enabled`
-
-Enable etcd: `bool`, level: G, default value: `true`.
-
-Setup etcd servers on nodes in [`dcs_servers`](#dcs_servers), and write credential to all client nodes.
+This is good enough for devbox, testing & demonstration, but not recommended in serious production environment.
 
 
-### `etcd_data_dir`
+**Three Nodes**
 
-ETCD data directory, type: `string`, level: G, default value: `"/etcd/consul"`.
+You can define etcd cluster with multiple nodes.
 
+Remember to use odd number for cluster size.
 
-
+```yaml
+etcd: # dcs service for postgres/patroni ha consensus
+  hosts:  # 1 node for testing, 3 or 5 for production
+    10.10.10.10: { etcd_seq: 1 }  # etcd_seq required
+    10.10.10.11: { etcd_seq: 2 }  # assign from 1 ~ n
+    10.10.10.12: { etcd_seq: 3 }  # odd number please
+  vars: # cluster level parameter override roles/etcd
+    etcd_cluster: etcd  # mark etcd cluster name etcd
+    etcd_safeguard: false # safeguard against purging
+    etcd_clean: true # purge etcd during init process
+```
 
 
 
+
+
+## Administration
+
+**Cluster Management**
+
+
+- [Create Cluster](ETCD-ADMIN#create-cluster)
+- [Destroy Cluster](ETCD-ADMIN#destroy-cluster)
+- [Reload Config](ETCD-ADMIN#reload-config)
+- [Add Member](ETCD-ADMIN#add-member)
+- [Remove Member](ETCD-ADMIN#remove-member)
+- [Environment](ETCD-ADMIN#environment)
+
+**Environment**
+
+Here's an example of client environment config.
+
+Pigsty use etcd v3 API by default.
+
+```bash
+alias e="etcdctl"
+alias em="etcdctl member"
+export ETCDCTL_API=3
+export ETCDCTL_ENDPOINTS=https://10.10.10.10:2379
+export ETCDCTL_CACERT=/etc/pki/ca.crt
+export ETCDCTL_CERT=/etc/etcd/server.crt
+export ETCDCTL_KEY=/etc/etcd/server.key
+```
+
+**CRUD**
+
+You can do CRUD with following commands.
+
+```bash
+e put a 10 ; e get a; e del a ; # V3 API
+```
+
+
+
+## Parameters
+
+There are 10 parameters about [`ETCD`](PARAM#etcd) module.
+
+| Parameter                                                  |  Type  | Level | Comment                                      |
+|------------------------------------------------------------|:------:|:-----:|----------------------------------------------|
+| [`etcd_seq`](PARAM#etcd_seq)                               |  int   |   I   | etcd instance identifier, REQUIRED           |
+| [`etcd_cluster`](PARAM#etcd_cluster)                       | string |   C   | etcd cluster & group name, etcd by default   |
+| [`etcd_safeguard`](PARAM#etcd_safeguard)                   |  bool  | G/C/A | prevent purging running etcd instance?       |
+| [`etcd_clean`](PARAM#etcd_clean)                           |  bool  | G/C/A | purging existing etcd during initialization? |
+| [`etcd_data`](PARAM#etcd_data)                             |  path  |   C   | etcd data directory, /data/etcd by default   |
+| [`etcd_port`](PARAM#etcd_port)                             |  port  |   C   | etcd client port, 2379 by default            |
+| [`etcd_peer_port`](PARAM#etcd_peer_port)                   |  port  |   C   | etcd peer port, 2380 by default              |
+| [`etcd_init`](PARAM#etcd_init)                             |  enum  |   C   | etcd initial cluster state, new or existing  |
+| [`etcd_election_timeout`](PARAM#etcd_election_timeout)     |  int   |   C   | etcd election timeout, 1000ms by default     |
+| [`etcd_heartbeat_interval`](PARAM#etcd_heartbeat_interval) |  int   |   C   | etcd heartbeat interval, 100ms by default    |
