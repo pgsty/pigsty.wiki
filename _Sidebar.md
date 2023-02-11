@@ -1,30 +1,20 @@
+- [**Overview**](README)
+- [**Feature**](FEATURE)
+- [**Get Started**](INSTALL)
+- [**Architecture**](ARCH)
+- [**Configuration**](CONFIG)
+- [**Provisioning**](PROVISION)
+- [**Module: INFRA**](INFRA)
+- [**Module: NODE**](NODE)
+- [**Module: MINIO**](MINIO)
+- [**Module: ETCD**](ETCD)
+- [**Module: REDIS**](REDIS)
+- [**Module: PGSQL**](PGSQL)
+- [**Parameter**](PARAM)
+- [**Playbook**](PLAYBOOK)
+- [**Application**](APP)
+- [**File Structure**](FHS)
+- [**Release Note**](RELEASENOTE)
+- [**License**](https://github.com/Vonng/pigsty/blob/master/LICENSE)
+- [**FAQ**](FAQ)
 
-[Home](Home)
-
-[Overview](Overview)
-
-[Architecture](Architecture)
-
-[Installation](Installation)
-
-[Configuration](Configuration)
-
-[Module: INFRA](INFRA)
-
-[Module: NODE](NODE)
-
-[Module: PGSQL](PGSQL)
-
-[Module: REDIS](REDIS)
-
-[Module: ETCD](ETCD)
-
-[Module: MINIO](ETCD)
-
-[Playbook](Playbook)
-
-[Provisioning](Provisioning)
-
-[Community](Community)
-
-[Release Note](ReleaseNote)
