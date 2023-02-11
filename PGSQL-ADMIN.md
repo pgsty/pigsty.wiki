@@ -1,4 +1,6 @@
-# PGSQL ADMIN
+# PGSQL Administration
+
+> How to maintain an existing PostgreSQL cluster with Pigsty?
 
 Here are 12 SOP for common pgsql admin tasks
 
@@ -24,8 +26,8 @@ PGSQL playbooks and shortcuts:
 bin/pgsql-add   <cls>                   # create pgsql cluster <cls>
 bin/pgsql-user  <cls> <username>        # create pg user <username> on <cls>
 bin/pgsql-db    <cls> <dbname>          # create pg database <dbname> on <cls>
-bin/pgsql-svc   <cls>                   # reload pg service of cluster <cls>
-bin/pgsql-hba   <cls>                   # reload postgres/pgbouncer HBA rules of cluster <cls>
+bin/pgsql-svc   <cls> [...ip]           # reload pg service of cluster <cls>
+bin/pgsql-hba   <cls> [...ip]           # reload postgres/pgbouncer HBA rules of cluster <cls>
 bin/pgsql-add   <cls> [...ip]           # append replicas for cluster <cls>
 bin/pgsql-rm    <cls> [...ip]           # remove replicas from cluster <cls>
 bin/pgsql-rm    <cls>                   # remove pgsql cluster <cls>

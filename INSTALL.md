@@ -1,8 +1,10 @@
-> It takes several steps to install Pigsty: [download](#download), [bootstrap](#bootstrap), [configure](#configure), [install](#install).
+# Get Started
+
+> It takes four steps to install Pigsty: [Download](#download), [Bootstrap](#bootstrap), [Configure](#configure) and [Install](#install).
 
 ## Short Version
 
-Prepare a fresh node with Linux x86_64 EL compatible OS, then run as a **sudo-able** user:
+Prepare a new node with Linux x86_64 EL compatible OS, then run as a **sudo-able** user:
 
 ```bash
 bash -c "$(curl -fsSL http://download.pigsty.cc/get)"  
@@ -12,9 +14,18 @@ cd ~/pigsty   # get pigsty source and entering dir
 ./install.yml # install pigsty according to pigsty.yml
 ```
 
-Then you will have a pigsty singleton meta node ready, with Web Services on port `80` and postgres on port `5432`.
+Then you will have a pigsty singleton node ready, with Web Services on port `80` and Postgres on port `5432`.
 
+<details><summary>Download via Git</summary>
 
+You can also download pigsty source with `git`, don't forget to checkout a specific version.
+
+```bash
+git clone https://github.com/Vonng/pigsty;
+cd pigsty; git checkout v2.0.0-b6
+```
+
+</details>
 
 
 
@@ -37,9 +48,9 @@ Then you will have a pigsty singleton meta node ready, with Web Services on port
 **Ansible**
 
 * Ansible is required and will be installed during [`bootstrap`](#bootstrap) procedure
-* You can also manually install with `yum` and `epel-release` enabled
+* You can also manually install with `yum,` and `epel-release` enabled
 
-> HINT: **Recommended Releases** are CentOS 7.9 / RockyLinux 8.6 / RockyLinux 9.0 , which are tested and verified.
+> HINT: **Recommended Releases** are CentOS 7.9 / RockyLinux 8.6 / RockyLinux 9.0, which are tested and verified.
 
 
 
@@ -48,7 +59,7 @@ Then you will have a pigsty singleton meta node ready, with Web Services on port
 
 ## Download
 
-You can get & extract pigsty source via following command:
+You can get & extract pigsty source via the following command:
 
 ```bash
 curl -fsSL http://download.pigsty.cc/get  | bash
@@ -56,20 +67,20 @@ curl -fsSL http://download.pigsty.cc/get  | bash
 
 > HINT: Get the latest beta release with `getb` instead of `get`.
 
-<details><summary>Download source with specific version directly</summary>
+<details><summary>Download Pigsty Source with Specific Version</summary>
 
-If you want to download specific version, use following urls:
+If you want to download a specific version, use the following URLs:
 
 ```bash
-VERSION=v2.0.0-b2
+VERSION=v2.0.0-b6
 https://github.com/Vonng/pigsty/releases/download/${VERSION}/pigsty-${VERSION}.tgz
 ```
 
-For example Pigsty v2.0.0-b2 source can be acquired with:
+For example, Pigsty v2.0.0-b6 source can be acquired with:
 
 ```bash 
-curl -L https://github.com/Vonng/pigsty/releases/download/v2.0.0-b2/pigsty-v2.0.0-b2.tgz -o ~/pigsty.tgz
-curl -L http://download.pigsty.cc/v2.0.0-b2/pigsty-v2.0.0-b2.tgz -o ~/pigsty.tgz   # China CDN Mirror
+curl -L https://github.com/Vonng/pigsty/releases/download/v2.0.0-b6/pigsty-v2.0.0-b6.tgz -o ~/pigsty.tgz
+curl -L http://download.pigsty.cc/v2.0.0-b6/pigsty-v2.0.0-b6.tgz -o ~/pigsty.tgz   # China CDN Mirror
 ```
 
 </details>
@@ -77,17 +88,17 @@ curl -L http://download.pigsty.cc/v2.0.0-b2/pigsty-v2.0.0-b2.tgz -o ~/pigsty.tgz
 
 ### Offline Packages
 
-Pigsty download rpm packages from upstream yum repo during installation.
+Pigsty downloads rpm packages from the upstream yum repo during installation.
 Which can be accelerated dramatically by using a local mirror: offline packages.
 It's also extremely useful when you have no Internet available.
 
-The [`bootstrap`](#bootstrap) script will ask for downloading corresponding offline package (`--yes|--no`) and setup everything for you.
+The [`bootstrap`](#bootstrap) script will ask for download the corresponding offline package (`--yes|--no`) and setup everything up for you.
 You can also download it manually and put it under `/tmp/pkg.tgz` for later use.
 
 <details><summary>Download offline packages manually</summary>
 
 ```bash
-VERSION=v2.0.0-b2
+VERSION=v2.0.0-b6
 OS_VERSION=$(rpm -q --qf "%{VERSION}" $(rpm -q --whatprovides redhat-release) | grep -o '^[^.]\+')
 ARCH=$(uname -m)
 FILENAME=pigsty-pkg-${VERSION}.el${OS_VERSION}.${ARCH}.tgz
@@ -95,14 +106,14 @@ PKG_URL="https://github.com/Vonng/pigsty/releases/download/${VERSION}/${FILENAME
 echo ${PKG_URL} && curl -L ${PKG_URL} -o /tmp/pkg.tgz
 ```
 
-For example, Pigsty v2.0.0-b2 on EL7.x86_64 will have the following packages: 
+For example, Pigsty v2.0.0-b6 on EL7.x86_64 will have the following packages: 
 
 ```bash
-curl -L https://github.com/Vonng/pigsty/releases/download/v2.0.0-b2/pigsty-pkg-v2.0.0-b2.el7.x86_64.tgz  -o /tmp/pkg.tgz
-curl -L http://download.pigsty.cc/v2.0.0-b2/pigsty-pkg-v2.0.0-b2.el7.x86_64.tgz -o /tmp/pkg.tgz  # China CDN Mirror
+curl -L https://github.com/Vonng/pigsty/releases/download/v2.0.0-b6/pigsty-pkg-v2.0.0-b6.el7.x86_64.tgz  -o /tmp/pkg.tgz
+curl -L http://download.pigsty.cc/v2.0.0-b6/pigsty-pkg-v2.0.0-b6.el7.x86_64.tgz -o /tmp/pkg.tgz  # China CDN Mirror
 ```
 
-> Not all combinations of OS and architecture are supported yet, please check official release page.
+> Not all combinations of OS and architecture are supported yet. Please check the official release page.
 
 </details>
 
@@ -131,23 +142,24 @@ It will also download / extract / setup the offline [packages](#offline-packages
 
 <details><summary>bootstrap procedure detail</summary>
 
-1. check preconditions
+1. Check preconditions
 
-2. check local repo exists ?
+2. Check local repo exists ?
    * Y -> create `/etc/yum.repos.d/pigsty-local.repo` to enable it
-   * N -> Download offline package from Internet? 
+   * N -> Download offline package from the Internet? 
      * Y -> Download from Github / CDN and extract & enable it
      * N -> Add basic os upstream repo file manually ?
           * Y -> add according to region / releasever
           * N -> leave it to user's default configuration
-  * now we have available repo for installing ansible
-    * precendence: local `pkg.tgz` > downloaded `pkg.tgz` > upstream > user provide
+  * Now we have an available repo for installing ansible
+    * Precedence: local `pkg.tgz` > downloaded `pkg.tgz` > upstream > user provide
 
-3.install boot utils from available repo
+3. install boot utils from the available repo
+
    * el7,8,9: `nginx wget sshpass createrepo_c yum-utils`
    * el8,9 extra: `dnf-utils modulemd-tools python3-jmespath`
 
-4.Check ansible availability.
+4. Check ansible availability.
 
 </details>
 
@@ -157,7 +169,7 @@ It will also download / extract / setup the offline [packages](#offline-packages
 If `/tmp/pkg.tgz` already exists, bootstrap will use it directly:
 
 ```bash
-bootstrap pigsty v2.0.0-b2 begin
+bootstrap pigsty v2.0.0-b6 begin
 [ OK ] region = china
 [ OK ] kernel = Linux
 [ OK ] machine = x86_64
@@ -181,7 +193,7 @@ proceed with ./configure
 Download `pkg.tgz` from Github and extract it:
 
 ```bash
-bootstrap pigsty v2.0.0-b2 begin
+bootstrap pigsty v2.0.0-b6 begin
 [ OK ] region = china
 [ OK ] kernel = Linux
 [ OK ] machine = x86_64
@@ -189,7 +201,7 @@ bootstrap pigsty v2.0.0-b2 begin
 [ OK ] sudo = vagrant ok
 [ IN ] Cache /tmp/pkg.tgz not exists, download? (y/n):
 => y
-[ OK ] download from Github http://download.pigsty.cc/v2.0.0-b2/pigsty-pkg-v2.0.0-b2.el7.x86_64.tgz to /tmp/pkg.tgz
+[ OK ] download from Github http://download.pigsty.cc/v2.0.0-b6/pigsty-pkg-v2.0.0-b6.el7.x86_64.tgz to /tmp/pkg.tgz
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
 100  913M  100  913M    0     0   661k      0  0:23:33  0:23:33 --:--:--  834k
@@ -257,27 +269,27 @@ proceed with ./configure
 
 ## Configure
 
-`configure` will create a `pigsty.yml` [config](config.md) for you according to your environment.
+[`configure`](Config) will create a [`pigsty.yml`](https://github.com/Vonng/pigsty/blob/master/pigsty.yml) config file according to your environment.
 
 ```bash
 ./configure [-n|--non-interactive] [-i|--ip <ipaddr>] [-m|--mode <name>] [-r|--region <default|china|europe>]
 ```
 
-* `-m|--mode`: Generate config from [templates](https://github.com/Vonng/pigsty/tree/master/files/conf) according to `mode`: (`auto|demo|sec|citus|el8|el9|...`)
+* `-m|--mode`: Generate config from [templates](https://github.com/Vonng/pigsty/tree/master/files/pigsty) according to `mode`: (`auto|demo|sec|citus|el8|el9|...`)
 * `-i|--ip`: Replace IP address placeholder `10.10.10.10` with your primary ipv4 address of current node.
 * `-r|--region`: Set upstream repo mirror according to `region` (`default|china|europe`)
 * `-n|--non-interactive`: skip interactive wizard and using default/arg values
 
 When `-n|--non-interactive` is specified, you have to specify a primary IP address with `-i|--ip <ipaddr>` in case of multiple IP address, since there's no default value for primary IP address in this case.
 
-?> HINT: `configure` is **OPTIONAL** if you know how to [configure](config.md) pigsty manually.
+?> HINT: `configure` is **OPTIONAL** if you know how to [configure](Config) pigsty manually.
 
 
 <details><summary>configure example output</summary>
 
 ```bash
 [vagrant@meta pigsty]$ ./configure
-configure pigsty v2.0.0-b2 begin
+configure pigsty v2.0.0-b6 begin
 [ OK ] region = china
 [ OK ] kernel = Linux
 [ OK ] machine = x86_64
@@ -305,10 +317,10 @@ proceed with ./install.yml
 
 ## Install
 
-You can run `install.yml` to perform a full installation on current node
+You can run [`install.yml`](https://github.com/Vonng/pigsty/blob/master/pigsty.yml) to perform a full installation on current node
 
 ```bash
-./install.yml
+./install.yml    # install everything in one-pass
 ```
 
 It's a standard ansible playbook, you can have fine-grained control with ansible options:
@@ -320,7 +332,7 @@ It's a standard ansible playbook, you can have fine-grained control with ansible
 
 Check playbooks for more available functionalities.
 
-> **WARNING: It's very DANGEROUS to run `install.yml` on existing deployment!**
+> **WARNING: It's very DANGEROUS to run [`install.yml`](https://github.com/Vonng/pigsty/blob/master/install.yml) on existing deployment!**
 
 
 <details><summary>Installation Output Example</summary>
@@ -354,30 +366,33 @@ localhost                  : ok=3    changed=0    unreachable=0    failed=0    s
 
 ## Interface
 
-Once installed, you'll have 4 module [INFRA](INFRA), [NODE](NODE), [ETCD](ETCD) , [PGSQL](PGSQL) installed on current node. 
+Once installed, you'll have 4 module [**INFRA**](INFRA), [**NODE**](NODE), [**ETCD**](ETCD) , [**PGSQL**](PGSQL) installed on the current node. 
 
-* [INFRA]: Monitoring infrastructure can be accessed via `http://<ip>:80`
-* [PGSQL]: PostgreSQL cluster can be accessed via default PGURL: `postgres://dbuser_meta:DBUser.Meta@<ip>:5432/meta`
+* [**INFRA**](INFRA): Monitoring infrastructure can be accessed via `http://<ip>:80`
+* [**PGSQL**](PGSQL): PostgreSQL cluster can be accessed via default PGURL: `postgres://dbuser_meta:DBUser.Meta@<ip>:5432/meta`
 
-There are several services are exposed by nginx (configured by [`nginx_upstream`](INFRA#nginx_upstream)):
+There are several services are exposed by Nginx (configured by [`infra_portal`](PARAM#infra_portal)):
 
-> If [`nginx_ssl_enabled`](INFRA#nginx_ssl_enabled), you have to trust self-signed ca in `files/pki/ca/ca.crt` to use https in your browser.
+|    Component  | Port |    Domain    |     Comment              |     Public Demo          |
+| :-----------: | :--: | :----------: | ------------------------ | ------------------------ |
+|     Nginx     |  80  |  `h.pigsty`  | Web Service Portal, Repo |  [`home.pigsty.cc`](http://home.pigsty.cc) |
+| AlertManager  | 9093 |  `a.pigsty`  | Alter Aggregator         |  [`a.pigsty.cc`](http://a.pigsty.cc) |
+|    Grafana    | 3000 |  `g.pigsty`  | Grafana Dashboard Home   |  [`demo.pigsty.cc`](http://demo.pigsty.cc) |
+|  Prometheus   | 9090 |  `p.pigsty`  | Prometheus Web UI        |  [`p.pigsty.cc`](http://p.pigsty.cc) |
 
-|    Component  | Port |    Domain    |     Comment              |
-| :-----------: | :--: | :----------: | ------------------------ |
-|     Nginx     |  80  |  `h.pigsty`  | Web Service Portal, Repo |
-| AlertManager  | 9093 |  `a.pigsty`  | Alter Aggregator         |
-|    Grafana    | 3000 |  `g.pigsty`  | Grafana Dashboard Home   |
-|  Prometheus   | 9090 |  `p.pigsty`  | Prometheus Web UI        |
+You can configure public domain names for these infra services or just use local static DNS records & resolver.
+e.g., write records to `/etc/hosts` and access via DNS.
 
-You can configure public domain names for these infra services, or just using local static DNS records & resolver.
-e.g. write records to `/etc/hosts` and access via DNS.
+If [`nginx_sslmode`](PARAM#nginx_sslmode) is set to `enabled` or `enforced`, you can trust self-signed ca: `files/pki/ca/ca.crt` to use `https` in your browser.
 
 ```
 http://g.pigsty ️-> http://10.10.10.10:80 (nginx) -> http://10.10.10.10:3000 (grafana)
 ```
 
-Demo: [Grafana](http://demo.pigsty.cc/d/home) (username: `admin`, password: `pigsty`)
+
+
+
+> Default credential for grafana: username: `admin`, password: `pigsty`
 
 
 
@@ -388,10 +403,9 @@ Demo: [Grafana](http://demo.pigsty.cc/d/home) (username: `admin`, password: `pig
 You can deploy & monitor more clusters with pigsty: add more nodes to `pigsty.yml` and run corresponding playbooks:
 
 ```bash
-./node.yml  -l pg-test       # init 3 nodes of cluster pg-test
-./pgsql.yml  -l pg-test      # init HA PGSQL Cluster pg-test
-./redis.yml  -l redis-test   # init redis cluster redis-test
+bin/node-add   pg-test      # init 3 nodes of cluster pg-test
+bin/pgsql-add  pg-test      # init HA PGSQL Cluster pg-test
+bin/redis-add  redis-ms     # init redis cluster redis-ms
 ```
 
-Check [Module: Infra](INFRA),  [Module: PGSQL](PGSQL), [Module: REDIS](REDIS) for detail.
-
+Check [**PGSQL**](PGSQL), [**NODE**](NODE), and [**REDIS**](REDIS) for detail.

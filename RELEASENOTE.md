@@ -1,7 +1,8 @@
+# RELEASENOTE
 
 | Version               |    Time    | Description                                             | Release                                                                                   |
 |:----------------------|:----------:|---------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| [v2.0.0-b2](#v200-b2) | 2022-12-?  | Compatibility Security Maintainability Enhancement      | [v2.0.0-b2](https://github.com/Vonng/pigsty/releases/tag/v2.0.0-b2)                       |
+| [v2.0.0-b6](#v200-b6) | 2023-02-09 | Compatibility Security Maintainability Enhancement      | [v2.0.0-b6](https://github.com/Vonng/pigsty/releases/tag/v2.0.0-b6)                       |
 | [v1.5.1](#v151)       | 2022-06-18 | Grafana Security Hotfix                                 | [v1.5.1](https://github.com/Vonng/pigsty/releases/tag/v1.5.1)                             |
 | [v1.5.0](#v150)       | 2022-05-31 | Docker Applications                                     | [v1.5.0](https://github.com/Vonng/pigsty/releases/tag/v1.5.0)                             |
 | [v1.4.1](#v141)       | 2022-04-20 | Bug fix & Full translation of English documents.        | [v1.4.1](https://github.com/Vonng/pigsty/releases/tag/v1.4.1)                             |
@@ -10,12 +11,11 @@
 | [v1.2.0](#v120)       | 2021-11-03 | Upgrade default Postgres to 14, monitoring existing pg  | [v1.2.0](https://github.com/Vonng/pigsty/releases/tag/v1.2.0)                             |
 | [v1.1.0](#v110)       | 2021-10-12 | HomePage, JupyterLab, Pgweb, Pev2 & Pgbadger            | [v1.1.0](https://github.com/Vonng/pigsty/releases/tag/v1.1.0)                             |
 | [v1.0.0](#v100)       | 2021-07-26 | v1 GA, Monitoring System Overhaul                       | [v1.0.0](https://github.com/Vonng/pigsty/releases/tag/v1.0.0)                             |
-| [v0.9.1](#v091)       | 2021-04-20 | Accessibility and extensibility enhancement             | [v0.9.1](https://github.com/Vonng/pigsty/releases/tag/v0.9.1)                             |
-| [v0.9.0](#v090)       | 2021-04-04 | Pigsty GUI, CLI, Logging Intergration                   | [v0.9.0](https://github.com/Vonng/pigsty/releases/tag/v0.9.0)                             |
+| [v0.9.0](#v090)       | 2021-04-04 | Pigsty GUI, CLI, Logging Integration                    | [v0.9.0](https://github.com/Vonng/pigsty/releases/tag/v0.9.0)                             |
 | [v0.8.0](#v080)       | 2021-03-28 | Service Provision                                       | [v0.8.0](https://github.com/Vonng/pigsty/releases/tag/v0.8.0)                             |
 | [v0.7.0](#v070)       | 2021-03-01 | Monitor only deployment                                 | [v0.7.0](https://github.com/Vonng/pigsty/releases/tag/v0.7.0)                             |
 | [v0.6.0](#v060)       | 2021-02-19 | Architecture Enhancement                                | [v0.6.0](https://github.com/Vonng/pigsty/releases/tag/v0.6.0)                             |
-| [v0.5.0](#v050)       | 2021-01-07 | Databaes Customize Template                             | [v0.5.0](https://github.com/Vonng/pigsty/releases/tag/v0.5.0)                             |
+| [v0.5.0](#v050)       | 2021-01-07 | Database Customize Template                             | [v0.5.0](https://github.com/Vonng/pigsty/releases/tag/v0.5.0)                             |
 | [v0.4.0](#v040)       | 2020-12-14 | PostgreSQL 13 Support, Official Documentation           | [v0.4.0](https://github.com/Vonng/pigsty/releases/tag/v0.4.0)                             |
 | [v0.3.0](#v030)       | 2020-10-22 | Provisioning Solution GA                                | [v0.3.0](https://github.com/Vonng/pigsty/releases/tag/v0.3.0)                             |
 | [v0.2.0](#)           | 2020-07-10 | PGSQL Monitoring v6 GA                                  | [v0.2.0](https://github.com/Vonng/pigsty/commit/385e33a62a19817e8ba19997260e6b77d99fe2ba) |
@@ -29,19 +29,18 @@
 
 ------------------------------
 
-## v2.0.0-b2
+## v2.0.0-b6
 
-v2.0.0 Beta2 Release
+v2.0.0 Beta6 Release
 
 ```bash
-# try this beta release with:
 bash -c "$(curl -fsSL http://download.pigsty.cc/getb)" && cd ~/pigsty   
-./bootstrap  && ./configure && ./install.yml # install beta pigsty
+./bootstrap  && ./configure && ./install.yml    # install latest beta
 ```
 
 **Highlights**
 
-* PostgreSQL 15.1, PostGIS 3.3, Citus 11.1, TimescaleDB 2.8
+* PostgreSQL 15.1, PostGIS 3.3, Citus 11.1, TimescaleDB 2.9
 * Compatibility: EL 7,8,9, PG 15 for RHEL, CentOS, Rocky, OracleLinux, AlmaLinux
 * Security Enhancement: CA, SSL for nginx/etcd/postgres/patroni, scram-sha-256 auth by default
 * New module: `ETCD`,  Use `etcd` instead of `consul`
@@ -51,7 +50,7 @@ bash -c "$(curl -fsSL http://download.pigsty.cc/getb)" && cd ~/pigsty
 * Simplified configuration templates
 * Replace consul with etcd completely
 * New HBA/Service API
-* Change license to AGPL 3.0 (infect by grafana & minio)
+* Change license to AGPL v3.0 (infect by grafana & minio)
 
 **Compatibility**
 
@@ -80,6 +79,7 @@ bash -c "$(curl -fsSL http://download.pigsty.cc/getb)" && cd ~/pigsty
 * Use chrony instead of ntpd as NTP services
 * New signed apache ECharts 5.0 plugin for Grafana panels
 * Simplify roles implementation. merge into `pgsql`, `infra`, `node`, `node_monitor`
+* Refactor `pgsql-monitor.yml` & `pgsql-migration.yml` for new architecture.
 
 **Enhancement**
 
@@ -92,32 +92,31 @@ bash -c "$(curl -fsSL http://download.pigsty.cc/getb)" && cd ~/pigsty
 * Use official loki, promtail rpm packages
 
 
-
 **Software Upgrade**
 
 * PostgreSQL 15.1
-* Patroni 2.1.4
-* Pgbouncer 1.17
-* HAProxy 2.6.6
-* vip-manager 2.0
-* PostGIS 3.3
-* Citus 11.1.4
-* TimescaleDB 2.8.1
-* Prometheus 2.40
-* Loki & Promtail 2.7
-* Grafana 9.3.1
-* Node Exporter 1.4
+* Patroni 2.1.7
+* Pgbouncer 1.18
+* pgBackRest 2.44
+* HAProxy 2.7.0
+* vip-manager 2.1.0
+* PostGIS 3.3.2
+* Citus 11.2.0
+* TimescaleDB 2.9.3
+* Prometheus 2.42
+* Loki & Promtail 2.7.1
+* Grafana 9.3.6
+* Node Exporter 1.5.0
 * ETCD 3.5.6
-* Minio 20221129
-* PEV v1.6
-* Add `grafana-agent`, `mimir`, `tempo` to packages
+* Minio 20230131022419 / MCLI 20230128202938
+* PEV v1.7
 * Use grafana official rpm for `loki`, `promtail`, `logcli`
 * Add `minio` & `mcli` to URL packages
 
 
 **API Changes**
 
-add 24 parameters, remove 8 parameters, rename 11 parameters
+add 24 parameters, remove 8 parameters, rename 12 parameters
 
 - `INFRA`.`META`.`admin_ip`                     : primary meta node ip address
 - `INFRA`.`META`.`region`                       : upstream mirror region: default|china|europe
@@ -131,27 +130,33 @@ add 24 parameters, remove 8 parameters, rename 11 parameters
 - `INFRA`.`NGINX`.`nginx_ssl_enabled`           : nginx https enabled?
 - `INFRA`.`PROMTETHEUS`.`alertmanager_endpoint` : altermanager endpoint in (ip|domain):port format
 - `NODE`.`NODE_TUNE`.`node_hugepage_ratio`      : mem hugepage ratio, 0 disable it by default
+- `NODE`.`HAPROXY`.`haproxy_service`            : list of haproxy service to be exposed
+- `PGSQL`.`PG_ID`.`pg_mode`                     : pgsql cluster mode: pgsql,citus,gpsql
 - `PGSQL`.`PG_INSTALL`.`pg_log_dir`             : postgres log dir, `/pg/data/log` by default
 - `PGSQL`.`PG_BOOTSTRAP`.`pg_storage_type`      : SSD|HDD, SSD by default
 - `PGSQL`.`PG_BOOTSTRAP`.`patroni_log_dir`      : patroni log dir, `/pg/log` by default
 - `PGSQL`.`PG_BOOTSTRAP`.`patroni_ssl_enabled`  : secure patroni RestAPI communications with SSL?
 - `PGSQL`.`PG_BOOTSTRAP`.`patroni_username`     : patroni rest api username
 - `PGSQL`.`PG_BOOTSTRAP`.`patroni_password`     : patroni rest api password (IMPORTANT: CHANGE THIS)
+- `PGSQL`.`PG_BOOTSTRAP`.`patroni_citus_db`     : citus database managed by patroni, postgres by default
+- `PGSQL`.`PG_BOOTSTRAP`.`pg_max_conn`          : postgres max connections, `auto` will use recommended value
+- `PGSQL`.`PG_BOOTSTRAP`.`pg_shmem_ratio`       : postgres shared memory ratio, 0.25 by default, 0.1~0.4
 - `PGSQL`.`PG_BOOTSTRAP`.`pg_rto`               : recovery time objective, ttl to failover, 30s by default
 - `PGSQL`.`PG_BOOTSTRAP`.`pg_rpo`               : recovery point objective, 1MB data loss at most by default
 - `PGSQL`.`PG_BOOTSTRAP`.`pg_pwd_enc`           : algorithm for encrypting passwords: md5|scram-sha-256
 - `PGSQL`.`PG_BOOTSTRAP`.`pgbouncer_log_dir`    : pgbouncer log dir, `/var/log/pgbouncer` by default
 - `PGSQL`.`PG_BOOTSTRAP`.`pgbouncer_auth_query` : if enabled, query pg_authid table to retrieve biz users instead of populating userlist
 - `PGSQL`.`PG_BOOTSTRAP`.`pgbouncer_sslmode`    : SSL for pgbouncer client: disable|allow|prefer|require|verify-ca|verify-full
+- `PGSQL`.`PG_BOOTSTRAP`.`pg_default_service_dest` : default service destination if svc.dest='default'
 - `PGSQL`.`PG_BACKUP`.`pgbackrest_enabled`      : pgbackrest enabled ?
 - `PGSQL`.`PG_BACKUP`.`pgbackrest_clean`        : remove pgbackrest data during init ?
 - `PGSQL`.`PG_BACKUP`.`pgbackrest_log_dir`      : pgbackrest log dir, `/pg/log` by default
+- `PGSQL`.`PG_BACKUP`.`pgbackrest_method`       : pgbackrest backup repo method, local or minio
 - `PGSQL`.`PG_BACKUP`.`pgbackrest_repo`         : pgbackrest backup repo config
 - `PGSQL`.`PG_DNS`.`pg_dns_suffix`              : pgsql dns suffix, '' by default
 - `PGSQL`.`PG_DNS`.`pg_dns_target`              : auto, primary, vip, none, or ad hoc ip
-- `NODE`.`HAPROXY`.`haproxy_service`            : list of haproxy service to be exposed
-- `ETCD`: 8 parameters
-- `MINIO`: 10 parameters
+- `ETCD`: 10 parameters
+- `MINIO`: 15 parameters
 
 **Removed Parameters**
 
@@ -167,8 +172,10 @@ add 24 parameters, remove 8 parameters, rename 11 parameters
 
 **Renamed Parameters**
 
+- `nginx_upstream`            -> `infra_portal`
 - `repo_address`              -> `repo_endpoint`
 - `pg_hostname`               -> `node_id_from_pg`
+- `pg_sindex`                 -> `pg_group`
 - `pg_services`               -> `pg_default_services`
 - `pg_services_extra`         -> `pg_services`
 - `pg_hba_rules_extra`        -> `pg_hba_rules`
@@ -183,14 +190,13 @@ add 24 parameters, remove 8 parameters, rename 11 parameters
 - `node_packages_meta_pip`    -> `infra_packages_pip`
 - `node_data_dir`             -> `node_data`
 
+**Checksums**
 
 ```
-MD5 (pigsty-v2.0.0-b1.tgz) = 5d2128bb0ddb5dbd0a608e56c2b99e75
-MD5 (pigsty-pkg-v2.0.0-b1.el7.x86_64.tgz) = b014d3bd40ece06fdcae0ec32fae2c05
-MD5 (pigsty-pkg-v2.0.0-b1.el8.x86_64.tgz) = cbe7c92f349e4a16b7ee7c5ee34e2f1c
-MD5 (pigsty-pkg-v2.0.0-b1.el9.x86_64.tgz) = 9ebd9a5d7f0f1b327b4c826f83088098
+MD5 (pigsty-pkg-v2.0.0-b6.el7.x86_64.tgz) = af4b5db9dc38c860de609956a8f1f0d3
+MD5 (pigsty-pkg-v2.0.0-b6.el8.x86_64.tgz) = 5b7152e142df3e3cbc06de30bd70e433
+MD5 (pigsty-pkg-v2.0.0-b6.el9.x86_64.tgz) = 1362e2a5680fc1a3a014cc4f304100bd
 ```
-
 
 
 ------------------------

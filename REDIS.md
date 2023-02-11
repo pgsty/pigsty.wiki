@@ -1,38 +1,158 @@
-# Parameters
+# REDIS
 
-There are 241 available parameters divide into 4 categories and 32 sections.
-
-## Category
-
-| Category          | Section                                       | Description                        | Count |
-|-------------------|-----------------------------------------------|------------------------------------|:-----:|
-| [`REDIS`](#redis) | [`REDIS_IDENTITY`](#REDIS_IDENTITY)           | REDIS Identity Parameters          |   3   |
-| [`REDIS`](#redis) | [`REDIS_PROVISION`](#REDIS_PROVISION)         | REDIS Cluster Provisioning         |  14   |
-| [`REDIS`](#redis) | [`REDIS_EXPORTER`](#REDIS_EXPORTER)           | REDIS Indicator Exposer            |   3   |
+> Redis is an open source, in-memory data store that is widely used and works well with PostgreSQL
 
 
-## Index
 
-| ID  | Name                                                            | Section                               | Type        | Level | Comment                                                        |
-|-----|-----------------------------------------------------------------|---------------------------------------|-------------|-------|----------------------------------------------------------------|
-| 801 | [`redis_node`](#redis_node)                                     | [`REDIS_IDENTITY`](#redis_identity)   | int         | I     | redis node identity                                            |
-| 802 | [`redis_instances`](#redis_instances)                           | [`REDIS_IDENTITY`](#redis_identity)   | instance[]  | I     | redis instances definition on this node                        |
-| 810 | [`redis_fs_main`](#redis_fs_main)                               | [`REDIS_NODE`](#redis_node)           | path        | C     | main data disk for redis                                       |
-| 811 | [`redis_exporter_enabled`](#redis_exporter_enabled)             | [`REDIS_NODE`](#redis_node)           | bool        | C     | install redis exporter on redis nodes                          |
-| 812 | [`redis_exporter_port`](#redis_exporter_port)                   | [`REDIS_NODE`](#redis_node)           | int         | C     | default port for redis exporter                                |
-| 813 | [`redis_exporter_options`](#redis_exporter_options)             | [`REDIS_NODE`](#redis_node)           | string      | C/I   | default cli args for redis exporter                            |
-| 820 | [`redis_safeguard`](#redis_safeguard)                           | [`REDIS_PROVISION`](#redis_provision) | bool        | C     | set to true to disable purge                                   |
-| 821 | [`redis_clean`](#redis_clean)                                   | [`REDIS_PROVISION`](#redis_provision) | bool        | C     | purge existing redis during init                               |
-| 822 | [`redis_rmdata`](#redis_clean)                                  | [`REDIS_PROVISION`](#redis_provision) | bool        | C     | remove redis data dir with it?                                 |
-| 823 | [`redis_mode`](#redis_mode)                                     | [`REDIS_PROVISION`](#redis_provision) | enum        | C     | standalone,cluster,sentinel                                    |
-| 824 | [`redis_conf`](#redis_conf)                                     | [`REDIS_PROVISION`](#redis_provision) | string      | C     | which config template will be used                             |
-| 825 | [`redis_bind_address`](#redis_bind_address)                     | [`REDIS_PROVISION`](#redis_provision) | ip          | C     | e.g 0.0.0.0, empty will use inventory_hostname as bind address |
-| 826 | [`redis_max_memory`](#redis_max_memory)                         | [`REDIS_PROVISION`](#redis_provision) | size        | C/I   | max memory used by each redis instance                         |
-| 827 | [`redis_mem_policy`](#redis_mem_policy)                         | [`REDIS_PROVISION`](#redis_provision) | enum        | C     | memory eviction policy                                         |
-| 828 | [`redis_password`](#redis_password)                             | [`REDIS_PROVISION`](#redis_provision) | string      | C     | empty password disable password auth (masterauth & requirepass) |
-| 829 | [`redis_rdb_save`](#redis_rdb_save)                             | [`REDIS_PROVISION`](#redis_provision) | string[]    | C     | RDB save cmd, disable with empty  array                        |
-| 830 | [`redis_aof_enabled`](#redis_aof_enabled)                       | [`REDIS_PROVISION`](#redis_provision) | bool        | C     | enable redis AOF                                               |
-| 831 | [`redis_rename_commands`](#redis_rename_commands)               | [`REDIS_PROVISION`](#redis_provision) | object      | C     | rename dangerous commands                                      |
-| 832 | [`redis_cluster_replicas`](#redis_cluster_replicas)             | [`REDIS_PROVISION`](#redis_provision) | int         | C     | how much replicas per master in redis cluster ?                |
+## Configuration
 
+**Redis Identity**
+
+Redis [**identity parameters**](PARAM#redis_id) are required parameters when defining a Redis cluster.
+
+|                    Name                    |          Attribute          |     Description      |          Example          |
+|:------------------------------------------:|:---------------------------:|:--------------------:|:-------------------------:|
+|   [`redis_cluster`](PARAM#redis_cluster)   | **REQUIRED**, cluster level |     cluster name     |       `redis-test`        |
+|      [`redis_node`](PARAM#redis_node)      |   **REQUIRED**，node level   | Node Sequence Number |          `1`,`2`          |
+| [`redis_instances`](PARAM#redis_instances) |   **REQUIRED**，node level   | Instance Definition  | `{ 6001 : {} ,6002 : {}}` |
+
+
+- [`redis_cluster`](PARAM#redis_cluster): Redis cluster name, top-level namespace for cluster sources.
+- [`redis_node`](PARAM#redis_node): Redis node identity, integer the number of the node in the cluster.
+- [`redis_instances`](PARAM#redis_instances): A Dict with the Key as redis port and the value as a instance level parameters.
+
+
+**Redis Mode**
+
+There are three [`redis_mode`](PARAM#redis_mode) available in Pigsty:
+
+* `standalone`: setup redis as standalone (master-slave) mode
+* `cluster`: setup this redis cluster as a redis native cluster
+* `sentinel`: setup redis as sentinel for standalone redis HA
+
+**Redis Definition**
+
+Here are three examples:
+
+```yaml
+redis-ms: # redis classic primary & replica
+  hosts: { 10.10.10.10: { redis_node: 1 , redis_instances: { 6501: { }, 6502: { replica_of: '10.10.10.13 6501' } } } }
+  vars: { redis_cluster: redis-ms ,redis_password: 'redis.ms' ,redis_max_memory: 64MB }
+
+redis-meta: # redis sentinel x 3
+  hosts: { 10.10.10.11: { redis_node: 1 , redis_instances: { 6001: { } ,6002: { } , 6003: { } } } }
+  vars: { redis_cluster: redis-meta, redis_mode: sentinel ,redis_max_memory: 16MB }
+
+redis-test: # redis native cluster: 3m x 3s
+  hosts:
+    10.10.10.12: { redis_node: 1 ,redis_instances: { 6501: { } ,6502: { } ,6503: { } } }
+    10.10.10.13: { redis_node: 2 ,redis_instances: { 6501: { } ,6502: { } ,6503: { } } }
+  vars: { redis_cluster: redis-test ,redis_mode: cluster, redis_max_memory: 32MB }
+```
+
+
+
+## Playbook
+
+There are two playbooks for redis: [`redis.yml`](https://github.com/Vonng/pigsty/blob/master/redis.yml) and [`redis-rm.yml`](https://github.com/Vonng/pigsty/blob/master/redis-rm.yml)
+
+You can also create & destroy redis cluster/node/instance with util scripts:
+
+```bash
+bin/redis-add redis-ms          # create redis cluster 'redis-ms'
+bin/redis-add 10.10.10.10       # create redis node '10.10.10.10'
+bin/redis-add 10.10.10.10 6501  # create redis instance '10.10.10.10:6501'
+
+bin/redis-rm redis-ms           # remove redis cluster 'redis-ms'
+bin/redis-rm 10.10.10.10        # remove redis node '10.10.10.10'
+bin/redis-rm 10.10.10.10 6501   # remove redis instance '10.10.10.10:6501'
+```
+
+
+
+## Administration
+
+**Init Cluster/Node/Instance**
+
+```bash
+# init all redis instances on group <cluster>
+./redis.yml -l <cluster>      # create redis cluster
+
+# init redis node (package,dir,exporter)
+./redis.yml -l 10.10.10.10    # create redis cluster
+
+# init all redis instances specific node
+./redis.yml -l 10.10.10.10    # create redis cluster
+
+# init one specific instance 10.10.10.11:6501
+./redis.yml -l 10.10.10.11 -e redis_port=6501 -t redis
+```
+
+You can also use wrapper script:
+
+```bash
+bin/redis-add redis-ms          # create redis cluster 'redis-ms'
+bin/redis-add 10.10.10.10       # create redis node '10.10.10.10'
+bin/redis-add 10.10.10.10 6501  # create redis instance '10.10.10.10:6501'
+```
+
+**Remove Cluster/Node/Instance**
+
+```bash
+# Remove cluster `redis-test`
+redis-rm.yml -l redis-test
+
+# Remove cluster `redis-test`, and uninstall packages
+redis-rm.yml -l redis-test -e redis_uninstall=true
+
+# Remove all instance on redis node 10.10.10.13
+redis-rm.yml -l 10.10.10.13
+
+# Remove one specific instance 10.10.10.13:6501
+redis-rm.yml -l 10.10.10.13 -e redis_port=6501
+```
+
+You can also use wrapper script:
+
+```bash
+bin/redis-rm redis-ms          # remove redis cluster 'redis-ms'
+bin/redis-rm 10.10.10.10       # remove redis node '10.10.10.10'
+bin/redis-rm 10.10.10.10 6501  # remove redis instance '10.10.10.10:6501'
+```
+
+
+
+
+
+## Parameters
+
+
+There are 3 sections, 20 parameters about [`REDIS`](PARAM#REDIS) module.
+
+- [`REDIS_ID`](PARAM#redis_id) : REDIS Identity Parameters
+- [`REDIS_NODE`](PARAM#redis_node) : REDIS Node & Exporter
+- [`REDIS_PROVISION`](PARAM#redis_provision) : Config & Launch Redis Instances
+
+| Parameter                                                |   Type   | Level | Comment                                            |
+|----------------------------------------------------------|:--------:|:-----:|----------------------------------------------------|
+| [`redis_cluster`](PARAM#redis_cluster)                   |  string  |   C   | redis cluster name, required identity parameter    |
+| [`redis_instances`](PARAM#redis_instances)               |   dict   |   I   | redis instances definition on this redis node      |
+| [`redis_node`](PARAM#redis_node)                         |   int    |   I   | redis node sequence number, node int id required   |
+| [`redis_fs_main`](PARAM#redis_fs_main)                   |   path   |   C   | redis main data mountpoint, `/data` by default     |
+| [`redis_exporter_enabled`](PARAM#redis_exporter_enabled) |   bool   |   C   | install redis exporter on redis nodes?             |
+| [`redis_exporter_port`](PARAM#redis_exporter_port)       |   port   |   C   | redis exporter listen port, 9121 by default        |
+| [`redis_exporter_options`](PARAM#redis_exporter_options) |  string  |  C/I  | cli args and extra options for redis exporter      |
+| [`redis_safeguard`](PARAM#redis_safeguard)               |   bool   |   C   | prevent purging running redis instance?            |
+| [`redis_clean`](PARAM#redis_clean)                       |   bool   |   C   | purging existing redis during init?                |
+| [`redis_rmdata`](PARAM#redis_rmdata)                     |   bool   |   A   | remove redis data when purging redis server?       |
+| [`redis_mode`](PARAM#redis_mode)                         |   enum   |   C   | redis mode: standalone,cluster,sentinel            |
+| [`redis_conf`](PARAM#redis_conf)                         |  string  |   C   | redis config template path, except sentinel        |
+| [`redis_bind_address`](PARAM#redis_bind_address)         |    ip    |   C   | redis bind address, empty string will use host ip  |
+| [`redis_max_memory`](PARAM#redis_max_memory)             |   size   |  C/I  | max memory used by each redis instance             |
+| [`redis_mem_policy`](PARAM#redis_mem_policy)             |   enum   |   C   | redis memory eviction policy                       |
+| [`redis_password`](PARAM#redis_password)                 | password |   C   | redis password, empty string will disable password |
+| [`redis_rdb_save`](PARAM#redis_rdb_save)                 | string[] |   C   | redis rdb save directives, disable with empty list |
+| [`redis_aof_enabled`](PARAM#redis_aof_enabled)           |   bool   |   C   | enable redis append only file?                     |
+| [`redis_rename_commands`](PARAM#redis_rename_commands)   |   dict   |   C   | rename redis dangerous commands                    |
+| [`redis_cluster_replicas`](PARAM#redis_cluster_replicas) |   int    |   C   | replica number for one master in redis cluster     |
 
