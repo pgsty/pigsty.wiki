@@ -78,7 +78,8 @@ Pigsty Graph Reference
 
 
 ```
-![etcd-dashboard](https://user-images.githubusercontent.com/8587410/221338217-e3c6ab27-d710-49eb-8a5a-9603fec84130.jpg)
+![etcd-dashboard](https://user-images.githubusercontent.com/8587410/221338269-305318ee-4116-4df2-80b1-23abc54f7d6a.jpg)
 ```
 
-![etcd-dashboard](https://user-images.githubusercontent.com/8587410/221338217-e3c6ab27-d710-49eb-8a5a-9603fec84130.jpg)
+![etcd-dashboard](https://user-images.githubusercontent.com/8587410/221338269-305318ee-4116-4df2-80b1-23abc54f7d6a.jpg)
+
