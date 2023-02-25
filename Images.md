@@ -2,7 +2,7 @@ Pigsty Graph Reference
 
 
 ```
-``![pigsty-banner](https://user-images.githubusercontent.com/8587410/206971422-deb6dd88-c89e-43e4-8130-cf32a24b07b9.jpg)
+![pigsty-banner](https://user-images.githubusercontent.com/8587410/206971422-deb6dd88-c89e-43e4-8130-cf32a24b07b9.jpg)
 ```
 ![pigsty-banner](https://user-images.githubusercontent.com/8587410/206971422-deb6dd88-c89e-43e4-8130-cf32a24b07b9.jpg)
 
@@ -12,7 +12,7 @@ Pigsty Graph Reference
 ```
 ![RDS](https://user-images.githubusercontent.com/8587410/198838843-3b9c4c42-849b-48d3-9a13-25da10c33a86.gif)
 
-``
+
 ```
 ![pigsty-distro](https://user-images.githubusercontent.com/8587410/206971964-0035bbca-889e-44fc-9b0d-640d34573a95.gif)
 ```
@@ -24,7 +24,7 @@ Pigsty Graph Reference
 ```
 ![pigsty-infra](https://user-images.githubusercontent.com/8587410/206972543-664ae71b-7ed1-4e82-90bd-5aa44c73bca4.gif)
 
-`
+
 ```
 ![INTERFACE](https://user-images.githubusercontent.com/8587410/198838840-898dbe75-8af7-4b87-9d18-02abc33f36eb.gif)
 ```
@@ -36,7 +36,7 @@ Pigsty Graph Reference
 ```
 ![pigsty-ha](https://user-images.githubusercontent.com/8587410/206971583-74293d7b-d29a-4ca2-8728-75d50421c371.gif)
 
-`
+
 ```
 ![DASHBOARD](https://user-images.githubusercontent.com/8587410/198838834-1bd30b7e-47c9-4e35-90cb-5a75a2e6f6c6.jpg)
 ```
@@ -48,7 +48,7 @@ Pigsty Graph Reference
 ```
 ![pigsty-iac](https://user-images.githubusercontent.com/8587410/206972039-e13746ab-72ae-4cab-8de7-7b2ef543f3e5.gif)
 
-`
+
 ```
 ![pigsty-sandbox](https://user-images.githubusercontent.com/8587410/206972073-f204fb7a-b91c-4f50-9d5e-3104ea2e7d70.gif)
 ![pigsty-sandbox](https://user-images.githubusercontent.com/8587410/218279650-5d5e8b09-8907-42bf-a48c-4c28bcc73ddd.jpg)
@@ -64,7 +64,7 @@ Pigsty Graph Reference
 ```
 ![APP](https://user-images.githubusercontent.com/8587410/198838829-f0ea4af2-d33f-4978-a31a-ed81897aa8d1.gif)
 
-`
+
 ```
 ![OVERVIEW](https://user-images.githubusercontent.com/8587410/198838841-b0796703-03c3-483b-bf52-dbef9ea10913.gif)
 ```
@@ -76,4 +76,9 @@ Pigsty Graph Reference
 ```
 ![PGSQL-ER](https://user-images.githubusercontent.com/8587410/217492920-47613743-88b8-4c21-a8b9-cf7420cdd50f.png)
 
-`
+
+```
+![etcd-dashboard](https://user-images.githubusercontent.com/8587410/221338217-e3c6ab27-d710-49eb-8a5a-9603fec84130.jpg)
+```
+
+![etcd-dashboard](https://user-images.githubusercontent.com/8587410/221338217-e3c6ab27-d710-49eb-8a5a-9603fec84130.jpg)
