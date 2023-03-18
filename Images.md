@@ -14,9 +14,14 @@ Pigsty Graph Reference
 
 
 ```
-![pigsty-distro](https://user-images.githubusercontent.com/8587410/206971964-0035bbca-889e-44fc-9b0d-640d34573a95.gif)
+![pigsty-distro](https://user-images.githubusercontent.com/8587410/226076163-e6eedfc8-48a3-47a8-a122-fdd282b993df.jpg)
+![pigsty-distro2](https://user-images.githubusercontent.com/8587410/226076217-77e76e0c-94ac-4faa-9014-877b4a180e09.jpg)
 ```
-![pigsty-distro](https://user-images.githubusercontent.com/8587410/206971964-0035bbca-889e-44fc-9b0d-640d34573a95.gif)
+
+![pigsty-distro](https://user-images.githubusercontent.com/8587410/226076163-e6eedfc8-48a3-47a8-a122-fdd282b993df.jpg)
+
+![pigsty-distro](https://user-images.githubusercontent.com/8587410/226076217-77e76e0c-94ac-4faa-9014-877b4a180e09.jpg)
+
 
 
 ```
