@@ -1,54 +1,25 @@
-> **Battery-Included PostgreSQL, Free RDS PG Alternative**
+> "**P**ostgreSQL **I**n **G**reat **STY**le."
 >
+> —— **A battery-included, local-first, open-source RDS PG alternative.**
 >
-> Latest Version: [v2.0.0-b6](https://github.com/Vonng/pigsty/releases/tag/v2.0.0-b6) | Stable Version: [v1.5.1](https://github.com/Vonng/pigsty/releases/tag/v1.5.1)  |  [Demo](http://demo.pigsty.cc)
+> [Release v2.0.0](https://github.com/Vonng/pigsty/releases/tag/v2.0.0) | [Repo](https://github.com/Vonng/pigsty) | [Demo](http://demo.pigsty.cc) | [Docs](https://vonng.github.io/pigsty/#/) | [Blog](https://pigsty.cc/en/) | [Telegram](https://t.me/joinchat/gV9zfZraNPM3YjFh) | [Discord](https://discord.gg/sfBqv7S5)
 >
-> Documentation: [Github Pages](https://vonng.github.io/pigsty/#/) | [Wiki](https://github.com/Vonng/pigsty/wiki) | [Website](https://pigsty.cc/en/) | [中文站点](https://pigsty.cc/zh/)
+> [Get Started](INSTALL.md) with `curl -fsSL http://download.pigsty.cc/get | bash`
 
 
-![pigsty-banner](https://user-images.githubusercontent.com/8587410/206971422-deb6dd88-c89e-43e4-8130-cf32a24b07b9.jpg)
+## Features
 
+Free RDS for PostgreSQL! check [**Feature**](FEATURE) | [**亮点特性**](FEATURE_ZH) for details.
 
---------
+- Battery-Included [PostgreSQL](https://www.postgresql.org/) Distribution, with [PostGIS](https://postgis.net/), [TimescaleDB](https://www.timescale.com/), [Citus](https://www.citusdata.com/) ...
+- Incredible observability powered by [Prometheus](https://prometheus.io/) & [Grafana](https://grafana.com/) stack. Public [Demo](http://demo.pigsty.cc).
+- Self-healing HA PGSQL cluster, powered by [patroni](https://patroni.readthedocs.io/en/latest/), [haproxy](http://www.haproxy.org/), [etcd](https://etcd.io/)...
+- Auto-Configured PITR, powered by [pgbackrest](https://pgbackrest.org/) and optional [MinIO](https://min.io/) cluster
+- Declarative API, Database-as-Code implemented with [Ansible](https://www.ansible.com/) playbooks.
+- Versatile Scenarios, run [Docker](https://www.docker.com/) apps, build demos, visualize data with [ECharts](https://echarts.apache.org/).
+- Handy Toolbox, provision IaaS with [Terraform](https://www.terraform.io/), and try with local [Vagrant](https://www.vagrantup.com/) sandbox.
 
-## What is Pigsty?
-
-![pigsty-distro](https://user-images.githubusercontent.com/8587410/206971964-0035bbca-889e-44fc-9b0d-640d34573a95.gif)
-
-
-* **Open Source RDS**: Open-Source alternative to public cloud RDS.
-  <details><summary>Full-Featured Open-Source Alternative to RDS PostgreSQL</summary>
-
-  ![RDS](https://user-images.githubusercontent.com/8587410/198838843-3b9c4c42-849b-48d3-9a13-25da10c33a86.gif)
-
-  > If you can have a better RDS service with the price of EC2, Why use RDS at all?
-  </details>
-  
-* **Postgres Distribution**: PostgreSQL, PostGIS, TimescaleDB, & Citus, United in One!
-  <details><summary>PostgreSQL Kernel, Extensions, Peripherals, and Companion</summary>
-
-  ![pigsty-distro](https://user-images.githubusercontent.com/8587410/206971964-0035bbca-889e-44fc-9b0d-640d34573a95.gif)
-
-  > PostGIS, TimescaleDB, Citus, Patroni, pgBackRest, HAProxy, etcd, MinIO, all covered!
-  </details>
-
-* **Observability Best Practice**: Grafana, Prometheus, Loki, AlertManager, Battery-Included!
-  <details><summary>Open Source Infrastructure Best Practice, Ship runtime with databases!</summary>
-  
-  ![pigsty-infra](https://user-images.githubusercontent.com/8587410/206972543-664ae71b-7ed1-4e82-90bd-5aa44c73bca4.gif)
-
-  > We deliver the fine-grained, proven best practice of running PostgreSQL!
-  </details>
-
-* **Database as Code Tool** Manage production-ready HA database clusters in a declartive way!
-  <details><summary>GUI & CLI, Handling 70% of database administration work in minutes!</summary>
-
-  ![INTERFACE](https://user-images.githubusercontent.com/8587410/198838840-898dbe75-8af7-4b87-9d18-02abc33f36eb.gif)
-
-  > Define clusters in a declarative manner and materialize them with idempotent ansible playbooks.
-  </details>
-
-Check [**Feature**](FEATURE) & [**Demo**](http://demo.pigsty.cc) for details.
+[![pigsty-distro](https://user-images.githubusercontent.com/8587410/226076217-77e76e0c-94ac-4faa-9014-877b4a180e09.jpg)](FEATURE.md)
 
 
 
