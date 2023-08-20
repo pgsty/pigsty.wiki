@@ -1,4 +1,4 @@
-# TOC
+# v2.3 Dashboards
 
 - [HOME](#home) | [PGSQL](#pgsql)  |  [PGCAT](#pgcat) | [PGLOG](#pglog) | [NODE](#node) | [REDIS](#redis) | [INFRA](#infra) | [MISC](#misc) | [ETCD](#etcd-overview) | [MINIO](#minio-overview) | [MONGO](#mongo-overview)
 
@@ -97,38 +97,36 @@
 
 ## PGSQL Persist
 
-[![pgsql-persist]()](https://demo.pigsty.cc/d/pgsql-persist/)
+[![pgsql-persist](https://github.com/Vonng/pigsty/assets/8587410/9d404a4e-aab8-40d3-8e0e-34e57779eb6b)](https://demo.pigsty.cc/d/pgsql-persist/)
 
-![image](https://github.com/Vonng/pigsty/assets/8587410/9d404a4e-aab8-40d3-8e0e-34e57779eb6b)
 
 
 
 ## PGSQL Database
 
-[![pgsql-database]()](https://demo.pigsty.cc/d/pgsql-database/)
-![image](https://github.com/Vonng/pigsty/assets/8587410/7f6eeeb1-1215-41f1-a8f9-ca0ae5eeb3d1)
+[![pgsql-database](https://github.com/Vonng/pigsty/assets/8587410/7f6eeeb1-1215-41f1-a8f9-ca0ae5eeb3d1)](https://demo.pigsty.cc/d/pgsql-database/)
+
 
 
 ## PGSQL Tables
 
-[![pgsql-tables]()](https://demo.pigsty.cc/d/pgsql-tables/)
-![image](https://github.com/Vonng/pigsty/assets/8587410/7d240035-d042-4f61-820d-f4244152b1a2)
+[![pgsql-tables](https://github.com/Vonng/pigsty/assets/8587410/7d240035-d042-4f61-820d-f4244152b1a2)](https://demo.pigsty.cc/d/pgsql-tables/)
+
 
 
 
 ## PGSQL Table
 
-[![pgsql-table]()](https://demo.pigsty.cc/d/pgsql-table/)
+[![pgsql-table](https://github.com/Vonng/pigsty/assets/8587410/7043cb9a-69c4-4902-a2f9-b5be31e78710)](https://demo.pigsty.cc/d/pgsql-table/)
 
-![image](https://github.com/Vonng/pigsty/assets/8587410/7043cb9a-69c4-4902-a2f9-b5be31e78710)
+
 
 
 
 ## PGSQL Query
 
-[![pgsql-query]()](https://demo.pigsty.cc/d/pgsql-query/)
+[![pgsql-query](https://github.com/Vonng/pigsty/assets/8587410/4761d643-7d5e-4708-8af0-f855341787a8)](https://demo.pigsty.cc/d/pgsql-query/)
 
-![image](https://github.com/Vonng/pigsty/assets/8587410/4761d643-7d5e-4708-8af0-f855341787a8)
 
 
 
@@ -139,46 +137,41 @@
 
 ## PGCAT Instance
 
-[![pgcat-instance]()](https://demo.pigsty.cc/d/pgcat-instance/)
+[![pgcat-instance](https://github.com/Vonng/pigsty/assets/8587410/baa8166c-6f07-484f-8ad4-e5457c995ee6)](https://demo.pigsty.cc/d/pgcat-instance/)
 
-![image](https://github.com/Vonng/pigsty/assets/8587410/baa8166c-6f07-484f-8ad4-e5457c995ee6)
 
 
 
 ## PGCAT Database
 
-[![pgcat-database]()](https://demo.pigsty.cc/d/pgcat-database/)
-![image](https://github.com/Vonng/pigsty/assets/8587410/0a158fcf-90b1-445c-843d-f04cb44e9e9b)
+[![pgcat-database](https://github.com/Vonng/pigsty/assets/8587410/0a158fcf-90b1-445c-843d-f04cb44e9e9b)](https://demo.pigsty.cc/d/pgcat-database/)
 
 
 
 ## PGCAT Schema
 
-[![pgcat-schema]()](https://demo.pigsty.cc/d/pgcat-schema/)
-
-![image](https://github.com/Vonng/pigsty/assets/8587410/89716602-0526-468a-8313-080d44773716)
+[![pgcat-schema](https://github.com/Vonng/pigsty/assets/8587410/89716602-0526-468a-8313-080d44773716)](https://demo.pigsty.cc/d/pgcat-schema/)
 
 
 
 ## PGCAT Table
 
-[![pgcat-table]()](https://demo.pigsty.cc/d/pgcat-table/)
+[![pgcat-table](https://github.com/Vonng/pigsty/assets/8587410/31fcbc63-c9a7-4185-8460-0eb2490c2e70)](https://demo.pigsty.cc/d/pgcat-table/)
 
-![image](https://github.com/Vonng/pigsty/assets/8587410/31fcbc63-c9a7-4185-8460-0eb2490c2e70)
+
 
 
 ## PGCAT Lock
 
-[![pgcat-locks]()](https://demo.pigsty.cc/d/pgcat-locks/)
+[![pgcat-locks](https://github.com/Vonng/pigsty/assets/8587410/60eb2afb-6129-468f-b622-f674aa49b424)](https://demo.pigsty.cc/d/pgcat-locks/)
 
-![image](https://github.com/Vonng/pigsty/assets/8587410/60eb2afb-6129-468f-b622-f674aa49b424)
+
 
 
 
 ## PGCAT Query
 
-[![pgcat-query]()](https://demo.pigsty.cc/d/pgcat-query/)
-![image](https://github.com/Vonng/pigsty/assets/8587410/0dbde63d-135d-4148-a27a-40edefb74229)
+[![pgcat-query](https://github.com/Vonng/pigsty/assets/8587410/0dbde63d-135d-4148-a27a-40edefb74229)](https://demo.pigsty.cc/d/pgcat-query/)
 
 
 
@@ -191,30 +184,29 @@
 
 ## logs-overview
 
-[![logs-overview]()](https://demo.pigsty.cc/d/logs-overview)
+[![logs-overview](https://github.com/Vonng/pigsty/assets/8587410/e0a6c0f5-8cb1-4d70-a327-d9fa815e3f27)](https://demo.pigsty.cc/d/logs-overview)
 
-![image](https://github.com/Vonng/pigsty/assets/8587410/e0a6c0f5-8cb1-4d70-a327-d9fa815e3f27)
 
 
 ## logs-instance
 
-[![logs-instance]()](https://demo.pigsty.cc/d/logs-instance)
-![image](https://github.com/Vonng/pigsty/assets/8587410/246eff0e-d47d-4740-99db-20aca4b8ec55)
+[![logs-instance](https://github.com/Vonng/pigsty/assets/8587410/246eff0e-d47d-4740-99db-20aca4b8ec55)](https://demo.pigsty.cc/d/logs-instance)
+
 
 
 
 ## PGLOG Overview
 
-[![pglog-overview]()](https://demo.pigsty.cc/d/pglog-overview)
-![image](https://github.com/Vonng/pigsty/assets/8587410/c9ff0225-1d87-4386-9ecb-5b9fc2d38afa)
+[![pglog-overview](https://github.com/Vonng/pigsty/assets/8587410/c9ff0225-1d87-4386-9ecb-5b9fc2d38afa)](https://demo.pigsty.cc/d/pglog-overview)
+
 
 
 
 ## PGLOG Session
 
-[![pglog-session]()](https://demo.pigsty.cc/d/pglog-session)
+[![pglog-session](https://github.com/Vonng/pigsty/assets/8587410/de229cb8-e79e-4479-aad9-c404278e5d4e)](https://demo.pigsty.cc/d/pglog-session)
 
-![image](https://github.com/Vonng/pigsty/assets/8587410/de229cb8-e79e-4479-aad9-c404278e5d4e)
+
 
 
 
