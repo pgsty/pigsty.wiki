@@ -1,5 +1,7 @@
 # v2.3 Dashboards
 
+Click image to check the corresponding public [demo](https://demo.pigsty.cc) page: https://demo.pigsty.cc
+
 - [HOME](#home) | [PGSQL](#pgsql)  |  [PGCAT](#pgcat) | [PGLOG](#pglog) | [NODE](#node) | [REDIS](#redis) | [INFRA](#infra) | [MISC](#misc) | [ETCD](#etcd-overview) | [MINIO](#minio-overview) | [MONGO](#mongo-overview)
 
 
