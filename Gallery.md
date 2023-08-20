@@ -78,7 +78,8 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 
 ## PGSQL Proxy
 
-[![pgsql-proxy](https://github.com/Vonng/pigsty/assets/8587410/118a752e-4bd2-4731-9529-dcfed9471dc5)](https://demo.pigsty.cc/d/pgsql-proxy/)
+[![pgsql-proxy](https://github.com/Vonng/pigsty/assets/8587410/303f60ff-8979-4a12-86dd-2a95d30e6126)](https://demo.pigsty.cc/d/pgsql-proxy/)
+
 
 
 
@@ -111,13 +112,14 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 
 ## PGSQL Database
 
-[![pgsql-database](https://github.com/Vonng/pigsty/assets/8587410/7f6eeeb1-1215-41f1-a8f9-ca0ae5eeb3d1)](https://demo.pigsty.cc/d/pgsql-database/)
+[![pgsql-database](https://github.com/Vonng/pigsty/assets/8587410/55fcc046-22a9-4e46-aa97-e6aa4ab26dac)](https://demo.pigsty.cc/d/pgsql-database/)
+
 
 
 
 ## PGSQL Tables
 
-[![pgsql-tables](https://github.com/Vonng/pigsty/assets/8587410/7d240035-d042-4f61-820d-f4244152b1a2)](https://demo.pigsty.cc/d/pgsql-tables/)
+[![pgsql-tables](https://github.com/Vonng/pigsty/assets/8587410/fb746f65-83ff-41c9-8b2f-61b40679df22)](https://demo.pigsty.cc/d/pgsql-tables/)
 
 
 
@@ -132,7 +134,7 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 
 ## PGSQL Query
 
-[![pgsql-query](https://github.com/Vonng/pigsty/assets/8587410/4761d643-7d5e-4708-8af0-f855341787a8)](https://demo.pigsty.cc/d/pgsql-query/)
+[![pgsql-query](https://github.com/Vonng/pigsty/assets/8587410/97184217-8b74-4f5c-bb37-0a7d9a1e4c8c)](https://demo.pigsty.cc/d/pgsql-query/)
 
 
 
@@ -157,7 +159,7 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 
 ## PGCAT Schema
 
-[![pgcat-schema](https://github.com/Vonng/pigsty/assets/8587410/89716602-0526-468a-8313-080d44773716)](https://demo.pigsty.cc/d/pgcat-schema/)
+[![pgcat-schema](https://github.com/Vonng/pigsty/assets/8587410/df3d70f3-ab6c-40a7-9f0e-47aded61f613)](https://demo.pigsty.cc/d/pgcat-schema/)
 
 
 
