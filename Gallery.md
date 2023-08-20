@@ -5,6 +5,9 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 - [HOME](#home) | [PGSQL](#pgsql)  |  [PGCAT](#pgcat) | [PGLOG](#pglog) | [NODE](#node) | [REDIS](#redis) | [INFRA](#infra) | [MISC](#misc) | [ETCD](#etcd-overview) | [MINIO](#minio-overview) | [MONGO](#mongo-overview)
 
 
+[![pigsty-v2-3](https://github.com/Vonng/pigsty/assets/8587410/ec2b8acb-d564-49ab-b7f0-214da176a7c8)](https://demo.pigsty.cc)
+
+
 
 ---------------
 
