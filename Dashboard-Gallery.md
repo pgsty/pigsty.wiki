@@ -33,7 +33,8 @@
 
 ## MinIO Overview
 
-[![minio-overview](https://github.com/Vonng/pigsty/assets/8587410/6885c4dc-d9b6-4f22-ab77-9ea42ee2d590)](](https://demo.pigsty.cc/d/minio-overview))
+[![minio-overview](https://github.com/Vonng/pigsty/assets/8587410/6885c4dc-d9b6-4f22-ab77-9ea42ee2d590)](https://demo.pigsty.cc/d/minio-overview)
+
 
 
 
@@ -46,7 +47,7 @@
 
 ## MONGO Overview
 
-[![mongo-overview](https://github.com/Vonng/pigsty/assets/8587410/406fc2ad-3935-4da9-b77c-2485afb57af8)](](https://demo.pigsty.cc/d/mongo-overview))
+[![mongo-overview](https://github.com/Vonng/pigsty/assets/8587410/406fc2ad-3935-4da9-b77c-2485afb57af8)]](https://demo.pigsty.cc/d/mongo-overview))
 
 
 
