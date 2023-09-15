@@ -374,12 +374,19 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 
 # Architecture
 
-![monitor-rds](https://github.com/Vonng/pigsty/assets/8587410/26b06723-3db5-4b56-b432-34c770591e0d)
 
-
-
-
-
-https://github.com/Vonng/pigsty/blob/v1.5.1/docs/_media/MONLY.gif
+![pgsql-access](https://github.com/Vonng/pigsty/assets/8587410/dacd1745-a931-488e-a72d-08bdba7b37dd)
+![pgsql-er](https://github.com/Vonng/pigsty/assets/8587410/37f224bc-1b1d-47aa-bab3-3885cffcd05a)
+![pgsql-ha](https://github.com/Vonng/pigsty/assets/8587410/645501d1-384e-4009-b41b-8488654f17d3)
+![pgsql-monitor](https://github.com/Vonng/pigsty/assets/8587410/9545ab13-5f1e-46e4-bece-1a433de95d51)
+![pigsty-acl](https://github.com/Vonng/pigsty/assets/8587410/57c365f8-b4f6-465a-a501-a2a499223ce6)
+![pigsty-app](https://github.com/Vonng/pigsty/assets/8587410/e1384295-bad9-4338-895b-79741bc25ecd)
+![pigsty-arch](https://github.com/Vonng/pigsty/assets/8587410/7b226641-e61b-4e79-bc31-759204778bd5)
+![pigsty-dashboard](https://github.com/Vonng/pigsty/assets/8587410/cd4e6620-bc36-44dc-946b-b9ae56f93c90)
+![pigsty-distro](https://github.com/Vonng/pigsty/assets/8587410/b30939f3-7819-4046-8cbd-d9cf02d6fb5d)
+![pigsty-extension](https://github.com/Vonng/pigsty/assets/8587410/91dfee81-3193-4505-b33f-0c5949dabf02)
+![pigsty-iac](https://github.com/Vonng/pigsty/assets/8587410/55dece4e-d299-479c-8100-1170ef686f0f)
+![pigsty-price](https://github.com/Vonng/pigsty/assets/8587410/43fdfe36-7660-41c8-99cd-c2e4645531a7)
+![pigsty-sandbox](https://github.com/Vonng/pigsty/assets/8587410/0de01720-2573-400e-be11-6f12019fc971)
 
 
