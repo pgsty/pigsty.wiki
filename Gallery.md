@@ -47,6 +47,11 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 [![pgsql-cluster](https://github.com/Vonng/pigsty/assets/8587410/6315dc43-16aa-4235-bdff-041756e156fc)](https://demo.pigsty.cc/d/pgsql-cluster)
 
 
+## PGRDS Cluster
+
+[![pgrds-cluster](https://github.com/Vonng/pigsty/assets/8587410/3e60b7f8-8db0-4e03-880e-9d16effd55fe)](https://demo.pigsty.cc/d/pgrds-cluster)
+
+
 
 ## PGSQL Service
 
@@ -77,12 +82,15 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 [![pgsql-instance](https://github.com/Vonng/pigsty/assets/8587410/25e98b4a-a1b2-473f-8135-02db34378b6e)](https://demo.pigsty.cc/d/pgsql-instance/)
 
 
+## PGRDS Instance
+
+[![pgrds-instance](https://github.com/Vonng/pigsty/assets/8587410/d75d220b-e9d0-40fa-b766-c54f4c5adb03)](https://demo.pigsty.cc/d/pgrds-instance)
+
 
 
 ## PGSQL Proxy
 
 [![pgsql-proxy](https://github.com/Vonng/pigsty/assets/8587410/303f60ff-8979-4a12-86dd-2a95d30e6126)](https://demo.pigsty.cc/d/pgsql-proxy/)
-
 
 
 
