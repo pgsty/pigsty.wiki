@@ -366,3 +366,20 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 
 
 
+
+
+
+
+---------------
+
+# Architecture
+
+![monitor-rds](https://github.com/Vonng/pigsty/assets/8587410/26b06723-3db5-4b56-b432-34c770591e0d)
+
+
+
+
+
+https://github.com/Vonng/pigsty/blob/v1.5.1/docs/_media/MONLY.gif
+
+
