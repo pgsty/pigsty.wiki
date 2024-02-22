@@ -391,3 +391,6 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 ![pigsty-value](https://github.com/Vonng/pigsty/assets/8587410/d541f984-d9ef-4919-ab8a-6b5c63cfd7de)
 ![pigsty-distro](https://github.com/Vonng/pigsty/assets/8587410/5519abd3-b297-4f13-a30f-9ea73e7ec32d)
 
+![pigsty-desc](https://github.com/Vonng/pigsty/assets/8587410/bc1560e0-3f9e-4942-8cfd-ecb9b6c5
+![pigsty-banner](https://github.com/Vonng/pigsty/assets/8587410/c84254a8-d437-4154-b243-1063aa2320c2)
+423a)
