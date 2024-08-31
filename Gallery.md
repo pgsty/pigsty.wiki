@@ -21,7 +21,7 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 
 ## PGSQL Overview
 
-[![pgsql-overview](https://github.com/Vonng/pigsty/assets/8587410/703fe5bf-2688-4d60-b6c3-009f16a81d2b)](https://demo.pigsty.cc/d/pgsql-overview)
+[![pgsql-overview](https://github.com/user-attachments/assets/c708ec6d-300e-4a1a-8ad8-9a1faa05b6f9)](https://demo.pigsty.cc/d/pgsql-overview)
 
 
 
@@ -39,7 +39,7 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 
 ## PGSQL Cluster
 
-[![pgsql-cluster](https://github.com/Vonng/pigsty/assets/8587410/6315dc43-16aa-4235-bdff-041756e156fc)](https://demo.pigsty.cc/d/pgsql-cluster)
+[![pgsql-cluster](https://github.com/user-attachments/assets/9796e699-8838-450b-872c-418e58761234)](https://demo.pigsty.cc/d/pgsql-cluster)
 
 
 ## PGRDS Cluster
