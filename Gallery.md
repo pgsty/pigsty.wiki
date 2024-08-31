@@ -1,12 +1,9 @@
-# v2.3 Dashboards
-
 Click image to check the corresponding public [demo](https://demo.pigsty.cc) page: https://demo.pigsty.cc
 
-- [HOME](#home) | [PGSQL](#pgsql)  |  [PGCAT](#pgcat) | [PGLOG](#pglog) | [NODE](#node) | [REDIS](#redis) | [INFRA](#infra) | [MISC](#misc) | [ETCD](#etcd-overview) | [MINIO](#minio-overview) | [MONGO](#mongo-overview)
+[HOME](#home) | [PGSQL](#pgsql)  |  [PGCAT](#pgcat) | [PGLOG](#pglog) | [NODE](#node) | [REDIS](#redis) | [INFRA](#infra) | [MISC](#misc) | [ETCD](#etcd-overview) | [MINIO](#minio-overview) | [MONGO](#mongo-overview)
 
 
-[![pigsty-v2-3](https://github.com/Vonng/pigsty/assets/8587410/ec2b8acb-d564-49ab-b7f0-214da176a7c8)](https://demo.pigsty.cc)
-
+[![pigsty-overall](https://github.com/Vonng/pigsty/assets/8587410/ec2b8acb-d564-49ab-b7f0-214da176a7c8)](https://demo.pigsty.cc)
 
 
 ---------------
@@ -16,12 +13,9 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 [![pigsty-home](https://github.com/Vonng/pigsty/assets/8587410/b9679741-5baf-4a89-b6d0-e9eb4a13814d)](https://demo.pigsty.cc/d/pigsty/)
 
 
-
-
 ---------------
 
 # PGSQL
-
 
 
 ## PGSQL Overview

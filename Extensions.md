@@ -1,0 +1,1 @@
+Pigsty has [**335**](https://pigsty.io/docs/pgext/list) available extensions: [**328**](https://pigsty.io/docs/pgext/list/rpm) RPMs on EL and [**312**](https://pigsty.io/docs/pgext/list/deb) DEBs on Debian/Ubuntu.
