@@ -15,6 +15,24 @@ Pigsty has built-in support for various PostgreSQL [**kernels**](https://pigsty.
 - [**`Cloudberry`**](https://pigsty.io/docs/kernel/cloudberry/): OSS fork of Greenplum
 - [**`Neon`**](https://pigsty.io/docs/kernel/neon/): Serverless version of PostgreSQL
 
+
+
+--------
+
+## Various PostgreSQL Kernels
+
+![pg-kernel](https://github.com/user-attachments/assets/0724d7d6-4982-49f6-b8ab-20ed4a4646c8)
+
+
+
+--------
+
+## Citus Distributed Cluster
+
+![pg-citus](https://github.com/user-attachments/assets/02ecf0e1-2c5d-42b8-bc51-59fee7d621db)
+
+
+
 --------
 
 ## Bablefish with SQL Server Compatibility
