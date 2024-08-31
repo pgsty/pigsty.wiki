@@ -100,3 +100,30 @@ Pigsty Graph Reference
 
 
 
+
+
+---------------
+
+# Architecture
+
+![pgsql-access](https://github.com/Vonng/pigsty/assets/8587410/dacd1745-a931-488e-a72d-08bdba7b37dd)
+![pgsql-er](https://github.com/Vonng/pigsty/assets/8587410/37f224bc-1b1d-47aa-bab3-3885cffcd05a)
+![pgsql-ha](https://github.com/Vonng/pigsty/assets/8587410/645501d1-384e-4009-b41b-8488654f17d3)
+![pgsql-monitor](https://github.com/Vonng/pigsty/assets/8587410/9545ab13-5f1e-46e4-bece-1a433de95d51)
+![pigsty-acl](https://github.com/Vonng/pigsty/assets/8587410/57c365f8-b4f6-465a-a501-a2a499223ce6)
+![pigsty-app](https://github.com/Vonng/pigsty/assets/8587410/e1384295-bad9-4338-895b-79741bc25ecd)
+![pigsty-arch](https://github.com/Vonng/pigsty/assets/8587410/7b226641-e61b-4e79-bc31-759204778bd5)
+![pigsty-dashboard](https://github.com/Vonng/pigsty/assets/8587410/cd4e6620-bc36-44dc-946b-b9ae56f93c90)
+![pigsty-iac](https://github.com/Vonng/pigsty/assets/8587410/55dece4e-d299-479c-8100-1170ef686f0f)
+![pigsty-price](https://github.com/Vonng/pigsty/assets/8587410/43fdfe36-7660-41c8-99cd-c2e4645531a7)
+![pigsty-sandbox](https://github.com/Vonng/pigsty/assets/8587410/0de01720-2573-400e-be11-6f12019fc971)
+![pigsty-home](https://github.com/Vonng/pigsty/assets/8587410/dec59092-14bc-47ab-baac-99c86643c9b7)
+![pigsty-extension](https://github.com/Vonng/pigsty/assets/8587410/ddac9edf-b754-4673-adfa-512c361c4425)
+![pigsty-value](https://github.com/Vonng/pigsty/assets/8587410/d541f984-d9ef-4919-ab8a-6b5c63cfd7de)
+![pigsty-distro](https://github.com/Vonng/pigsty/assets/8587410/5519abd3-b297-4f13-a30f-9ea73e7ec32d)
+![pigsty-desc](https://github.com/Vonng/pigsty/assets/8587410/bc1560e0-3f9e-4942-8cfd-ecb9b6c5423a)
+![pigsty-banner](https://github.com/Vonng/pigsty/assets/8587410/c84254a8-d437-4154-b243-1063aa2320c2)
+
+
+
+
