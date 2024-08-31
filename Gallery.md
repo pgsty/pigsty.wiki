@@ -10,7 +10,8 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 
 # Home
 
-[![pigsty-home](https://github.com/Vonng/pigsty/assets/8587410/b9679741-5baf-4a89-b6d0-e9eb4a13814d)](https://demo.pigsty.cc/d/pigsty/)
+[![pigsty-home](https://github.com/user-attachments/assets/28832530-f6a6-47a7-af3b-a4d3a1c732bd)](https://demo.pigsty.cc/d/pigsty/)
+
 
 
 ---------------
