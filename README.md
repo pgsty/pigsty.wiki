@@ -1,368 +1,162 @@
-# Pigsty
+# Pigsty Wiki
 
-> **PostgreSQL in Great STYle**
-
-**A battery-included, open-source RDS alternative.**
-
-![](icon.svg)
-
-> Latest Version: [v2.0.0-b6](https://github.com/Vonng/pigsty/releases/tag/v2.0.0-b6)  |  [Github Repo](https://github.com/Vonng/pigsty) | [Demo](http://demo.pigsty.cc) | [Github Pages](https://vonng.github.io/pigsty/#/) | [Website](https://pigsty.cc/en/)
+[![Webite: pigsty.io](https://img.shields.io/badge/website-pigsty.io-slategray?style=flat&logo=cilium&logoColor=white)](https://pigsty.io)
+[![Version: 3.0.0](https://img.shields.io/badge/version-v3.0.1-slategray?style=flat&logo=cilium&logoColor=white)](https://github.com/Vonng/pigsty/releases/tag/v3.0.1)
+[![License: AGPLv3](https://img.shields.io/github/license/Vonng/pigsty?logo=opensourceinitiative&logoColor=green&color=slategray)](https://pigsty.io/docs/about/license/)
+[![GitHub Stars](https://img.shields.io/github/stars/Vonng/pigsty?style=flat&logo=github&logoColor=black&color=slategray)](https://star-history.com/#Vonng/pigsty&Date)
+[![Extensions: 335](https://img.shields.io/badge/extensions-335-%233E668F?style=flat&logo=postgresql&logoColor=white&labelColor=3E668F)](https://pigsty.io/docs/pgext/list)
 
 
-![pigsty-banner](https://user-images.githubusercontent.com/8587410/206971422-deb6dd88-c89e-43e4-8130-cf32a24b07b9.jpg)
+Battery-Included, Local-First **PostgreSQL** Distribution as an Free & Better **RDS** Alternative!
 
+> "**P**ostgreSQL **I**n **G**reat **STY**le": **P**ostgres, **I**nfras, **G**raphics, **S**ervice, **T**oolbox, it's all **Y**ours.
 
+[**Features**](https://pigsty.io/docs/about/feature) | [Website](https://pigsty.io/) | [Docs](https://pigsty.io/docs/) | [Demo](https://demo.pigsty.cc) | [Blog](https://pigsty.io/blog) | [Discuss](https://github.com/Vonng/pigsty/discussions) | [Roadmap](https://github.com/users/Vonng/projects/2/views/3) | [中文站](https://pigsty.cc/zh/) | [专业版](https://pigsty.cc/zh/docs/price/) | [博客](https://pigsty.cc/zh/blog) | [**特性**](https://pigsty.cc/zh/docs/about/feature)
+
+[**Get Started**](https://pigsty.io/docs/setup/install/) with the latest [**v3.0.1**](https://github.com/Vonng/pigsty/releases/tag/v3.0.1) release: `curl -fsSL https://repo.pigsty.io/get | bash`
+
+[![pigsty-desc](https://pigsty.io/img/pigsty/banner.en.jpg)](https://pigsty.io/docs/about/feature/)
 
 ## Features
 
-Pigsty is a **Me-Better Open Source RDS Alternative** with:
+- [**Extensible**](https://pigsty.io/img/pigsty/extension.png): **335** [**PG Extensions**](https://pigsty.io/docs/pgext/list) & **6** [**PG Kernel**](https://pigsty.io/docs/kernel) replacements available (e.g., [**MSSQL**](https://pigsty.io/docs/kernel/babelfish/), [**Oracle**](https://pigsty.io/docs/kernel/ivorysql/) compatibility).
+- [**Reliable**](https://pigsty.io/img/pigsty/arch.jpg): Self-healing [**HA**](https://pigsty.io/docs/concept/ha/) clusters with pre-configured [**PITR**](https://pigsty.io/docs/pgsql/arch#point-in-time-recovery) and built-in [**ACL**](https://pigsty.io/docs/pgsql/acl), [**CA & SSL**](https://pigsty.io/docs/reference/param/#ca) secure best practice.
+- [**Observable**](https://pigsty.io/img/pigsty/dashboard.jpg): SOTA monitoring for [**PG**](https://demo.pigsty.cc/d/pgrds-instance/pgrds-instance) / [**Infra**](https://pigsty.io/docs/infra) / [**Node**](https://pigsty.io/docs/node) based on **Prometheus** & **Grafana** stack: [**Demo**](https://demo.pigsty.cc) & [**Gallery**](https://github.com/Vonng/pigsty/wiki/Gallery).
+- [**Available**](https://pigsty.io/img/pigsty/ha.png): Auto-routed & pooled customizable database [**Services**](https://pigsty.io/docs/concept/svc#default-service) [**Access**](https://pigsty.io/docs/concept/svc#access-service) with **haproxy**, **pgbouncer**, and **VIP**.
+- [**Maintainable**](https://pigsty.io/img/pigsty/iac.jpg): [**One-Cmd Install**](https://pigsty.io/docs/setup/install), [**Admin SOP**](https://pigsty.io/docs/pgsql/admin), **Auto-Tune**, **Local Repo**, [**IaC**](https://pigsty.io/docs/pgsql/config) and [**Vagrant**](https://pigsty.io/docs/setup/provision#vagrant) / [**Terraform**](https://pigsty.io/docs/setup/provision#terraform) support.
+- [**Composable**](https://pigsty.io/img/pigsty/sandbox.jpg): Bonus [**Modules**](https://pigsty.io/docs/about/modules) such as [**Redis**](https://pigsty.io/docs/redis), [**MinIO**](https://pigsty.io/docs/minio), [**Etcd**](https://pigsty.io/docs/etcd), [**Docker**](https://pigsty.io/docs/app), [**DuckDB**](https://pigsty.io/docs/pro/duckdb), [**FerretDB**](https://pigsty.io/docs/ferret), [**Supabase**](https://pigsty.io/docs/kernel/supabase/), [**& more**](https://pigsty.io/docs/pro/)!
 
-- Battery-Included [PostgreSQL](https://www.postgresql.org/) Distribution, with [PostGIS](https://postgis.net/), [TimescaleDB](https://www.timescale.com/), [Citus](https://www.citusdata.com/) ...
-- Incredible observability powered by [Prometheus](https://prometheus.io/) & [Grafana](https://grafana.com/) stack.
-- Self-healing HA PGSQL cluster, powered by [patroni](https://patroni.readthedocs.io/en/latest/), [haproxy](http://www.haproxy.org/), [etcd](https://etcd.io/)...
-- Auto-Configured PITR, powered by [pgbackrest](https://pgbackrest.org/) and optional [MinIO](https://min.io/) cluster
-- Declarative API, Database-as-Code implemented with [Ansible](https://www.ansible.com/) playbooks.
-- Versatile Scenarios, run [Docker](https://www.docker.com/) apps, build demos, visualize data with [ECharts](https://echarts.apache.org/).
-- Handy Toolbox, provision IaaS with [Terraform](https://www.terraform.io/), and try with local [Vagrant](https://www.vagrantup.com/) sandbox.
+### Advantages
 
-[![pigsty-distro](https://user-images.githubusercontent.com/8587410/206971964-0035bbca-889e-44fc-9b0d-640d34573a95.gif)](FEATURE)
+- **Unparalleled Extension**: We packed **135** [**RPM**](https://pigsty.io/docs/pgext/list/rpm) and **133** [**DEB**](https://pigsty.io/docs/pgext/list/deb) extensions in addition to the official **PGDG** repo.
+- **Stunning Observability**: Ultimate experience with **3000+** metrics visualized in **30+** organized dashboards.
+- **Reliable Best Practices**: Proven & Polished in large-scale production environment (**25K** vCPU) for **5** years+.
+- **NO Docker/Kubernetes**: We choose the hard way to deliver RDS based on bare OS **WITHOUT** [**Containers**](https://pigsty.io/blog/db/db-in-k8s/)!
+- **Infrastructure as Code**: Describe everything with declarative API and provision with idempotent playbooks!
+- **Free OSS & Local-First**: Pigsty is a free software under [**AGPLv3**](https://pigsty.io/docs/about/license/). Build for PostgreSQL with passion & love.
 
+### Benefits
 
-Check [**Feature**](FEATURE) for detail.
+- **Full Control**: Unleash the full power of PostgreSQL with 335+ extensions, and gain full control of your data!
+- **Rest Assured**: Self-healing HA from hardware failures and Point-In-Time-Recovery from human error & bugs!
+- **Keen Insight**: You can't manage what you can't measure. Gain penetrating insight through all-seeing panels!
+- **Self-Reliant**: Self-serving enterprise RDS service with all its dependencies in the absence of a dedicated DBA!
+- **Anti-Entropy**: Describe everything in code, minimize complexity with IaC & SOP, Administration with GitOps!
+- **Get more, Pay less**: No vendor lock-in, Run your own RDS to reclaim 90%+ hardware bonus from the Cloud!
 
-
+----------------
 
 ## Get Started
 
-Prepare a new node with Linux x86_64 EL compatible OS, then run as a **sudo-able** user:
+[![Postgres: 16.4](https://img.shields.io/badge/PostgreSQL-16.4-%233E668F?style=flat&logo=postgresql&labelColor=3E668F&logoColor=white)](https://pigsty.io/docs/pgsql)
+[![Linux](https://img.shields.io/badge/Linux-x86_64-%23FCC624?style=flat&logo=linux&labelColor=FCC624&logoColor=black)](https://pigsty.io/docs/node)
+[![EL Support: 7/8/9](https://img.shields.io/badge/EL-7/8/9-red?style=flat&logo=redhat&logoColor=red)](https://pigsty.io/zh/docs/pgext/list/rpm/)
+[![Debian Support: 11/12](https://img.shields.io/badge/Debian-11/12-%23A81D33?style=flat&logo=debian&logoColor=%23A81D33)](https://pigsty.io/docs/reference/compatibility/)
+[![Ubuntu Support: 20/22](https://img.shields.io/badge/Ubuntu-20/22-%23E95420?style=flat&logo=ubuntu&logoColor=%23E95420)](https://pigsty.io/zh/docs/pgext/list/deb/)
+[![Alma](https://img.shields.io/badge/Alma-slategray?style=flat&logo=almalinux&logoColor=black)](https://almalinux.org/)
+[![Rocky](https://img.shields.io/badge/Rocky-slategray?style=flat&logo=rockylinux&logoColor=%2310B981)](https://almalinux.org/)
+[![CentOS](https://img.shields.io/badge/CentOS-slategray?style=flat&logo=centos&logoColor=%23262577)](https://almalinux.org/)
+[![OracleLinux](https://img.shields.io/badge/Oracle-slategray?style=flat&logo=oracle&logoColor=%23F80000)](https://almalinux.org/)
+
+[**Prepare**](https://pigsty.io/docs/setup/prepare/) a fresh **x86_64** node that runs any [**compatible**](https://pigsty.io/docs/reference/compatibility/) **Linux** OS Distros, then [**Download**](https://pigsty.io/docs/setup/install/) **Pigsty** with:
 
 ```bash
-bash -c "$(curl -fsSL http://download.pigsty.cc/getb)" && cd ~/pigsty   
-./bootstrap  && ./configure && ./install.yml # install latest pigsty
+curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty;
 ```
 
-Then you will have a pigsty singleton node ready, with Web Services on port `80` and Postgres on port `5432`.
-
->  `getb` will get the latest beta, v2.0.0-b6, while `get` will use the last stable release, v1.5.1. 
-
-<details><summary>Download Directly</summary>
-
-You can also download pigsty source and packages with `git` or `curl` directly:
+Next, [**bootstrap**](https://pigsty.io/docs/setup/offline/#bootstrap), [**configure**](https://pigsty.io/docs/setup/install#configure), and run the [**`install.yml`**](https://pigsty.io/docs/setup/install#install) playbook with an [**admin user**](https://pigsty.io/docs/setup/prepare/#admin-user) (**nopass** `ssh` & `sudo`):
 
 ```bash
-curl -L https://github.com/Vonng/pigsty/releases/download/v2.0.0-b6/pigsty-v2.0.0-b6.tgz -o ~/pigsty.tgz
-curl -L https://github.com/Vonng/pigsty/releases/download/v2.0.0-b6/pigsty-pkg-v2.0.0-b6.el7.x86_64.tgz  -o /tmp/pkg.tgz
-# or using git if curl not available
-git clone https://github.com/Vonng/pigsty; cd pigsty; git checkout v2.0.0-b6
+./bootstrap; ./configure; ./install.yml;
+```
+
+Finally, you will get a pigsty singleton node [**ready**](https://pigsty.io/docs/setup/install/#interface), with Web service on port `80/443` and Postgres on port `5432`.
+
+<details><summary>Install with get script</summary><br>
+
+```
+$ curl -fsSL https://repo.pigsty.io/get | bash
+[v3.0.1] ===========================================
+$ curl -fsSL https://repo.pigsty.io/get | bash
+[Site] https://pigsty.io
+[Demo] https://demo.pigsty.cc
+[Repo] https://github.com/Vonng/pigsty
+[Docs] https://pigsty.io/docs/setup/install
+[Download] ===========================================
+[ OK ] version = v3.0.1 (from default)
+curl -fSL https://repo.pigsty.io/src/pigsty-v3.0.1.tgz -o /tmp/pigsty-v3.0.1.tgz
+######################################################################## 100.0%
+[ OK ] md5sums = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  /tmp/pigsty-v3.0.1.tgz
+[Install] ===========================================
+[WARN] os user = root , it's recommended to install as a sudo-able admin
+[ OK ] install = /root/pigsty, from /tmp/pigsty-v3.0.1.tgz
+[TodoList] ===========================================
+cd /root/pigsty
+./bootstrap      # [OPTIONAL] install ansible & use offline package
+./configure      # [OPTIONAL] preflight-check and config generation
+./install.yml    # install pigsty modules according to your config.
+[Complete] ===========================================
+```
+
+> HINT: To install a specific version, pass the version string as the first parameter:
+>
+> ```bash
+> curl -fsSL https://repo.pigsty.io/get | bash -s v3.0.1
+> ```
+
+</details>
+
+
+<details><summary>Or clone src with git</summary><br>
+
+You can also download the pigsty source with `git`, remember to check out a specific version tag, the `main` branch is for development.
+
+```bash
+git clone https://github.com/Vonng/pigsty; cd pigsty; git checkout v3.0.1
 ```
 
 </details>
 
-Check [**Installation**](INSTALL) for details.
+
+----------------
+
+**Example: Singleton Installation on RockyLinux 9.3:**
+
+[![asciicast](https://asciinema.org/a/673459.svg)](https://asciinema.org/a/673459)
 
 
 
-
-
-
+----------------
 
 ## Architecture
 
-Pigsty uses a **modular** design. There are six default modules available:
 
-* [`INFRA`](INFRA): Local yum repo, Nginx, DNS, and entire Prometheus & Grafana observability stack.
-* [`NODE`](NODE):   Init node name, repo, pkg, NTP, ssh, admin, tune, expose services, collect logs & metrics.
-* [`ETCD`](ETCD):   Init etcd cluster for HA Postgres DCS or Kubernetes, used as distributed config store.
-* [`PGSQL`](PGSQL): Autonomous self-healing PostgreSQL cluster powered by Patroni, Pgbouncer, PgBackrest & HAProxy
-* [`REDIS`](REDIS): Deploy Redis servers in standalone master-replica, sentinel, and native cluster mode, optional.
-* [`MINIO`](MINIO): S3-compatible object storage service used as an optional central backup server for `PGSQL`.
+Pigsty uses a [**modular**](https://pigsty.io/docs/concept/arch/) design. There are **4** **CORE** [**modules**](https://pigsty.io/docs/about/module/) available by default:
 
-You can compose them freely in a declarative manner. If you want host monitoring, `INFRA` & `NODE` will suffice.
-`ETCD` and `PGSQL` are used for HA PG clusters, install them on multiple nodes will automatically form a HA cluster.
-You can also reuse pigsty infra and develop your own modules, `KAFKA`, `MYSQL`, `GPSQL`, and more will come.
+[![PGSQL](https://img.shields.io/badge/PGSQL-%233E668F?style=flat&logo=postgresql&labelColor=3E668F&logoColor=white)](https://pigsty.io/docs/pgsql) Self-healing PostgreSQL HA cluster powered by Patroni, Pgbouncer, PgBackrest & HAProxy
 
-The default [`install.yml`](https://github.com/Vonng/pigsty/blob/master/install.yml) playbook in [Get Started](#get-started) will install `INFRA`, `NODE`, `ETCD` & `PGSQL` on the current node. 
-which gives you a battery-included PostgreSQL singleton instance (`admin_ip:5432`) with everything ready.
-This node can be used as an admin center & infra provider to manage, deploy & monitor more nodes & clusters.
+[![INFRA](https://img.shields.io/badge/INFRA-%23009639?style=flat&logo=nginx&labelColor=009639&logoColor=white)](https://pigsty.io/docs/infra) Nginx, Local Repo, DNSMasq, and the entire Prometheus & Grafana observability stack.
 
-Check [**Architecture**](ARCH) for details.
+[![NODE](https://img.shields.io/badge/NODE-%23FCC624?style=flat&logo=linux&labelColor=FCC624&logoColor=black)](https://pigsty.io/docs/node) Init node name, repo, pkg, NTP, ssh, admin, tune, expose services, collect logs & metrics.
 
+[![ETCD](https://img.shields.io/badge/ETCD-%23419EDA?style=flat&logo=etcd&labelColor=419EDA&logoColor=white)](https://pigsty.io/docs/etcd) Etcd cluster is used as a reliable distributive configuration store by PostgreSQL HA Agents.
 
+You can compose them freely in a declarative manner. `INFRA` & `NODE` will suffice for host monitoring.
+`ETCD` and `PGSQL` are used for HA PG clusters; Installing them on multiple nodes automatically forms HA clusters.
 
+The default [`install.yml`](https://github.com/Vonng/pigsty/blob/main/install.yml) playbook will install `INFRA`, `NODE`, `ETCD` & `PGSQL` on the current node.
+Which gives you an out-of-the-box PostgreSQL singleton instance (`admin_ip:5432`) with everything ready.
 
+[![pigsty-arch.jpg](https://pigsty.io/img/pigsty/arch.jpg)](https://pigsty.io/docs/concept/arch/)
 
-## More Clusters
+The node can be used as an admin controller to deploy & monitor more nodes & clusters. For example, you can install these **4** **OPTIONAL** [extended modules](https://pigsty.io/docs/about/module/#extended-modules) for advanced use cases:
 
-To deploy a 3-node HA Postgres Cluster with streaming replication, [define](https://github.com/Vonng/pigsty/blob/master/pigsty.yml#L157) a new cluster on `all.children.pg-test` of [`pigsty.yml`](https://github.com/Vonng/pigsty/blob/master/pigsty.yml):
+[![MinIO](https://img.shields.io/badge/MINIO-%23C72E49?style=flat&logo=minio&logoColor=white)](https://pigsty.io/docs/etcd) S3-compatible object storage service; used as an optional central backup server for `PGSQL`.
 
-```yaml 
-pg-test:
-  hosts:
-    10.10.10.11: { pg_seq: 1, pg_role: primary }
-    10.10.10.12: { pg_seq: 2, pg_role: replica }
-    10.10.10.13: { pg_seq: 3, pg_role: offline }
-  vars:  { pg_cluster: pg-test }
-```
+[![Redis](https://img.shields.io/badge/REDIS-%23FF4438?style=flat&logo=redis&logoColor=white)](https://pigsty.io/docs/infra) Deploy Redis servers in standalone master-replica, sentinel, and native cluster mode.
 
-Then create it with built-in playbooks:
+[![Ferret](https://img.shields.io/badge/FERRET-%23042133?style=flat&logo=ferretdb&logoColor=white)](https://pigsty.io/docs/ferret) Native support for FerretDB — adding MongoDB wire protocol compatibility to Postgres!
 
-```bash
-bin/pgsql-add pg-test   # init pg-test cluster 
-```
+[![Docker](https://img.shields.io/badge/DOCKER-%232496ED?style=flat&logo=docker&logoColor=white)](https://pigsty.io/docs/docker) Launch optional docker daemons to run other stateless parts besides Pigsty RDS.
 
-You can deploy different kinds of instance roles, such as primary, replica, offline, delayed, sync standby, and different kinds of clusters, such as standby clusters, Citus clusters, and even Redis/MinIO/Etcd clusters.
-
-<details><summary>Example: Complex Postgres Customize</summary>
-
-```yaml
-pg-meta:
-  hosts: { 10.10.10.10: { pg_seq: 1, pg_role: primary , pg_offline_query: true } }
-  vars:
-    pg_cluster: pg-meta
-    pg_databases:                       # define business databases on this cluster, array of database definition
-      - name: meta                      # REQUIRED, `name` is the only mandatory field of a database definition
-        baseline: cmdb.sql              # optional, database sql baseline path, (relative path among ansible search path, e.g files/)
-        pgbouncer: true                 # optional, add this database to pgbouncer database list? true by default
-        schemas: [pigsty]               # optional, additional schemas to be created, array of schema names
-        extensions:                     # optional, additional extensions to be installed: array of `{name[,schema]}`
-          - { name: postgis , schema: public }
-          - { name: timescaledb }
-        comment: pigsty meta database   # optional, comment string for this database
-        owner: postgres                # optional, database owner, postgres by default
-        template: template1            # optional, which template to use, template1 by default
-        encoding: UTF8                 # optional, database encoding, UTF8 by default. (MUST same as template database)
-        locale: C                      # optional, database locale, C by default.  (MUST same as template database)
-        lc_collate: C                  # optional, database collate, C by default. (MUST same as template database)
-        lc_ctype: C                    # optional, database ctype, C by default.   (MUST same as template database)
-        tablespace: pg_default         # optional, default tablespace, 'pg_default' by default.
-        allowconn: true                # optional, allow connection, true by default. false will disable connect at all
-        revokeconn: false              # optional, revoke public connection privilege. false by default. (leave connect with grant option to owner)
-        register_datasource: true      # optional, register this database to grafana datasources? true by default
-        connlimit: -1                  # optional, database connection limit, default -1 disable limit
-        pool_auth_user: dbuser_meta    # optional, all connection to this pgbouncer database will be authenticated by this user
-        pool_mode: transaction         # optional, pgbouncer pool mode at database level, default transaction
-        pool_size: 64                  # optional, pgbouncer pool size at database level, default 64
-        pool_size_reserve: 32          # optional, pgbouncer pool size reserve at database level, default 32
-        pool_size_min: 0               # optional, pgbouncer pool size min at database level, default 0
-        pool_max_db_conn: 100          # optional, max database connections at database level, default 100
-      - { name: grafana  ,owner: dbuser_grafana  ,revokeconn: true ,comment: grafana primary database }
-      - { name: bytebase ,owner: dbuser_bytebase ,revokeconn: true ,comment: bytebase primary database }
-      - { name: kong     ,owner: dbuser_kong     ,revokeconn: true ,comment: kong the api gateway database }
-      - { name: gitea    ,owner: dbuser_gitea    ,revokeconn: true ,comment: gitea meta database }
-      - { name: wiki     ,owner: dbuser_wiki     ,revokeconn: true ,comment: wiki meta database }
-    pg_users:                           # define business users/roles on this cluster, array of user definition
-      - name: dbuser_meta               # REQUIRED, `name` is the only mandatory field of a user definition
-        password: DBUser.Meta           # optional, password, can be a scram-sha-256 hash string or plain text
-        login: true                     # optional, can log in, true by default  (new biz ROLE should be false)
-        superuser: false                # optional, is superuser? false by default
-        createdb: false                 # optional, can create database? false by default
-        createrole: false               # optional, can create role? false by default
-        inherit: true                   # optional, can this role use inherited privileges? true by default
-        replication: false              # optional, can this role do replication? false by default
-        bypassrls: false                # optional, can this role bypass row level security? false by default
-        pgbouncer: true                 # optional, add this user to pgbouncer user-list? false by default (production user should be true explicitly)
-        connlimit: -1                   # optional, user connection limit, default -1 disable limit
-        expire_in: 3650                 # optional, now + n days when this role is expired (OVERWRITE expire_at)
-        expire_at: '2030-12-31'         # optional, YYYY-MM-DD 'timestamp' when this role is expired  (OVERWRITTEN by expire_in)
-        comment: pigsty admin user      # optional, comment string for this user/role
-        roles: [dbrole_admin]           # optional, belonged roles. default roles are: dbrole_{admin,readonly,readwrite,offline}
-        parameters: {}                  # optional, role level parameters with `ALTER ROLE SET`
-        pool_mode: transaction          # optional, pgbouncer pool mode at user level, transaction by default
-        pool_connlimit: -1              # optional, max database connections at user level, default -1 disable limit
-      - {name: dbuser_view     ,password: DBUser.Viewer   ,pgbouncer: true ,roles: [dbrole_readonly], comment: read-only viewer for meta database}
-      - {name: dbuser_grafana  ,password: DBUser.Grafana  ,pgbouncer: true ,roles: [dbrole_admin]    ,comment: admin user for grafana database   }
-      - {name: dbuser_bytebase ,password: DBUser.Bytebase ,pgbouncer: true ,roles: [dbrole_admin]    ,comment: admin user for bytebase database  }
-      - {name: dbuser_kong     ,password: DBUser.Kong     ,pgbouncer: true ,roles: [dbrole_admin]    ,comment: admin user for kong api gateway   }
-      - {name: dbuser_gitea    ,password: DBUser.Gitea    ,pgbouncer: true ,roles: [dbrole_admin]    ,comment: admin user for gitea service      }
-      - {name: dbuser_wiki     ,password: DBUser.Wiki     ,pgbouncer: true ,roles: [dbrole_admin]    ,comment: admin user for wiki.js service    }
-    pg_services:                        # extra services in addition to pg_default_services, array of service definition
-      # standby service will route {ip|name}:5435 to sync replica's pgbouncer (5435->6432 standby)
-      - name: standby                   # required, service name, the actual svc name will be prefixed with `pg_cluster`, e.g: pg-meta-standby
-        port: 5435                      # required, service exposed port (work as kubernetes service node port mode)
-        ip: "*"                         # optional, service bind ip address, `*` for all ip by default
-        selector: "[]"                  # required, service member selector, use JMESPath to filter inventory
-        dest: default                   # optional, destination port, default|postgres|pgbouncer|<port_number>, 'default' by default
-        check: /sync                    # optional, health check url path, / by default
-        backup: "[? pg_role == `primary`]"  # backup server selector
-        maxconn: 3000                   # optional, max allowed front-end connection
-        balance: roundrobin             # optional, haproxy load balance algorithm (roundrobin by default, other: leastconn)
-        options: 'inter 3s fastinter 1s downinter 5s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100'
-    pg_hba_rules:
-      - {user: dbuser_view , db: all ,addr: infra ,auth: pwd ,title: 'allow grafana dashboard access cmdb from infra nodes'}
-    pg_vip_enabled: true
-    pg_vip_address: 10.10.10.2/24
-    pg_vip_interface: eth1
-    node_crontab:  # make a full backup 1 am everyday
-      - '00 01 * * * postgres /pg/bin/pg-backup full'
-
-```
-
-</details>
-
-<details><summary>Example: Security Enhanced PG Cluster with Delayed Replica</summary>
-
-```yaml
-pg-meta:      # 3 instance postgres cluster `pg-meta`
-  hosts:
-    10.10.10.10: { pg_seq: 1, pg_role: primary }
-    10.10.10.11: { pg_seq: 2, pg_role: replica }
-    10.10.10.12: { pg_seq: 3, pg_role: replica , pg_offline_query: true }
-  vars:
-    pg_cluster: pg-meta
-    pg_conf: crit.yml
-    pg_users:
-      - { name: dbuser_meta , password: DBUser.Meta   , pgbouncer: true , roles: [ dbrole_admin ] , comment: pigsty admin user }
-      - { name: dbuser_view , password: DBUser.Viewer , pgbouncer: true , roles: [ dbrole_readonly ] , comment: read-only viewer for meta database }
-    pg_databases:
-      - {name: meta ,baseline: cmdb.sql ,comment: pigsty meta database ,schemas: [pigsty] ,extensions: [{name: postgis, schema: public}, {name: timescaledb}]}
-    pg_services:
-      - { name: standby ,src_ip: "*" ,port: 5435 , dest: default ,selector: "[]" , backup: "[? pg_role == `primary`]" }
-    pg_vip_enabled: true
-    pg_vip_address: 10.10.10.2/24
-    pg_vip_interface: eth1
-
-# OPTIONAL delayed cluster for pg-meta
-pg-meta-delay:                    # delayed instance for pg-meta (1 hour ago)
-  hosts: { 10.10.10.13: { pg_seq: 1, pg_role: primary, pg_upstream: 10.10.10.10, pg_delay: 1h } }
-  vars: { pg_cluster: pg-meta-delay }
-```
-
-</details>
-
-<details><summary>Example: Citus Cluster: 1 Coordinator x 3 Data Nodes</summary>
-
-```yaml
-# citus coordinator node
-pg-meta:
-  hosts:
-    10.10.10.10: { pg_seq: 1, pg_role: primary , pg_offline_query: true }
-  vars:
-    pg_cluster: pg-meta
-    pg_users: [{ name: citus ,password: citus ,pgbouncer: true ,roles: [dbrole_admin]}]
-    pg_databases:
-      - { name: meta ,schemas: [pigsty] ,extensions: [{name: postgis, schema: public},{ name: citus}] ,baseline: cmdb.sql ,comment: pigsty meta database}
-
-# citus data node 1,2,3
-pg-node1:
-  hosts:
-    10.10.10.11: { pg_seq: 1, pg_role: primary }
-  vars:
-    pg_cluster: pg-node1
-    vip_address: 10.10.10.3
-    pg_users: [{ name: citus ,password: citus ,pgbouncer: true ,roles: [dbrole_admin]}]
-    pg_databases: [{ name: meta ,owner: citus , extensions: [{name: citus},{name: postgis, schema: public}]}]
-
-pg-node2:
-  hosts:
-    10.10.10.12: { pg_seq: 1, pg_role: primary  , pg_offline_query: true }
-  vars:
-    pg_cluster: pg-node2
-    vip_address: 10.10.10.4
-    pg_users: [ { name: citus , password: citus , pgbouncer: true , roles: [ dbrole_admin ] } ]
-    pg_databases: [ { name: meta , owner: citus , extensions: [ { name: citus }, { name: postgis, schema: public } ] } ]
-
-pg-node3:
-  hosts:
-    10.10.10.13: { pg_seq: 1, pg_role: primary  , pg_offline_query: true }
-  vars:
-    pg_cluster: pg-node3
-    vip_address: 10.10.10.5
-    pg_users: [ { name: citus , password: citus , pgbouncer: true , roles: [ dbrole_admin ] } ]
-    pg_databases: [ { name: meta , owner: citus , extensions: [ { name: citus }, { name: postgis, schema: public } ] } ]
-
-```
-
-</details>
-
-<details><summary>Example: Redis Cluster/Sentinel/Standalone</summary>
-
-```yaml
-redis-ms: # redis classic primary & replica
-  hosts: { 10.10.10.10: { redis_node: 1 , redis_instances: { 6501: { }, 6502: { replica_of: '10.10.10.13 6501' } } } }
-  vars: { redis_cluster: redis-ms ,redis_password: 'redis.ms' ,redis_max_memory: 64MB }
-
-redis-meta: # redis sentinel x 3
-  hosts: { 10.10.10.11: { redis_node: 1 , redis_instances: { 6001: { } ,6002: { } , 6003: { } } } }
-  vars: { redis_cluster: redis-meta, redis_mode: sentinel ,redis_max_memory: 16MB }
-
-redis-test: # redis native cluster: 3m x 3s
-  hosts:
-    10.10.10.12: { redis_node: 1 ,redis_instances: { 6501: { } ,6502: { } ,6503: { } } }
-    10.10.10.13: { redis_node: 2 ,redis_instances: { 6501: { } ,6502: { } ,6503: { } } }
-  vars: { redis_cluster: redis-test ,redis_mode: cluster, redis_max_memory: 32MB }
-
-```
-
-</details>
-
-<details><summary>Example: ETCD 3 Node Cluster</summary>
-
-```yaml
-etcd: # dcs service for postgres/patroni ha consensus
-  hosts:  # 1 node for testing, 3 or 5 for production
-    10.10.10.10: { etcd_seq: 1 }  # etcd_seq required
-    10.10.10.11: { etcd_seq: 2 }  # assign from 1 ~ n
-    10.10.10.12: { etcd_seq: 3 }  # odd number please
-  vars: # cluster level parameter override roles/etcd
-    etcd_cluster: etcd  # mark etcd cluster name etcd
-    etcd_safeguard: false # safeguard against purging
-    etcd_clean: true # purge etcd during init process
-
-```
-
-</details>
-
-<details><summary>Example: Minio 3 Node Deployment</summary>
-
-```yaml
-minio:
-  hosts:
-    10.10.10.10: { minio_seq: 1 }
-    10.10.10.11: { minio_seq: 2 }
-    10.10.10.12: { minio_seq: 3 }
-  vars:
-    minio_cluster: minio
-    minio_data: '/data{1...2}'        # use two disk per node
-    minio_node: '${minio_cluster}-${minio_seq}.pigsty' # minio node name pattern
-    haproxy_services:
-      - name: minio                     # [REQUIRED] service name, unique
-        port: 9002                      # [REQUIRED] service port, unique
-        options:
-          - option httpchk
-          - option http-keep-alive
-          - http-check send meth OPTIONS uri /minio/health/live
-          - http-check expect status 200
-        servers:
-          - { name: minio-1 ,ip: 10.10.10.10 , port: 9000 , options: 'check-ssl ca-file /etc/pki/ca.crt check port 9000' }
-          - { name: minio-2 ,ip: 10.10.10.11 , port: 9000 , options: 'check-ssl ca-file /etc/pki/ca.crt check port 9000' }
-          - { name: minio-3 ,ip: 10.10.10.12 , port: 9000 , options: 'check-ssl ca-file /etc/pki/ca.crt check port 9000' }
-
-```
-
-</details>
-
-Check [**Configuration**](CONFIG) for details.
-
-
-
-
-
-## About
-
-> Pigsty (/ˈpɪɡˌstaɪ/) is the abbreviation of "PostgreSQL In Great STYle."
-
-Wiki: https://github.com/Vonng/pigsty/wiki
-
-Official Site: https://pigsty.cc/en/ , https://pigsty.cc/zh/
-
-WeChat Group: Search `pigsty-cc` to join the WeChat group.
-
-Telegram: https://t.me/joinchat/gV9zfZraNPM3YjFh
-
-Discord: https://discord.gg/wDzt5VyWEz
-
-Author: [Vonng](https://vonng.com/en) ([rh@vonng.com](mailto:rh@vonng.com))
-
-License: [AGPL-3.0](LICENSE)
-
-Copyright 2018-2022 rh@vonng.com
+Of course, you can deploy different kinds of HA **PostgreSQL** clusters on multiple nodes, as much as you want.
