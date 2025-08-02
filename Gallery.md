@@ -359,4 +359,10 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 [![mongo-overview](https://github.com/Vonng/pigsty/assets/8587410/406fc2ad-3935-4da9-b77c-2485afb57af8)](https://demo.pigsty.cc/d/mongo-overview)
 
 
+--------
 
+## Ecosystem
+
+![ecosystem](https://github.com/user-attachments/assets/c952441e-5ff7-4acb-aace-dd3021d28622)
+
+![banner](https://github.com/user-attachments/assets/c0bb8d27-2cea-4203-bce5-f297c5167baf)
