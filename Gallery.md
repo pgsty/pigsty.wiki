@@ -366,3 +366,9 @@ Click image to check the corresponding public [demo](https://demo.pigsty.cc) pag
 ![ecosystem](https://github.com/user-attachments/assets/c952441e-5ff7-4acb-aace-dd3021d28622)
 
 ![banner](https://github.com/user-attachments/assets/c0bb8d27-2cea-4203-bce5-f297c5167baf)
+
+
+## Motherboard
+
+![circuit](https://github.com/user-attachments/assets/ac59b713-4590-4747-8c3b-02b3daf37824)
+
